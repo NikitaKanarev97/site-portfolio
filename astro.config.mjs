@@ -2,12 +2,39 @@
 import { defineConfig } from 'astro/config';
 import customMedia from 'postcss-custom-media';
 import breakpoints from './scripts/postcss-breakpoints.mjs';
+import { readReviewMedia, reviewMediaMetadata, serveReviewMedia } from './scripts/portfolio-review.mjs';
 
 // Статическая сборка под Vercel. Адаптер не нужен: маршрутов SSR нет,
 // весь продукт — префрендер (ds/motion-concept.md §2).
 export default defineConfig({
   site: 'https://kanarev.com',
   output: 'static',
+  integrations: [{
+    name: 'portfolio-local-review',
+    hooks: {
+      'astro:config:setup'({ command, updateConfig, injectRoute }) {
+        const review = command === 'dev' && process.env.PORTFOLIO_LOCAL_REVIEW === '1';
+        const assets = review ? readReviewMedia(process.env.PORTFOLIO_MEDIA_MANIFEST) : new Map();
+
+        updateConfig({
+          vite: {
+            define: {
+              __portfolioReview: JSON.stringify(review),
+              __portfolioMedia: JSON.stringify(reviewMediaMetadata(assets)),
+            },
+            ...(review ? { server: { host: '127.0.0.1' }, plugins: [serveReviewMedia(assets)] } : {}),
+          },
+          ...(review ? { server: { host: '127.0.0.1' }, devToolbar: { enabled: false } } : {}),
+        });
+
+        if (review) {
+          const entrypoint = './src/review/Specimen.astro';
+          injectRoute({ pattern: '/_review/', entrypoint });
+          injectRoute({ pattern: '/ru/_review/', entrypoint });
+        }
+      },
+    },
+  }],
   build: {
     // 404 и 500 отдаются хостингом настоящими HTTP-кодами (TECH-06).
     format: 'directory',

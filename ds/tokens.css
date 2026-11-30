@@ -627,3 +627,35 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Stage 4.2 · shell-specific measures and editorial rhythm. */
+:root {
+  --portfolio-max: 78rem;
+  --portfolio-gutter: clamp(1.25rem, 5.8vw, 6rem);
+  --portfolio-columns: 12;
+  --portfolio-prose: 60ch;
+  --portfolio-reader: 56rem;
+  --portfolio-section: clamp(3rem, 6vw, 6rem);
+  --portfolio-rhythm: clamp(1.5rem, 4vw, 4.5rem);
+  --portfolio-lane: clamp(1.5rem, 4vw, 3rem);
+  --portfolio-display-size: clamp(2.125rem, 5.2vw, 4.625rem);
+  --portfolio-display-leading: 1.06;
+  --portfolio-title-size: clamp(2.125rem, 4.5vw, 4rem);
+  --portfolio-section-size: clamp(1.625rem, 3vw, 2.75rem);
+  --portfolio-touch: 2.75rem;
+  --portfolio-mark: var(--space-6);
+  --portfolio-media-radius: var(--radius-sm);
+  --portfolio-media-ratio: var(--ratio-16-10);
+  --portfolio-field: var(--surface-subtle);
+}
+
+.ds-display-portfolio, .ds-title-portfolio, .ds-section-portfolio {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-tight);
+}
+
+.ds-display-portfolio { font-size: var(--portfolio-display-size); line-height: var(--portfolio-display-leading); }
+.ds-title-portfolio { font-size: var(--portfolio-title-size); }
+.ds-section-portfolio { font-size: var(--portfolio-section-size); }

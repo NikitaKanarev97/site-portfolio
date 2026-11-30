@@ -1,0 +1,122 @@
+---
+import logo from '../../../Images/logo-portfolio-v4.svg?raw';
+import { localeSwitchPath, type Locale } from '../../copy/routes';
+import type { PortfolioCopy } from '../../copy/portfolio';
+
+interface Props {
+  copy: PortfolioCopy;
+  localePaths?: Record<Locale, string>;
+}
+
+const { copy, localePaths } = Astro.props;
+const languages = { en: 'English', ru: 'Русский' };
+const home = copy.prefix + '/';
+---
+<header class="portfolio-nav portfolio-width">
+  <a class="portfolio-nav__brand" href={home} aria-label={copy.site.brand}>
+    <span aria-hidden="true" set:html={logo} />
+  </a>
+  <nav aria-label={copy.site.navigation.label}>
+    {copy.site.nav.map(item => (
+      <a
+        class:list={['portfolio-link', { 'portfolio-nav__about': item.href.endsWith('/about') }]}
+        data-contact-nav={item.href.endsWith('#contact') ? '' : undefined}
+        href={item.href}
+      >{item.label}</a>
+    ))}
+    <span class="portfolio-nav__languages" role="group" aria-label={copy.site.navigation.languageLabel}>
+      {(['en', 'ru'] as const).map(locale => (
+        <a
+          class="portfolio-link"
+          data-portfolio-language
+          href={localePaths?.[locale] ?? localeSwitchPath(Astro.url.pathname, locale)}
+          hreflang={locale}
+          lang={locale}
+          aria-label={languages[locale]}
+          aria-current={locale === copy.locale ? 'page' : undefined}
+        >{locale.toUpperCase()}</a>
+      ))}
+    </span>
+  </nav>
+</header>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-portfolio-language]');
+  const sync = () => {
+    const id = location.hash.slice(1);
+    const shared = document.getElementById(id)?.hasAttribute('data-portfolio-anchor');
+    for (const link of links) link.hash = shared ? id : '';
+  };
+  addEventListener('hashchange', sync);
+  addEventListener('pageshow', sync);
+  sync();
+
+  // Native fragment navigation preserves history. Focus gives keyboard
+  // readers a useful starting point on direct links and locale changes.
+  const focusFragment = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hasAttribute('data-portfolio-anchor')) target.focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', focusFragment);
+  if (location.hash) addEventListener('load', focusFragment, { once: true });
+</script>
+
+<style>
+  .portfolio-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-block-size: var(--space-16);
+    gap: var(--space-2);
+    border-block-end: var(--border-width) solid var(--border-default);
+  }
+
+  .portfolio-nav__brand {
+    color: var(--text-default);
+    display: grid;
+    place-items: center start;
+    min-block-size: var(--portfolio-touch);
+    min-inline-size: var(--portfolio-touch);
+  }
+
+  .portfolio-nav__brand :global(svg) {
+    inline-size: auto;
+    block-size: var(--portfolio-mark);
+  }
+
+  .portfolio-nav nav, .portfolio-nav__languages {
+    display: flex;
+    align-items: center;
+  }
+
+  .portfolio-nav nav { gap: var(--space-2); }
+  .portfolio-nav nav a {
+    color: var(--text-default);
+    padding-inline: var(--space-1);
+    font-size: var(--size-sm);
+    text-decoration: none;
+  }
+  .portfolio-nav nav a:is(:focus-visible, [aria-current]) { text-decoration: underline; }
+  .portfolio-nav nav a:active { color: var(--text-link-pressed); }
+  .portfolio-nav__languages {
+    border-inline-start: var(--border-width) solid var(--border-default);
+    padding-inline-start: var(--space-1);
+  }
+  .portfolio-nav__languages a {
+    justify-content: center;
+    min-inline-size: var(--space-8);
+  }
+
+  @media (--can-hover) {
+    .portfolio-nav nav a:hover { color: var(--text-link-hover); }
+  }
+
+  @media (--below-bp-md) {
+    .portfolio-nav nav .portfolio-nav__about { display: none; }
+  }
+
+  @media (--bp-md) {
+    .portfolio-nav nav { gap: var(--space-6); }
+    .portfolio-nav__languages { padding-inline-start: var(--space-2); }
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import { token } from '../../lib/tokens';
+import IconArrow from '../IconArrow.astro';
+import type { PortfolioCopy } from '../../copy/portfolio';
+import type { ReviewAsset } from '../../lib/portfolio-review';
+
+interface Props {
+  copy: PortfolioCopy;
+  asset?: ReviewAsset;
+  narrow?: ReviewAsset;
+  label: string;
+  alt: string;
+  caption?: string;
+  unavailable?: string;
+  eager?: boolean;
+}
+
+const { copy, asset, narrow, label, alt, caption, unavailable, eager = false } = Astro.props;
+---
+{asset ? (
+  <portfolio-image class="portfolio-image">
+    <figure>
+      <div class="portfolio-image__frame">
+        <picture>
+          {narrow && <source media={'(width < ' + token('bp-md') + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
+          <img
+            data-portfolio-image
+            src={asset.src}
+            width={asset.width}
+            height={asset.height}
+            {alt}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : 'auto'}
+            decoding="async"
+          />
+        </picture>
+        <p class="portfolio-image__error" data-image-error hidden role="status">{copy.imageError}</p>
+      </div>
+      <figcaption class="portfolio-image__caption ds-body-sm">
+        <span><strong>{label}.</strong>{caption && [' ', caption]}</span>
+        <a href={asset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
+          {copy.open}<IconArrow direction="up-right" size="small" />
+        </a>
+      </figcaption>
+    </figure>
+    <dialog aria-label={label} class="portfolio-image__dialog">
+      <div class="portfolio-image__toolbar">
+        <button class="portfolio-link portfolio-image__size" type="button" data-image-size aria-pressed="false">{copy.actual}</button>
+        <form method="dialog"><button class="portfolio-link" type="submit" autofocus>{copy.close}</button></form>
+      </div>
+      <div class="portfolio-image__viewport" data-image-viewport tabindex="0" role="region" aria-label={alt}>
+        <img alt="" data-image-full width={asset.width} height={asset.height} />
+      </div>
+    </dialog>
+  </portfolio-image>
+) : (
+  <div class="portfolio-media-unavailable">
+    <p><strong>{label}</strong></p>
+    <p class="portfolio-muted">{unavailable ?? copy.unavailable}</p>
+  </div>
+)}
+
+<script>
+  class PortfolioImage extends HTMLElement {
+    connectedCallback() {
+      const source = this.querySelector<HTMLImageElement>('[data-portfolio-image]')!;
+      const open = this.querySelector<HTMLAnchorElement>('[data-image-open]')!;
+      const full = this.querySelector<HTMLImageElement>('[data-image-full]')!;
+      const dialog = this.querySelector('dialog')!;
+      const viewport = this.querySelector<HTMLElement>('[data-image-viewport]')!;
+      const size = this.querySelector<HTMLButtonElement>('[data-image-size]')!;
+      const error = this.querySelector<HTMLElement>('[data-image-error]')!;
+      const revealError = () => {
+        source.style.visibility = 'hidden';
+        open.hidden = true;
+        error.hidden = false;
+      };
+      source.addEventListener('error', revealError);
+      if (source.complete && !source.naturalWidth) revealError();
+      open.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+        event.preventDefault();
+        full.src = open.href;
+        dialog.showModal();
+      });
+      full.addEventListener('error', () => {
+        if (dialog.open) dialog.close();
+        revealError();
+      });
+      size.addEventListener('click', () => {
+        const atFullSize = viewport.toggleAttribute('data-full-size');
+        size.setAttribute('aria-pressed', String(atFullSize));
+        if (!atFullSize) viewport.scrollTo(0, 0);
+      });
+      dialog.addEventListener('close', () => {
+        viewport.removeAttribute('data-full-size');
+        viewport.scrollTo(0, 0);
+        size.setAttribute('aria-pressed', 'false');
+        if (!open.hidden) open.focus({ preventScroll: true });
+      });
+    }
+  }
+  customElements.define('portfolio-image', PortfolioImage);
+</script>
+
+<style>
+  .portfolio-image { display: block; min-inline-size: 0; }
+  .portfolio-image__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--portfolio-media-radius);
+    box-shadow: 0 0 0 var(--border-width) var(--border-default);
+    background: var(--portfolio-field);
+  }
+  .portfolio-image__frame img { inline-size: 100%; block-size: auto; }
+  .portfolio-image__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: var(--space-6);
+    padding-block-start: var(--space-3);
+    color: var(--text-subtle);
+  }
+  .portfolio-image__caption > span { max-inline-size: var(--portfolio-prose); }
+  .portfolio-image__caption strong { color: var(--text-default); font-weight: var(--weight-semibold); }
+  .portfolio-image [hidden] { display: none; }
+  .portfolio-image__error {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .portfolio-image__dialog {
+    inline-size: min(var(--portfolio-max), calc(100% - var(--space-4)));
+    max-inline-size: none;
+    max-block-size: calc(100dvh - var(--space-4));
+    padding: var(--space-3);
+    color: var(--text-default);
+    background: var(--surface-default);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--portfolio-media-radius);
+    overflow: auto;
+  }
+  .portfolio-image__dialog::backdrop { background: var(--surface-inverse); opacity: var(--scrim-opacity); }
+  .portfolio-image__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    justify-content: space-between;
+  }
+  .portfolio-image__toolbar button { text-decoration: underline; padding-inline: var(--space-2); }
+  .portfolio-image__size[aria-pressed="true"] { background: var(--portfolio-field); color: var(--text-link); }
+  .portfolio-image__viewport {
+    display: grid;
+    overflow: auto;
+    max-block-size: min(75dvh, calc(100dvh - var(--space-32)));
+    min-block-size: var(--portfolio-touch);
+    overscroll-behavior: contain;
+  }
+  .portfolio-image__viewport img { margin: auto; block-size: auto; inline-size: auto; max-block-size: inherit; object-fit: contain; }
+  .portfolio-image__viewport[data-full-size] img { margin: 0; max-inline-size: none; max-block-size: none; }
+  .portfolio-media-unavailable {
+    padding: var(--space-4);
+    background: var(--portfolio-field);
+    border-block-start: var(--border-width) solid var(--border-default);
+  }
+  :global(html:has(.portfolio-image__dialog[open])) { overflow: hidden; }
+</style>

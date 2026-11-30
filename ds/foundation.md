@@ -556,3 +556,7 @@ Technical corrections 04.10.2026: focusStage.scrub = 0.25 seconds in ds/motion.j
 
 
 **31.10.2026 · Native product field.** Primitive cool-25 #F7F9FC and semantic surface-portal-native are the documented product canvas, used only as the padded field of the hero DeltaRow detail. This is presentation padding around unchanged evidence, not a repaint of the captured UI. Mirrors remain byte-identical.
+
+## Stage 4.2 · A+ portfolio roles
+
+The portfolio scope uses a 1248 px content measure, 20 px minimum gutter, 12 desktop columns, 60 ch prose measure and a stepped 24/48/72 px rhythm. Accent, surface, borders, focus, Onest and state timings inherit the semantic foundation. Display and title sizes scale fluidly. Motion is limited to color feedback and uses the existing reduced-motion guard.

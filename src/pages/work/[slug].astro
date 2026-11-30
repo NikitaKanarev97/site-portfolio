@@ -1,6 +1,9 @@
 ---
 import PageShell from '../../layouts/PageShell.astro';
 import CaseStory from '../../components/CaseStory.astro';
+import PortfolioPortal from '../../components/portfolio/PortfolioPortal.astro';
+import PortfolioLearn from '../../components/portfolio/PortfolioLearn.astro';
+import { portfolioReview } from '../../lib/portfolio-review';
 import PortalCase from '../../components/portal/PortalCase.astro';
 import LearnCase from '../../components/learn/LearnCase.astro';
 import PawlyCase from '../../components/pawly/PawlyCase.astro';
@@ -34,7 +37,9 @@ assertVetPremiumPair(vetPremiumEn, vetPremiumRu);
 const vet = entry.slug === 'vet-clinic' ? (locale === 'ru' ? vetPremiumRu : vetPremiumEn) : undefined;
 const nextLink = { label: locale === 'ru' ? 'Следующий кейс' : 'Next case', title: next.story.cover.title, href: nextHref, theme: next.theme };
 ---
-<PageShell title={pawly?.meta.title ?? vet?.meta.title ?? learn?.meta.title ?? entry.meta.title} description={pawly?.meta.description ?? vet?.meta.description ?? learn?.meta.description ?? entry.meta.description} lang={locale}
+{portfolioReview && portal ? <PortfolioPortal {locale} title={entry.meta.title} description={entry.meta.description} />
+: portfolioReview && learn ? <PortfolioLearn {locale} title={learn.meta.title} description={learn.meta.description} />
+: <PageShell title={pawly?.meta.title ?? vet?.meta.title ?? learn?.meta.title ?? entry.meta.title} description={pawly?.meta.description ?? vet?.meta.description ?? learn?.meta.description ?? entry.meta.description} lang={locale}
   current={(locale === 'ru' ? '/ru' : '') + '/work/' + entry.slug}
   ogCard={'work-' + entry.slug + (vet ? '-v2' : '') + (locale === 'ru' ? '-ru' : '')} siteCopy={site}>
   {vet ? <VetCase copy={vet} locale={locale} next={nextLink} /> : portal
@@ -42,4 +47,4 @@ const nextLink = { label: locale === 'ru' ? 'Следующий кейс' : 'Nex
     : learn ? <LearnCase copy={learn} locale={locale} next={nextLink} />
     : pawly ? <PawlyCase copy={pawly} locale={locale} next={nextLink} />
     : <CaseStory story={entry.story} id={'case-' + entry.slug} lang={locale} next={nextLink} />}
-</PageShell>
+</PageShell>}

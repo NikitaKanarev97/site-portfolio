@@ -1,0 +1,111 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioMedia from './PortfolioMedia.astro';
+import IconArrow from '../IconArrow.astro';
+import { portfolioCopy } from '../../copy/portfolio';
+import type { Locale } from '../../copy/routes';
+import { portfolioReview, reviewAsset } from '../../lib/portfolio-review';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = portfolioCopy(locale);
+const { site, portal, learn, agent } = copy;
+const catalog = locale === 'en' ? reviewAsset('catalog') : undefined;
+const catalogMobile = locale === 'en' ? reviewAsset('catalog-mobile') : undefined;
+const learnHome = reviewAsset(`learn-home-${locale}`);
+const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
+const cv = site.contact.links.find(link => !link.external);
+---
+<PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'} localOnly={portfolioReview}>
+  <section class="portfolio-width portfolio-intro" aria-labelledby="portfolio-intro-title">
+    <p class="portfolio-intro__author">{copy.author}</p>
+    <h1 class="ds-display-portfolio" id="portfolio-intro-title" data-verbatim>{copy.headline}</h1>
+    <div class="portfolio-intro__details">
+      <p class="portfolio-prose portfolio-muted">{copy.lead}</p>
+      <div class="portfolio-intro__links">
+        {cv && <a class="portfolio-link" href={cv.href}>{copy.cv}<IconArrow size="small" /></a>}
+        <a class="portfolio-link" href={'mailto:' + site.contact.email}>{copy.emailLabel}<IconArrow direction="up-right" size="small" /></a>
+      </div>
+    </div>
+  </section>
+  <section class="portfolio-width portfolio-work" id="work" tabindex="-1" data-portfolio-anchor aria-labelledby="portfolio-work-heading">
+    <div class="portfolio-work__heading">
+      <div>
+        <p class="portfolio-work__label ds-body-sm">{copy.work}</p>
+        <h2 class="ds-section-portfolio" id="portfolio-work-heading">{portal.title}</h2>
+        <p class="portfolio-prose portfolio-muted">{portal.intro}</p>
+      </div>
+      <a class="portfolio-link portfolio-link--accent" data-flagship-link href={portal.href}>{portal.cta}<IconArrow /></a>
+    </div>
+    {portfolioReview && (
+      <PortfolioMedia {copy} asset={catalog} narrow={catalogMobile} label={portal.catalog} alt={portal.catalogAlt}
+        caption={portal.homeCaption} unavailable={portal.localeUnavailable} eager />
+    )}
+  </section>
+  <section class="portfolio-width portfolio-support" aria-labelledby="portfolio-support-heading">
+    <h2 id="portfolio-support-heading" class="ds-heading-2xl">{copy.more}</h2>
+    <ul role="list">
+      {portfolioReview && (
+        <li class="portfolio-support__row">
+          <div>
+            <h3 class="ds-heading-2xl">{agent.title}</h3>
+            <p class="portfolio-prose portfolio-muted">{agent.intro}</p>
+          </div>
+        </li>
+      )}
+      <li class="portfolio-support__row">
+        <div>
+          <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={learn.href}>{learn.title}<IconArrow size="small" /></a></h3>
+          <p class="portfolio-prose portfolio-muted">{learn.intro}</p>
+        </div>
+        {learnHome && <PortfolioMedia {copy} asset={learnHome} narrow={learnMobile} label={learn.homeLabel} alt={learn.homeAlt} />}
+      </li>
+    </ul>
+  </section>
+</PortfolioLayout>
+
+<style>
+  .portfolio-intro { padding-block-start: var(--portfolio-lane); }
+  .portfolio-intro__author { font-weight: var(--weight-semibold); }
+  .portfolio-intro h1 {
+    margin-block-start: var(--space-3);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .portfolio-intro__details {
+    display: grid;
+    align-items: end;
+    row-gap: var(--space-2);
+    margin-block-start: var(--space-4);
+  }
+  .portfolio-intro__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .portfolio-work {
+    margin-block-start: var(--portfolio-lane);
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--space-4);
+  }
+  .portfolio-work__heading {
+    display: grid;
+    align-items: end;
+    gap: var(--space-2) var(--portfolio-lane);
+  }
+  .portfolio-work__label { color: var(--text-subtle); margin-block-end: var(--space-2); }
+  .portfolio-work__heading p:last-child { margin-block-start: var(--space-2); }
+  .portfolio-work__heading > a { justify-self: start; }
+  .portfolio-work__heading + :global(*) { margin-block-start: var(--space-3); }
+  .portfolio-support ul { margin-block-start: var(--space-3); }
+  .portfolio-support__row {
+    display: grid;
+    align-items: start;
+    gap: var(--space-4) var(--portfolio-lane);
+    padding-block: var(--space-4);
+    border-block-start: var(--border-width) solid var(--border-default);
+  }
+  .portfolio-support__row p { margin-block-start: var(--space-1); }
+  @media (--bp-md) {
+    .portfolio-intro__details, .portfolio-work__heading { grid-template-columns: 1fr auto; }
+    .portfolio-work { padding-block-start: var(--space-6); }
+    .portfolio-work__heading + :global(*) { margin-block-start: var(--space-6); }
+    .portfolio-support__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

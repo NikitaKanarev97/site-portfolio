@@ -1,0 +1,73 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
+import PortfolioMedia from './PortfolioMedia.astro';
+import IconArrow from '../IconArrow.astro';
+import { portfolioCopy } from '../../copy/portfolio';
+import { reviewAsset } from '../../lib/portfolio-review';
+import type { Locale } from '../../copy/routes';
+interface Props { locale: Locale; title: string; description: string }
+const { locale, title, description } = Astro.props;
+const copy = portfolioCopy(locale);
+const l = copy.learn;
+const learnAsset = (id: string) => reviewAsset(`learn-${id}-${locale}`);
+---
+<PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-learn-ru' : 'work-learn'} localOnly>
+  <article class="portfolio-width learning" data-composition="learning">
+    <div class="learning__opening">
+      <div class="learning__intro">
+        <PortfolioCaseHeader {copy} title={l.question} label={l.title} lead={l.role} id="learn-cover" />
+        <a class="portfolio-link portfolio-link--accent" href="#material">{l.readerLabel}<IconArrow direction="down" size="small" /></a>
+      </div>
+      <div class="learning__first-media">
+        <PortfolioMedia {copy} asset={learnAsset('home')} narrow={learnAsset('home-mobile')}
+          label={l.homeLabel} alt={l.homeAlt} eager />
+      </div>
+    </div>
+    <section class="learning__chapter" id="material" tabindex="-1" data-portfolio-anchor aria-labelledby="learn-material-title">
+      <div class="learning__text">
+        <h2 id="learn-material-title" class="ds-section-portfolio">{l.material}</h2>
+        <p class="portfolio-prose">{l.materialIntro}</p>
+      </div>
+      <div>
+        <PortfolioMedia {copy} asset={learnAsset('reader')} narrow={learnAsset('reader-mobile')}
+          label={l.readerLabel} alt={l.readerAlt} />
+      </div>
+      <div class="learning__text learning__program" id="program" tabindex="-1" data-portfolio-anchor>
+        <h2 class="ds-section-portfolio">{l.program}</h2>
+        <p class="portfolio-prose">{l.programIntro}</p>
+        <a class="portfolio-link portfolio-link--accent" href={copy.prefix + '/#work'}>{copy.back}</a>
+      </div>
+    </section>
+  </article>
+</PortfolioLayout>
+
+<style>
+  .learning__opening {
+    display: grid;
+    align-items: center;
+    padding-block-end: var(--portfolio-rhythm);
+    gap: var(--space-4) var(--portfolio-lane);
+    border-block-end: var(--border-width) solid var(--border-default);
+  }
+  .learning__intro > a { margin-block-start: var(--space-3); }
+  .learning__chapter {
+    width: min(100%, var(--portfolio-reader));
+    margin-inline: auto;
+    padding-block-start: var(--portfolio-rhythm);
+  }
+  .learning__chapter > * + * { margin-block-start: var(--portfolio-rhythm); }
+  .learning__text > * + * { margin-block-start: var(--space-3); }
+  .learning__program { border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-6); }
+  @media (--bp-lg) {
+    .learning__opening {
+      grid-template-columns: repeat(var(--portfolio-columns), minmax(0, 1fr));
+      column-gap: var(--space-3);
+      align-items: start;
+      padding-block-start: var(--space-8);
+    }
+    .learning__intro { grid-column: span 5; padding-inline-end: var(--space-4); }
+    .learning__intro > :global(header) { padding-block-start: 0; }
+    .learning__first-media { grid-column: span 7; margin-block-start: var(--space-12); min-inline-size: 0; }
+  }
+</style>

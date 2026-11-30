@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import PortfolioNav from '../components/portfolio/PortfolioNav.astro';
+import IconArrow from '../components/IconArrow.astro';
+import type { PortfolioCopy } from '../copy/portfolio';
+import type { Locale } from '../copy/routes';
+import '../styles/portfolio.css';
+
+interface Props {
+  copy: PortfolioCopy;
+  title: string;
+  description: string;
+  ogCard: string;
+  specimen?: boolean;
+  localOnly?: boolean;
+  localePaths?: Record<Locale, string>;
+}
+
+const { copy, title, description, ogCard, specimen = false, localOnly = false, localePaths } = Astro.props;
+---
+<BaseLayout
+  {title}
+  {description}
+  {ogCard}
+  lang={copy.locale}
+  nav={false}
+  nativeShell
+  siteCopy={copy.site}
+  noindex={specimen || localOnly}
+  canonical={!specimen}
+>
+  <PortfolioNav slot="navigation" {copy} {localePaths} />
+  <slot />
+  <Fragment slot="footer">
+    <section class="portfolio-width portfolio-contact" id="contact" tabindex="-1" data-portfolio-anchor aria-labelledby="portfolio-contact-title">
+      <div>
+        <h2 id="portfolio-contact-title" class="ds-section-portfolio">{copy.contact}</h2>
+        <a class="portfolio-link portfolio-link--accent" href={`mailto:${copy.site.contact.email}`}>{copy.site.contact.email}</a>
+      </div>
+      <ul class="portfolio-contact__links" role="list">
+        {copy.site.contact.links.map(link => (
+          <li><a class="portfolio-link" href={link.href}>{link.label}<IconArrow size="small" direction={link.external ? 'up-right' : 'right'} /></a></li>
+        ))}
+        <li><a class="portfolio-link" href={copy.prefix + '/about/'}>{copy.about}</a></li>
+      </ul>
+    </section>
+    <Footer copyright={copy.site.footer.copyright} />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .portfolio-contact {
+    display: grid;
+    gap: var(--space-3) var(--portfolio-lane);
+    align-items: end;
+    padding-block: var(--portfolio-rhythm) var(--space-8);
+    margin-block-start: var(--portfolio-section);
+    border-block-start: var(--border-width) solid var(--border-default);
+  }
+  .portfolio-contact h2 { margin-block-end: var(--space-2); }
+  .portfolio-contact a { overflow-wrap: anywhere; }
+  .portfolio-contact__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  @media (--bp-md) {
+    .portfolio-contact { grid-template-columns: 1fr auto; }
+  }
+</style>

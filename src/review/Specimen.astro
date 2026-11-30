@@ -1,0 +1,60 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import PortfolioCaseHeader from '../components/portfolio/PortfolioCaseHeader.astro';
+import PortfolioContext from '../components/portfolio/PortfolioContext.astro';
+import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
+import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
+import { portfolioCopy } from '../copy/portfolio';
+import { reviewAsset } from '../lib/portfolio-review';
+
+const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
+const copy = portfolioCopy(locale);
+const { portal, learn } = copy;
+const title = locale === 'ru' ? 'Компоненты портфолио' : 'Portfolio components';
+const isRu = locale === 'ru';
+const catalog = isRu ? undefined : reviewAsset('catalog');
+const reader = reviewAsset('learn-reader-' + locale);
+const wideLabel = isRu ? 'Широкое поле' : 'Wide evidence';
+const readingLabel = isRu ? 'Раздел для чтения' : 'Reading chapter';
+const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
+---
+<PortfolioLayout {copy} {title} description={title} ogCard="default" specimen localePaths={{ en: '/_review/', ru: '/ru/_review/' }}>
+  <article class="portfolio-width specimen">
+    <PortfolioCaseHeader {copy} {title} />
+    <nav aria-label={copy.work} class="specimen__work">
+      <a class="portfolio-link portfolio-link--accent" href={portal.href}>{portal.cta}</a>
+      <a class="portfolio-link" href={learn.href}>{learn.title}</a>
+    </nav>
+    <PortfolioContext items={portal.caseMeta} />
+    <p class="portfolio-prose">{portal.decisionIntro}</p>
+    <PortfolioContext items={portal.options} comparison />
+    <section class="specimen__compare">
+      {!isRu && (
+        <a class="portfolio-link portfolio-link--accent" href={swapped ? './' : '?composition=swap'}>
+          {swapped ? 'Restore original placement' : 'Swap evidence between the two layouts'}
+        </a>
+      )}
+      <div>
+        <p class="portfolio-prose">{swapped ? learn.materialIntro : portal.intro}</p>
+        <PortfolioMedia {copy} asset={swapped ? reader : catalog} label={wideLabel}
+          alt={swapped ? learn.readerAlt : portal.catalogAlt} />
+      </div>
+      <div class="specimen__narrow">
+        <p class="portfolio-prose">{swapped ? portal.intro : learn.materialIntro}</p>
+        <PortfolioMedia {copy} asset={swapped ? catalog : reader} label={readingLabel}
+          alt={swapped ? portal.catalogAlt : learn.readerAlt} />
+      </div>
+    </section>
+    <PortfolioPlayer {copy} clip={isRu ? undefined : reviewAsset('resolution-video')} poster={isRu ? undefined : reviewAsset('resolution-poster')}
+      label={portal.video} caption={portal.videoCaption} duration="24 s" />
+    <PortfolioMedia {copy} label={portal.catalog} alt="" />
+    <PortfolioMedia {copy} label={isRu ? 'Ошибка загрузки кадра' : 'Image error'} alt="" asset={{ src: '/__portfolio-media/unavailable.png', width: 1440, height: 900 }} />
+  </article>
+</PortfolioLayout>
+
+<style>
+  .specimen > * + *, .specimen__compare > * + * { margin-block-start: var(--space-6); }
+  .specimen__work { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .specimen__narrow { max-inline-size: var(--portfolio-reader); margin-inline: auto; }
+  .specimen__compare p { margin-block-end: var(--space-4); }
+</style>

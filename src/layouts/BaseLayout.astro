@@ -20,6 +20,7 @@
 import { ClientRouter } from 'astro:transitions';
 import MediaZoom from '../components/MediaZoom.astro';
 import Navbar from '../components/Navbar.astro';
+import LegacyPortfolioMotion from '../components/LegacyPortfolioMotion.astro';
 import { PREVIEW_NOINDEX, site, type SiteCopy } from '../copy/site';
 import { OG_HEIGHT, OG_WIDTH, ogImage as ogImageFor, ogImageAlt } from '../copy/og.ts';
 import { alternatesFor, canonicalPath, localeSwitchPath, OG_LOCALES, type Locale } from '../copy/routes.ts';
@@ -62,6 +63,7 @@ interface Props {
   siteCopy?: SiteCopy;
   /** Native locale destinations for isolated previews outside the public registry. */
   localePaths?: Partial<Record<Locale, string>>;
+  nativeShell?: boolean;
 }
 
 const {
@@ -75,6 +77,7 @@ const {
   canonical = true,
   siteCopy = site,
   localePaths,
+  nativeShell = false,
 } = Astro.props;
 
 const locale: Locale = lang === 'ru' ? 'ru' : 'en';
@@ -167,7 +170,7 @@ const image = new URL(ogImageFor(ogCard), Astro.site);
       Страховка на TECH-15: бандл не дошёл за 2 с (прокси, блокировка
       скриптов) — .js снимается, страница возвращается в читаемый вид.
     */}
-    <script is:inline>
+    {!nativeShell && <script is:inline>
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
@@ -175,26 +178,26 @@ const image = new URL(ogImageFor(ogCard), Astro.site);
           if (!window.__dsMotionBooted) root.classList.remove('js');
         }, 2000);
       })();
-    </script>
+    </script>}
     {/*
       Ранний перехват увеличения кадра. Ссылка кадра ведёт на сам файл —
       до загрузки бандла нажатие уводило на голую картинку без пути назад.
       Пока MediaZoom не поднят, нажатие запоминается, лайтбокс откроет его сам.
     */}
-    <script is:inline>
+    {!nativeShell && <script is:inline>
       document.addEventListener('click', function (event) {
         var trigger = event.target.closest && event.target.closest('[data-zoom-trigger]');
         if (!trigger || window.__mediaZoomReady || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         window.__mediaZoomPending = trigger;
       });
-    </script>
+    </script>}
 
-    <ClientRouter />
+    {!nativeShell && <ClientRouter />}
   </head>
 
   <body>
-    <a class="ds-skip-link" href="#main">{siteCopy.accessibility.skipToContent}</a>
+    <a class="ds-skip-link" href="#main" tabindex={nativeShell ? 0 : undefined}>{siteCopy.accessibility.skipToContent}</a>
     {
       nav && (
         <Navbar
@@ -210,7 +213,8 @@ const image = new URL(ogImageFor(ogCard), Astro.site);
         />
       )
     }
-    <main id="main" tabindex="-1">
+    <slot name="navigation" />
+    <main id="main" tabindex="-1" class={nativeShell ? 'portfolio-main' : undefined}>
       <slot />
     </main>
 
@@ -219,16 +223,13 @@ const image = new URL(ogImageFor(ogCard), Astro.site);
       Слот именованный: содержимое подаёт PageShell, витрина /kit — нет.
     */}
     <slot name="footer" />
-    <MediaZoom zoomCopy={siteCopy.zoom} />
+    {!nativeShell && <MediaZoom zoomCopy={siteCopy.zoom} />}
 
-    <noscript>
+    {!nativeShell && <noscript>
       <p class="ds-container ds-body-sm">{siteCopy.accessibility.noscript}</p>
-    </noscript>
+    </noscript>}
 
-    {/* Единственная JS-зависимость продукта (ds/CONTRACT.md, §Стек). */}
-    <script>
-      import '../scripts/animations.js';
-    </script>
+    {!nativeShell && <LegacyPortfolioMotion />}
   </body>
 </html>
 

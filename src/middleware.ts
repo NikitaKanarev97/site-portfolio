@@ -50,7 +50,7 @@ function typeset(text: string): string {
 
 function processHtml(html: string): string {
   const out: string[] = [];
-  const re = /<(script|style|textarea|pre|code|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>|[^<]+/gi;
+  const re = /<(script|style|textarea|pre|code|svg)\b[\s\S]*?<\/\1>|<h1\b[^>]*\bdata-verbatim\b[^>]*>[^<]*<\/h1>|<!--[\s\S]*?-->|<[^>]+>|[^<]+/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
     const chunk = m[0];

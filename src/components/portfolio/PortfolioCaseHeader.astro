@@ -1,0 +1,34 @@
+---
+import IconArrow from '../IconArrow.astro';
+import type { PortfolioCopy } from '../../copy/portfolio';
+interface Props {
+  copy: PortfolioCopy;
+  title: string;
+  lead?: string;
+  label?: string;
+  id?: string;
+}
+const { copy, title, lead, label, id } = Astro.props;
+---
+<header class="portfolio-case-header">
+  <a class="portfolio-link portfolio-link--accent portfolio-back" href={copy.prefix + '/#work'}><IconArrow size="small" />{copy.back}</a>
+  {label && <p class="portfolio-case-header__label ds-body-base">{label}</p>}
+  <h1 class="ds-title-portfolio" {id} tabindex={id ? '-1' : undefined} data-portfolio-anchor={id ? '' : undefined}>{title}</h1>
+  {lead && <p class="portfolio-prose portfolio-muted">{lead}</p>}
+</header>
+
+<style>
+  .portfolio-case-header { padding-block-start: var(--space-4); }
+  .portfolio-back :global(svg) { transform: rotate(180deg); }
+  .portfolio-case-header__label {
+    margin-block-start: var(--space-6);
+    color: var(--text-subtle);
+    font-weight: var(--weight-medium);
+  }
+  .portfolio-case-header h1 { margin-block-start: var(--space-2); }
+
+  .portfolio-case-header p:last-child { margin-block-start: var(--space-3); }
+  @media (--bp-md) {
+    .portfolio-case-header { padding-block-start: var(--space-8); }
+  }
+</style>
