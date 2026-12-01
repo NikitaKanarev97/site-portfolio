@@ -15,3 +15,14 @@ Stage 5 prompts for the owner
 1. What constraint determined the historical stock presentation, and who approved it?
 2. Is there a concrete disagreement with the manager or engineering that can be attributed and retold?
 3. Is there feedback about the catalog or path to order that the source has agreed may be quoted, or a verifiable recorded result?
+
+## Stage 4.2.3 · localized evidence update · 1 December 2026
+
+| Source theme | Current evidence | Remaining review |
+|---|---|---|
+| Error-led opening | Both Home and Partner Portal open on the healthy Catalog. EN shows USD excl. tax. The native RU desktop and mobile captures show RUB. The evidence has a visible 2026 synthetic-data label above the frame, separate from the 2024–2025 role and period. | Q1 independently reviews scan, scale and authenticity. Publication eligibility stays gated. |
+| Choice and constraint | Both alternatives have equal layout weight. The heading names the comparison and confirmation, and native RU P3 shows row 19, quantity two, both candidates, detection contrast and Apply. | Stage 5 adds verified historical context and contribution under PF-3. |
+| Motion and legibility | Localized EN/RU clips load on Play with a meaningful poster, a separate caption and native controls. The phone layout puts the native comparison still before the clip. | Q1 independently reviews both complete clips. Q2 reviews actual reference samples and records limits on timing parity. |
+| Distinct case stories and contribution | Procurement gets a wide evidence lane and balanced alternatives. Learn retains the task and reading sequence. Agent Ops retains its Home entry and PF-3 operational case plan. | 7B and 8B follow their existing gates. Stage 6 adds the independent human hiring scan after the flagship pilot. |
+
+Candidate ready for independent review. Owner confirmation follows the independent result.

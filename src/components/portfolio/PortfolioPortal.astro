@@ -5,13 +5,13 @@ import PortfolioContext from './PortfolioContext.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
 import { portfolioCopy } from '../../copy/portfolio';
-import { reviewAsset } from '../../lib/portfolio-review';
+import { portalReviewAsset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 interface Props { locale: Locale; title: string; description: string }
 const { locale, title, description } = Astro.props;
 const copy = portfolioCopy(locale);
 const p = copy.portal;
-const portalAsset = (id: string) => locale === 'en' ? reviewAsset(id) : undefined;
+const portalAsset = (id: string) => portalReviewAsset(id, locale);
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'} localOnly>
   <article class="portfolio-width procurement" data-composition="procurement">
@@ -19,21 +19,20 @@ const portalAsset = (id: string) => locale === 'en' ? reviewAsset(id) : undefine
       <PortfolioCaseHeader {copy} title={p.title} lead={p.intro} id="portal-cover" />
       <PortfolioContext items={p.caseMeta} />
       <PortfolioMedia {copy} asset={portalAsset('catalog')} narrow={portalAsset('catalog-mobile')}
-        label={p.catalog} alt={p.catalogAlt} caption={p.caption} unavailable={p.localeUnavailable} eager />
+        label={p.catalog} alt={p.catalogAlt} sourceLabel={p.source} unavailable={p.localeUnavailable} eager />
     </section>
     <section class="procurement__decision" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-decision-title">
       <div class="procurement__decision-copy">
-        <p class="ds-body-sm portfolio-muted">{p.proof}</p>
+        <p class="ds-body-sm portfolio-muted">{p.source}</p>
         <h2 id="portal-decision-title" class="ds-section-portfolio">{p.decision}</h2>
         <p class="portfolio-prose">{p.decisionIntro}</p>
       </div>
       <PortfolioContext items={p.options} comparison />
       <PortfolioMedia {copy} asset={portalAsset('resolution')} narrow={portalAsset('resolution-detail')}
         label={p.detail} alt={p.detailAlt} caption={p.detailCaption} unavailable={p.detailUnavailable} />
-      {locale === 'ru' && <p class="portfolio-prose">{p.detailCaption}</p>}
       <div class="procurement__player">
         <PortfolioPlayer {copy} clip={portalAsset('resolution-video')} poster={portalAsset('resolution-poster')}
-          label={p.video} caption={p.videoCaption} duration="24 s" />
+          label={p.video} caption={p.videoCaption} duration={p.videoDuration} />
       </div>
     </section>
     <section class="procurement__purchase" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">

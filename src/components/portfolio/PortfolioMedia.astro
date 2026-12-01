@@ -11,15 +11,17 @@ interface Props {
   label: string;
   alt: string;
   caption?: string;
+  sourceLabel?: string;
   unavailable?: string;
   eager?: boolean;
 }
 
-const { copy, asset, narrow, label, alt, caption, unavailable, eager = false } = Astro.props;
+const { copy, asset, narrow, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
 ---
 {asset ? (
   <portfolio-image class="portfolio-image">
     <figure>
+      {sourceLabel && <p class="portfolio-image__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
       <div class="portfolio-image__frame">
         <picture>
           {narrow && <source media={'(width < ' + token('bp-md') + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
@@ -105,6 +107,7 @@ const { copy, asset, narrow, label, alt, caption, unavailable, eager = false } =
 
 <style>
   .portfolio-image { display: block; min-inline-size: 0; }
+  .portfolio-image__source + .portfolio-image__frame { margin-block-start: var(--space-2); }
   .portfolio-image__frame {
     position: relative;
     overflow: hidden;

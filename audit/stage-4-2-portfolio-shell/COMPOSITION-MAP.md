@@ -14,6 +14,8 @@ NK and quick navigation → author and approved positioning → browser-testing 
 
 Stage 5 owns L1/L2, final editorial copy at 400–600 EN words, approved locale material, positive commercial evidence with attributable limits, P2/P4 and final clip selection. The three questions on stock rationale, disagreement and attributable feedback stay open.
 
+**Stage 4.2.3 update.** P1 now selects the native Catalog by locale and width. A 2026 synthetic-data label precedes it on Home and Partner Portal. RU P3 uses the G7.2 comparison at 1440×900 or 390×780, with the full desktop original in the viewer. The supported mobile decision remains readable before V02. Both alternatives retain equal visual weight. V02 plays explicitly from the action beneath its caption. RU uses a frame-timing-preserving 22.600 s MP4 delivery of the retained WebM master, with a native 09.00 s comparison poster. EN plays the retained 24.040 s delivery. The optional mobile fullscreen action appears once metadata has loaded in supporting browsers.
+
 ## TRASSIR Learn · implemented reading sample
 
 Question and personal contribution beside the task-led Home; at widths below 1024, read the question first. Main reading chapter narrows to 56 rem and shows the Material Reader with a native mobile alternate. It ends at the handoff into guided learning while keeping reference reading and program completion distinct. Two existing redesign surfaces support the story. Program media and motion wait for B8 and the Learn clip gate. Stage 8B target 265 EN words.

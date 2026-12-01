@@ -4,14 +4,14 @@ import PortfolioMedia from './PortfolioMedia.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
-import { portfolioReview, reviewAsset } from '../../lib/portfolio-review';
+import { portfolioReview, portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const { site, portal, learn, agent } = copy;
-const catalog = locale === 'en' ? reviewAsset('catalog') : undefined;
-const catalogMobile = locale === 'en' ? reviewAsset('catalog-mobile') : undefined;
+const catalog = portalReviewAsset('catalog', locale);
+const catalogMobile = portalReviewAsset('catalog-mobile', locale);
 const learnHome = reviewAsset(`learn-home-${locale}`);
 const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
 const cv = site.contact.links.find(link => !link.external);
@@ -39,7 +39,7 @@ const cv = site.contact.links.find(link => !link.external);
     </div>
     {portfolioReview && (
       <PortfolioMedia {copy} asset={catalog} narrow={catalogMobile} label={portal.catalog} alt={portal.catalogAlt}
-        caption={portal.homeCaption} unavailable={portal.localeUnavailable} eager />
+        sourceLabel={portal.source} unavailable={portal.localeUnavailable} eager />
     )}
   </section>
   <section class="portfolio-width portfolio-support" aria-labelledby="portfolio-support-heading">

@@ -5,14 +5,14 @@ import PortfolioContext from '../components/portfolio/PortfolioContext.astro';
 import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
 import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
 import { portfolioCopy } from '../copy/portfolio';
-import { reviewAsset } from '../lib/portfolio-review';
+import { portalReviewAsset, reviewAsset } from '../lib/portfolio-review';
 
 const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
 const copy = portfolioCopy(locale);
 const { portal, learn } = copy;
 const title = locale === 'ru' ? 'Компоненты портфолио' : 'Portfolio components';
 const isRu = locale === 'ru';
-const catalog = isRu ? undefined : reviewAsset('catalog');
+const catalog = portalReviewAsset('catalog', locale);
 const reader = reviewAsset('learn-reader-' + locale);
 const wideLabel = isRu ? 'Широкое поле' : 'Wide evidence';
 const readingLabel = isRu ? 'Раздел для чтения' : 'Reading chapter';
@@ -45,8 +45,8 @@ const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
           alt={swapped ? portal.catalogAlt : learn.readerAlt} />
       </div>
     </section>
-    <PortfolioPlayer {copy} clip={isRu ? undefined : reviewAsset('resolution-video')} poster={isRu ? undefined : reviewAsset('resolution-poster')}
-      label={portal.video} caption={portal.videoCaption} duration="24 s" />
+    <PortfolioPlayer {copy} clip={portalReviewAsset('resolution-video', locale)} poster={portalReviewAsset('resolution-poster', locale)}
+      label={portal.video} caption={portal.videoCaption} duration={portal.videoDuration} />
     <PortfolioMedia {copy} label={portal.catalog} alt="" />
     <PortfolioMedia {copy} label={isRu ? 'Ошибка загрузки кадра' : 'Image error'} alt="" asset={{ src: '/__portfolio-media/unavailable.png', width: 1440, height: 900 }} />
   </article>

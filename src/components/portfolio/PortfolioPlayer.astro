@@ -16,15 +16,19 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
     <figure>
       <div class="portfolio-player__frame">
         <video aria-label={label} poster={poster.src} muted playsinline preload="none" width={clip.width} height={clip.height}></video>
-        <button type="button" data-video-play hidden aria-label={`${copy.play}: ${label}`}>
-          <span aria-hidden="true">▶</span> {copy.play} · {duration}
-        </button>
       </div>
-      <figcaption class="portfolio-player__caption ds-body-sm"><strong>{label}.</strong> {caption}</figcaption>
-      <p role="status" class="ds-body-sm" data-video-status></p>
-      <p role="alert" data-video-error tabindex="-1" hidden>{copy.videoError}</p>
-      <noscript><p>{copy.videoNoScript}</p></noscript>
+      <figcaption class="portfolio-player__caption ds-body-sm"><strong>{label}.</strong>{[' ', caption]}</figcaption>
     </figure>
+    <button class="portfolio-link portfolio-link--accent portfolio-player__play" type="button" data-video-play hidden
+      aria-label={`${copy.play}: ${label} · ${duration}`}>
+      <span aria-hidden="true">▶</span> {copy.play} · {duration}
+    </button>
+    <button class="portfolio-link portfolio-link--accent portfolio-player__fullscreen" type="button" data-video-fullscreen hidden>
+      {copy.fullscreen}
+    </button>
+    <p role="status" class="ds-body-sm" data-video-status></p>
+    <p role="alert" data-video-error tabindex="-1" hidden>{copy.videoError}</p>
+    <noscript><p>{copy.videoNoScript}</p></noscript>
   </portfolio-player>
 ) : <p class="portfolio-player__missing portfolio-muted">{copy.videoUnavailable}</p>}
 
@@ -35,6 +39,7 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
     connectedCallback() {
       const video = this.querySelector('video')!;
       const play = this.querySelector<HTMLButtonElement>('[data-video-play]')!;
+      const fullscreen = this.querySelector<HTMLButtonElement>('[data-video-fullscreen]')!;
       const status = this.querySelector<HTMLElement>('[data-video-status]')!;
       const error = this.querySelector<HTMLElement>('[data-video-error]')!;
       const fail = () => {
@@ -43,6 +48,7 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
         video.load();
         video.controls = false;
         video.removeAttribute('tabindex');
+        fullscreen.hidden = true;
         status.textContent = '';
         error.hidden = false;
         error.focus({ preventScroll: true });
@@ -60,7 +66,13 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
           if (exception.name !== 'AbortError') fail();
         });
       }, { once: true });
-      video.addEventListener('loadedmetadata', () => { status.textContent = ''; });
+      video.addEventListener('loadedmetadata', () => {
+        status.textContent = '';
+        fullscreen.hidden = !document.fullscreenEnabled;
+      });
+      fullscreen.addEventListener('click', () => {
+        video.requestFullscreen().catch(() => video.focus({ preventScroll: true }));
+      });
       video.addEventListener('error', fail);
       this.observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) video.pause();
@@ -76,37 +88,23 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
 <style>
   .portfolio-player { display: block; }
   .portfolio-player__frame {
-    display: grid;
     border-radius: var(--portfolio-media-radius);
     box-shadow: 0 0 0 var(--border-width) var(--border-default);
     background: var(--portfolio-field);
     overflow: hidden;
   }
-  .portfolio-player__frame > * { grid-area: 1 / 1; }
   .portfolio-player video {
+    display: block;
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: var(--portfolio-media-ratio);
   }
   .portfolio-player video:not([controls]) { pointer-events: none; }
-  .portfolio-player__frame button {
-    z-index: 1;
-    align-self: end;
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-3);
-    padding: 0 var(--space-4);
-    min-block-size: var(--portfolio-touch);
-    color: var(--text-on-action);
-    background: var(--surface-action-primary);
-    border-radius: var(--portfolio-media-radius);
+  .portfolio-player video:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+  .portfolio-player__play { text-decoration: underline; }
+  @media (--bp-md) {
+    .portfolio-player__fullscreen { display: none; }
   }
-  @media (--can-hover) {
-    .portfolio-player__frame button:hover { background: var(--surface-action-primary-hover); }
-  }
-  .portfolio-player__frame button:active { background: var(--text-link-pressed); }
   .portfolio-player [hidden] { display: none; }
   .portfolio-player__caption, .portfolio-player [data-video-error] { padding-block-start: var(--space-3); }
   .portfolio-player__caption { color: var(--text-subtle); }

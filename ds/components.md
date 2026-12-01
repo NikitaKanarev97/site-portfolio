@@ -719,3 +719,5 @@ Case-scoped `vet/VetCase`, `VetShot`, `VetHome` compose MetaList, CaseScreen/Med
 ## Stage 4.2 · A+ native shell
 
 Portfolio layout uses the existing NK mark, skip link, Onest and canonical metadata. Navigation is inline at narrow widths. The flagship entry places title and task before evidence. Supporting work uses divided rows. PortfolioCaseHeader and PortfolioContext group title, prose and semantic role/context. Comparison places two options on the same axis. PortfolioMedia keeps the native ratio, offers a keyboard-operable full-size dialog and exposes a readable fallback. PortfolioPlayer uses a poster, manual start, native controls and offscreen pause. Existing Footer and TextLink remain shared. See [contracts](../audit/stage-4-2-portfolio-shell/DESIGN-SYSTEM.md).
+
+Stage 4.2.3 · PortfolioMedia can place a source label immediately before the image. Partner Portal review media resolves by locale, with native narrow stills and the full desktop original in the dialog. PortfolioPlayer puts its manual action below the poster and caption. On narrow screens the player offers an additional fullscreen control where the browser supports it.
