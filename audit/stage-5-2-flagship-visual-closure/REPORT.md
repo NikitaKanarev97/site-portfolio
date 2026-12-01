@@ -1,6 +1,6 @@
 # Stage 5.2 · Partner Portal
 
-**READY FOR INDEPENDENT REVIEW · designated closed candidate.** Stage 5.1 received REVISION REQUIRED after the reviewer inspected the offline master. Q1 and static Q2 were partial. The reviewer owns both decisions for Stage 5.2. Continuous visual quality and motion parity remain open.
+**Stage 5.2 ACCEPTED WITH FIXES. Stage 5.2.1 READY FOR INDEPENDENT REVIEW.** Stage 5.1 received REVISION REQUIRED after the reviewer inspected the offline master. The Stage 5.2 review closed Q1 and closed static Q2 with a backlog. Continuous visual quality and motion parity remain open.
 
 Exact base `842c5a048514eefdbce14533bc9a81df853e50ef`. Earlier Stage 5 `5861977d799e28e46728f583322aa2f431bb31cf`. Product fixture `9d031b4e60aa2acc9786806179fa31f77384ad19`. Local branch `codex/stage-5-2-flagship-visual-closure`. The external build receipt records the final SHA, changed paths and archive checksum.
 
@@ -25,16 +25,33 @@ I chose an 896 px Details lane and a roughly 304 px Cart lane at 1440. The Stage
 
 The added portrait length comes mainly from the starting quote (one unit), the approved historical fragment and the receipt. The system text is shorter and the tablet pairings share a row. At 390 the change is +10.9% EN / +11.4% RU. The narrative, labels and controls use the existing typography.
 
-| Locale | Narrative | Figure captions and provenance | Labels and controls | Total visible in article |
+| Locale · 5.1 → 5.2 → 5.2.1 | Narrative | Figure captions and provenance | Labels and controls | Total visible in article |
 | --- | --- | --- | --- | --- |
-| EN | 382 → 353 | 88 → 114 | 138 → 139 | 608 → 606 |
-| RU | 317 → 300 | 89 → 114 | 129 → 130 | 535 → 544 |
+| EN | 382 → 353 → 352 | 93 → 120 → 128 | 133 → 133 → 133 | 608 → 606 → 613 |
+| RU | 317 → 300 → 295 | 94 → 120 → 116 | 124 → 124 → 124 | 535 → 544 → 535 |
 
-Counts use the matched 1440 browser document, locale segmentation and the Stage 5.1 caption/control partition. The authorized history caption contributes to the final totals. The complete evidence pack contains the native screenshots and source hashes. See [claims and provenance](CLAIMS-AND-PROVENANCE.md), [reference comparisons](VISUAL-COMPARISONS.md) and [release security](SECURITY.md).
+Counts use the matched 1440 browser document and locale segmentation. The historical breakdown uses the same browser caption selector as 5.2.1, with controls inside figure captions counted with their captions. The system paragraph goes from 22 to 21 words in EN and from 23 to 18 in RU. See [claims and provenance](CLAIMS-AND-PROVENANCE.md), [reference comparisons](VISUAL-COMPARISONS.md) and [release security](SECURITY.md).
+
+## Stage 5.2.1
+
+База `d975511ead85734aa089ef2e153de0403808cd9c`. Приоритетный офлайн-пакет содержит парные кадры истории, подтверждения, покупки и адаптивной строки для EN/RU на 1440, 1024, 768, 390 и 360 CSS px, журнал проверок и provenance обоих новых кропов.
+
+1. Подпись кадра подтверждения сообщает, что все четыре строки подтверждены до переноса в корзину. Маршрут шестого этапа называет видео по содержанию. Таймкоды подтверждения записаны в provenance.
+2. Все четыре рублёвые суммы используют U+00A0 в разрядах и перед знаком ₽, включая alt в прежнем кейсе. Долларовые суммы уже набраны слитно. На RU 360 и 390 каждый диапазон от первой цифры до знака ₽ помещается на одной строке.
+3. Видимая EN-подпись кадра прода переводит Warehouse settings, Available и on request, указывает язык оригинала и дату Nov 18, 2026. RU-подпись сохранена.
+4. У кадра прода отключён полноразмерный просмотр. Кроп ограничен собственной шириной 286 CSS px.
+5. Текст адаптивной строки указывает, где открыть колонки широкой строки, описывает положение наличия в узкой и соседство счётчика с кнопкой. Оба фрагмента ограничены нативной шириной.
+6. Широкий Product Details заканчивается перед разделом характеристик, на `y=779` в EN и `y=823` в RU. Полноразмерный просмотр использует исходные кадры 1440×900.
+
+### Проверки
+
+Прошли 46 из 46 унаследованных, 16 из 16 редакционных и 10 из 10 целевых сценариев. Axe не нашёл нарушений в 18 состояниях. Tab после кадра прода переводит фокус к воспроизведению видео каталога. У остальных шести фигур Enter открывает диалог, Escape закрывает его и возвращает фокус на ссылку.
+
+Проверены хеши всех 63 унаследованных разрешённых медиа и двух новых кропов. Публичная сборка из 962 файлов отличается от базы только двумя неразрывными пробелами в alt прежнего RU-кейса. Сборка, Astro check, проверки контента, CSS и harmony прошли. `verify:learn` воспроизводит известное падение `Missing Learn card`.
 
 ## Gates
 
-- Q1 and Q2 require the independent reviewer. Their Stage 5.1 result and the Stage 5.2 evidence are inputs for that decision.
+- Q1 is closed and static Q2 is closed with a backlog. The Stage 5.2.1 fixes are ready for independent review. The cursor in P3 and motion parity remain in the backlog.
 - Stage 6 requires independent acceptance and an explicit sharing decision. Five to seven minutes is a target review path. The [invite and feedback form](../../tasks/review-2026-11/stage-6-pilot.md) are ready for that gate. No responses exist yet.
 - 7A and 8A keep separate product gates. 7B and 8B wait for both Stage 6 and the corresponding product gate.
 - Stage 9 remains blocked by rights, dependency remediation, final QA and the owner’s approval. The existing Learn CTA verifier fails at `Missing Learn card` on both stock revisions. Remote Vercel, native Safari and iPhone, assistive technology and real-time human viewing remain open.

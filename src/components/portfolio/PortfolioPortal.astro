@@ -43,7 +43,7 @@ const [onSelect, onConfirm] = story.decision.options;
           <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
           <p class="portfolio-prose">{text}</p>
           {id === 'shipped' && shippedStock && (
-            <PortfolioMedia {copy} asset={shippedStock} label={story.shipped.imageLabel}
+            <PortfolioMedia {copy} asset={shippedStock} viewer={false} nativeSize label={story.shipped.imageLabel}
               alt={story.shipped.imageAlt} caption={story.shipped.imageCaption} />
           )}
         </section>
@@ -106,7 +106,8 @@ const [onSelect, onConfirm] = story.decision.options;
           <p class="portfolio-prose" id="purchase-description">{story.purchase.text}</p>
         </div>
         <div class="procurement__split procurement__quote">
-          <PortfolioMedia {copy} asset={portalAsset('purchase-detail')} narrow={portalAsset('purchase-detail-inline')} narrowUntil="bp-lg"
+          <PortfolioMedia {copy} asset={portalAsset('purchase-detail-wide') ?? portalAsset('purchase-detail')}
+            narrow={portalAsset('purchase-detail-inline')} narrowUntil="bp-lg" original={portalAsset('purchase-detail')}
             label={story.purchase.still} alt={story.purchase.alt} caption={story.purchase.stillCaption} />
           <PortfolioPlayer {copy} clip={portalAsset('purchase-video')} poster={portalAsset('purchase-cart-poster')}
             descriptionId="purchase-description" label={story.purchase.label} caption={story.purchase.caption}
@@ -121,9 +122,9 @@ const [onSelect, onConfirm] = story.decision.options;
         <p class="portfolio-prose">{story.system.text}</p>
       </div>
       <div class="procurement__split procurement__specimens">
-        <PortfolioMedia {copy} asset={portalAsset('catalog-row-wide')} narrow={portalAsset('catalog-action-detail')} narrowUntil="bp-lg"
+        <PortfolioMedia {copy} asset={portalAsset('catalog-row-wide')} narrow={portalAsset('catalog-action-detail')} narrowUntil="bp-lg" nativeSize
           original={portalAsset('catalog')} label={story.system.wide} alt={story.system.wideAlt} caption={story.system.wideCaption} />
-        <PortfolioMedia {copy} asset={portalAsset(locale === 'ru' ? 'catalog-row-narrow' : 'catalog-row-decoded')}
+        <PortfolioMedia {copy} asset={portalAsset(locale === 'ru' ? 'catalog-row-narrow' : 'catalog-row-decoded')} nativeSize
           original={catalogNarrow} label={story.system.narrow} alt={story.system.narrowAlt} />
       </div>
     </section>

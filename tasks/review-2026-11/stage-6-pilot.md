@@ -1,6 +1,6 @@
 # Stage 6 · hiring review draft
 
-Send after independent Stage 5.2 acceptance and the owner’s approval of the recipient, materials and sharing method. Confirm that the review copy includes only material cleared for that audience.
+Send after independent Stage 5.2.1 acceptance and the owner’s approval of the recipient, materials and sharing method. Confirm that the review copy includes only material cleared for that audience.
 
 ## Invitation · EN
 
@@ -20,7 +20,7 @@ After skimming, what would you say the product does, what did I personally do, a
 | --- | --- | --- |
 | 0:00–0:45 | Start on Home. Open Partner Portal and skim the first fold. | Начните с главной. Откройте Partner Portal и прочитайте первый экран. |
 | 0:45–2:00 | Read the commercial redesign and skim the 2026 Catalog. | Прочитайте про коммерческий редизайн и пролистайте каталог 2026 года. |
-| 2:00–4:30 | Follow the decision link, read both alternatives, inspect line 19 and the V02 confirmation. Play V02 if helpful. | Перейдите к решению, прочитайте оба подхода, посмотрите строку 19 и подтверждение V02. При желании запустите V02. |
+| 2:00–4:30 | Follow the decision link, read both alternatives, and inspect line 19 and the confirmation. Play the specification video if helpful. | Перейдите к решению, прочитайте оба подхода и посмотрите строку 19 и подтверждение. При желании запустите видео со спецификацией. |
 | 4:30–7:00 | Skim the separate quote example, outcome and next-case link. Record your first impressions. | Просмотрите отдельный пример с расчётом цены, итог и ссылку на следующий кейс. Запишите первое впечатление. |
 
 ## Feedback template · форма ответа

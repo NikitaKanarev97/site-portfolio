@@ -10,6 +10,8 @@ interface Props {
   narrow?: ReviewAsset;
   narrowUntil?: 'bp-md' | 'bp-lg';
   original?: ReviewAsset;
+  viewer?: boolean;
+  nativeSize?: boolean;
   label: string;
   alt: string;
   caption?: string;
@@ -18,14 +20,17 @@ interface Props {
   eager?: boolean;
 }
 
-const { copy, asset, narrow, narrowUntil = 'bp-md', original, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
-const fullAsset = original ?? asset;
+const {
+  copy, asset, narrow, narrowUntil = 'bp-md', original, viewer = true, nativeSize = false,
+  label, alt, caption, sourceLabel, unavailable, eager = false,
+} = Astro.props;
+const fullAsset = viewer ? original ?? asset : undefined;
 ---
-{asset && fullAsset ? (
+{asset ? (
   <portfolio-image class="portfolio-image">
     <figure>
       {sourceLabel && <p class="portfolio-image__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
-      <div class="portfolio-image__frame">
+      <div class="portfolio-image__frame" style={nativeSize ? 'inline-size: fit-content; max-inline-size: 100%' : undefined}>
         <picture>
           {narrow && <source media={'(width < ' + token(narrowUntil) + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
           <img
@@ -43,12 +48,12 @@ const fullAsset = original ?? asset;
       </div>
       <figcaption class="portfolio-image__caption ds-body-sm">
         <span><strong>{label}.</strong>{caption && [' ', caption]}</span>
-        <a href={fullAsset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
+        {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
           {copy.open}<IconArrow direction="up-right" size="small" />
-        </a>
+        </a>}
       </figcaption>
     </figure>
-    <dialog aria-label={label} class="portfolio-image__dialog">
+    {fullAsset && <dialog aria-label={label} class="portfolio-image__dialog">
       <div class="portfolio-image__toolbar">
         <button class="portfolio-link portfolio-image__size" type="button" data-image-size aria-pressed="false">{copy.actual}</button>
         <form method="dialog"><button class="portfolio-link" type="submit" autofocus>{copy.close}</button></form>
@@ -56,7 +61,7 @@ const fullAsset = original ?? asset;
       <div class="portfolio-image__viewport" data-image-viewport tabindex="0" role="region" aria-label={alt}>
         <img alt="" data-image-full width={fullAsset.width} height={fullAsset.height} />
       </div>
-    </dialog>
+    </dialog>}
   </portfolio-image>
 ) : (
   <div class="portfolio-media-unavailable">
@@ -69,19 +74,20 @@ const fullAsset = original ?? asset;
   class PortfolioImage extends HTMLElement {
     connectedCallback() {
       const source = this.querySelector<HTMLImageElement>('[data-portfolio-image]')!;
-      const open = this.querySelector<HTMLAnchorElement>('[data-image-open]')!;
-      const full = this.querySelector<HTMLImageElement>('[data-image-full]')!;
-      const dialog = this.querySelector('dialog')!;
-      const viewport = this.querySelector<HTMLElement>('[data-image-viewport]')!;
-      const size = this.querySelector<HTMLButtonElement>('[data-image-size]')!;
+      const open = this.querySelector<HTMLAnchorElement>('[data-image-open]');
       const error = this.querySelector<HTMLElement>('[data-image-error]')!;
       const revealError = () => {
         source.style.visibility = 'hidden';
-        open.hidden = true;
+        if (open) open.hidden = true;
         error.hidden = false;
       };
       source.addEventListener('error', revealError);
       if (source.complete && !source.naturalWidth) revealError();
+      if (!open) return;
+      const full = this.querySelector<HTMLImageElement>('[data-image-full]')!;
+      const dialog = this.querySelector('dialog')!;
+      const viewport = this.querySelector<HTMLElement>('[data-image-viewport]')!;
+      const size = this.querySelector<HTMLButtonElement>('[data-image-size]')!;
       open.addEventListener('click', event => {
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
         event.preventDefault();

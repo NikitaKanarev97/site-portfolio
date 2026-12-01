@@ -729,3 +729,5 @@ Stage 5.1 · PortfolioMedia can separate the inline source crop from the full na
 ### Stage 5.2 · responsive PortfolioMedia
 
 The existing picture may select its native detail through the medium or large DS breakpoint. The default stays medium. The large breakpoint is used for the procurement Details and desktop row detail at tablet widths. Viewer originals remain separate from inline crops.
+
+Set `viewer={false}` to omit the full-size link and dialog, and `nativeSize` to cap the inline frame at the selected source's pixel width.

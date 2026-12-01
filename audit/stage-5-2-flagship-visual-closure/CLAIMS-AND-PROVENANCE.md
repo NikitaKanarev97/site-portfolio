@@ -12,3 +12,5 @@ Canonical claims C01–C13 remain in the [Stage 5 ledger](../stage-5-partner-por
 | C13 | The commercial redesign was deployed. The 2026 actions use synthetic fixture data. | The sources establish shipment and observed interface behavior. Buying time, conversion, attribution and approval rationale remain unmeasured or undocumented. |
 
 The portable package includes per-asset SHA-256 and crop rectangles, new source frames, reference boards and the exact code receipt. The full inherited V01/V02/V03 masters and deliveries remain in the Stage 5 archive. The original Stage 5.1 master retains the original EN narrow image and the complete 5.1 QA, motion and reference evidence.
+
+Stage 5.2.1 uses the same authorized production crop at its native size. The wide Product Details inline crops use `[0,0,1440,779)` EN and `[0,0,1440,823)` RU from the inherited G7.2 originals. The original 1440×900 views and the narrow inline crops retain their bytes. The private priority package records the source and crop digests in `source/crop-provenance.json`.

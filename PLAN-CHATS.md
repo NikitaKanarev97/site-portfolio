@@ -19,7 +19,7 @@
 | PF-2 | Историческая реконструкция, интервью, storyboard | Site-portfolio, `D:\Design\Cases\Case\portfolio-first-private\` | PF-1, интервью 27.11 | индекс источников, сравнение, реконструкция, storyboard, scope, оставшиеся работы | ACCEPTED WITH BACKLOG, `e8cc8300` |
 | PF-3 | Закрытие стратегии: конечный scope, storyboard, roadmap до релиза, план 7A | Site-portfolio | ревью PF-2, ответы владельца 28.11 | `audit/portfolio-first-strategy/`, DIRECTION §11.2–11.3 | **ACCEPTED WITH BACKLOG**, `959daadf` (независимая приёмка). Стратегия завершена. Владелец подтвердил O1 28.11.2026 |
 | 4 | Сайт: система оболочки и набор блоков истории | Site-portfolio | этапы 0, 3 | обновлённые `ds/`, две композиции и контракт третьей | 4.1/4.1.1: редакционная основа ACCEPTED WITH BACKLOG. 4.2: локальная реализация A+ для независимого ревью. Vet/Pawly/Webflow — решение владельца |
-| 5 | Partner Portal: кейс | Site-portfolio | принятый продукт G7.2 и сохранённая оболочка A+ | кейс EN/RU и материалы для закрытого ревью | 5.1 **REVISION REQUIRED**, Q1/Q2 частично. 5.2 **READY FOR INDEPENDENT REVIEW** · локальный кандидат, закрытый пакет, Q1/Q2 ожидают решения. [Отчёт](audit/stage-5-2-flagship-visual-closure/REPORT.md) |
+| 5 | Partner Portal: кейс | Site-portfolio | принятый продукт G7.2 и сохранённая оболочка A+ | кейс EN/RU и материалы для закрытого ревью | **5.2.1 READY FOR INDEPENDENT REVIEW** · 5.2 **ACCEPTED WITH FIXES**. Q1 закрыт, статическая часть Q2 закрыта с бэклогом. [Отчёт](audit/stage-5-2-flagship-visual-closure/REPORT.md) |
 | 6 | Внешняя проверка (ворота) | — | независимая приёмка пилота и разрешение на передачу | `tasks/review-2026-11/pilot-feedback.md`; решение владельца | Ожидает оба условия. [Черновик приглашения и маршрут](tasks/review-2026-11/stage-6-pilot.md) |
 | 7A | Agent Ops: Final Design Refinement — Review Queue, Run Detail, Action Approvals | Agent-ops-console | отдельный implementation brief ChatGPT (G3) | ветка `claude/agent-ops-final-refinement`, BEFORE/AFTER, QA, приёмка ChatGPT | — · параллельно с этапом 3, не ждёт этапа 6 |
 | 7 (7B) | Agent Ops: кейс | Site-portfolio | этапы 6 и 7A | ветка кейса | Ожидает оба условия |
@@ -290,6 +290,8 @@ Git: ветка stage-4-site-system от зафиксированного base S
 ## Этап 5 — Partner Portal: кейс
 
 **01.12.2026.** Stage 5.1 (`842c5a04`) получил **REVISION REQUIRED** после просмотра офлайн-архива. Q1 и статическая часть Q2 частично закрыты, сопоставимость движения остаётся открытой. Stage 5.2 уточняет четыре блока доказательств в локальном кандидате. PF-3, продуктовый источник G7.2 и решения A+ сохраняются. [Stage 5.2 · отчёт](audit/stage-5-2-flagship-visual-closure/REPORT.md).
+
+**01.12.2026.** Stage 5.2 (`d975511e`) получил **ACCEPTED WITH FIXES**. Q1 закрыт, статическая часть Q2 закрыта с бэклогом. **5.2.1 READY FOR INDEPENDENT REVIEW** закрывает замечания к подписям, суммам и масштабу кадров. Сопоставимость движения остаётся открытой. [Stage 5.2.1 · отчёт](audit/stage-5-2-flagship-visual-closure/REPORT.md#stage-521).
 
 **Зачем:** главный кейс в трёх слоях — реальная работа, рост суждения, решения с бизнес-смыслом.
 **Навыки:** `case-refresh`
