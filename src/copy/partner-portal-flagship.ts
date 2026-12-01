@@ -29,6 +29,9 @@ export function partnerPortalFlagship(locale: Locale) {
       ),
     },
     shipped: {
+      imageLabel: t('Production Catalog', 'Каталог в проде'),
+      imageAlt: t('Warehouse settings sit above one availability column. The displayed product is available on request.', 'Настройка складов над единой колонкой «Доступно». Показанный товар доступен под запрос.'),
+      imageCaption: t('Original Russian interface · captured 18 Nov 2026.', 'Кадр интерфейса от 18.11.2026.'),
       title: t('What shipped in 2025', 'Что вышло в 2025 году'),
       text: t(
         'Order tracking gained named steps. Catalog rows gained a thumbnail and a clear action: add to cart or request a stock alert. The shipped list used one availability column and a separate warehouse setting. Comparing technical characteristics still meant opening individual product pages.',
@@ -65,6 +68,9 @@ export function partnerPortalFlagship(locale: Locale) {
         { term: t('Confirm', 'Подтверждение'), value: t('The buyer selects the recorder with object detection and clicks Apply. The receipt confirms all four lines.', 'Закупщик выбирает регистратор с распознаванием и нажимает «Применить». Сводка подтверждает все четыре строки.') },
         { term: t('Review the Cart', 'Проверка корзины'), value: t('The Cart receives four lines, including two units of the selected recorder.', 'В корзину переходят четыре позиции, в том числе две единицы выбранного регистратора.') },
       ],
+      receipt: t('V02 confirmation', 'Подтверждение в V02'),
+      receiptAlt: t('Four of four specification lines confirmed. Ready for commercial review.', 'Подтверждено 4 из 4 строк. Можно проверить условия закупки.'),
+      receiptCaption: t('18.52 s · before transfer to Cart.', '16,92 с · до переноса в корзину.'),
       caption: t('Cropped parse result · three exact matches, one line to review.', 'Фрагмент результата разбора · три точных совпадения, одна строка на проверку.'),
       duration: t('24.04 s', '21,76 с'),
     },
@@ -75,8 +81,8 @@ export function partnerPortalFlagship(locale: Locale) {
         'В отдельном примере закупщик меняет количество в карточке товара с одной единицы до трёх. Цена обновляется: 38 700 ₽ без НДС, 7 740 ₽ НДС, 46 440 ₽ всего. В корзине сохраняются и три единицы, и расчёт.',
       ),
       still: t('Product Details', 'Карточка товара'),
-      alt: t('The quote for three units shows $447.00 and the Add to cart action.', 'В расчёте для трёх единиц видны сумма без НДС, НДС, итог и кнопка добавления в корзину.'),
-      stillCaption: t('Cropped quote before adding.', 'Фрагмент расчёта до добавления.'),
+      alt: t('The camera photo and quote for one unit at $149.00 excluding tax. The full view also shows key specifications.', 'Фото камеры и расчёт для одной единицы: 12 900 ₽ без НДС. В полном кадре видны и ключевые характеристики.'),
+      stillCaption: t('Starting quote for one camera.', 'Исходный расчёт для одной камеры.'),
       label: t('Product Details and Cart', 'Карточка товара и корзина'),
       caption: t('Cropped Cart frame · quantity and line total after adding.', 'Фрагмент корзины · количество и сумма после добавления.'),
       duration: t('13.32 s', '12,28 с'),
@@ -84,13 +90,13 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'The 2026 catalog uses the same product fields and action rules at both widths. Resolution, lens and protection rating line up in desktop columns and stack on a phone. Availability stays with the item and quantity stays next to Add to cart, so the buying decision reads in the same order.',
-        'В каталоге 2026 года обе раскладки используют одни поля товара и правила действий. На большом экране разрешение, объектив и класс защиты идут по колонкам, на телефоне — внутри строки товара. Наличие видно рядом с товаром, а количество — рядом с кнопкой добавления.',
+        'Resolution, lens, rating and availability move from columns to a stack. Quantity and Add to cart stay together for the same camera.',
+        'Разрешение, объектив, класс защиты и наличие переходят из колонок в вертикальную раскладку. Счётчик и кнопка «В корзину» остаются рядом у той же камеры.',
       ),
       wide: t('Desktop row', 'На большом экране'),
       narrow: t('Narrow row', 'На узком экране'),
-      crop: t('Cropped Catalog frame.', 'Фрагмент кадра каталога.'),
-      wideAlt: t('The desktop row shows the camera’s specifications and availability in columns, with quantity next to Add to cart.', 'В широкой строке характеристики и наличие показаны по колонкам, количество стоит рядом с кнопкой «В корзину».'),
+      wideCaption: t('Quantity and action. Open for full context.', 'Количество и действие. Полная строка в увеличении.'),
+      wideAlt: t('Desktop quantity controls next to Add to cart. The full row also shows specifications and availability in columns.', 'На широком экране счётчик рядом с кнопкой «В корзину». В полной строке характеристики и наличие показаны по колонкам.'),
       narrowAlt: t('The same camera stacks its specifications and availability above the quantity and Add to cart controls.', 'У той же камеры характеристики и наличие размещены над счётчиком количества и кнопкой «В корзину».'),
     },
     outcome: {

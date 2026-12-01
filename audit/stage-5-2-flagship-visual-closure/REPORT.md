@@ -1,0 +1,40 @@
+# Stage 5.2 · Partner Portal
+
+**READY FOR INDEPENDENT REVIEW · designated closed candidate.** Stage 5.1 received REVISION REQUIRED after the reviewer inspected the offline master. Q1 and static Q2 were partial. The reviewer owns both decisions for Stage 5.2. Continuous visual quality and motion parity remain open.
+
+Exact base `842c5a048514eefdbce14533bc9a81df853e50ef`. Earlier Stage 5 `5861977d799e28e46728f583322aa2f431bb31cf`. Product fixture `9d031b4e60aa2acc9786806179fa31f77384ad19`. Local branch `codex/stage-5-2-flagship-visual-closure`. The external build receipt records the final SHA, changed paths and archive checksum.
+
+| Chapter | Stage 5.2 evidence | What to verify independently |
+| --- | --- | --- |
+| Opening | The localized portfolio hero uses a Portal-only EN recapture at the original 390×780 geometry. All eight G7.2 product images decoded in EN/RU at 360/390 and 1440. The blank squares are baked into the earlier PNG. The original timing remains unobserved, and the fresh state indicates a capture readiness issue. | Role, team, date and decision jump remain visible. At 360/390 the visible EN pixel differences stay within the Catalog image. The other ten first folds are pixel-identical. |
+| Commercial work | The one authorized masked production crop shows a separate warehouse setting above a single availability column. The deployed redesign dates from 2025 and the source was captured 18 November 2026. | Distinguish the shipped Russian UI from the green 2026 synthetic-data Catalog. The crop supports the stock layout and leaves process alternatives in text. |
+| Decision | The Stage 5.1 P3 assets and full-size viewer retain their original bytes. EN 18.52 s and RU 16.92 s in V02 show four lines confirmed before transfer. The compact crop opens the entire receipt frame. The parse poster and text explain the start of the same V02 run. | Keep P3 first in the visual hierarchy. The receipt proves confirmation, and V02 then shows four lines in Cart. V03 is the separate camera example. |
+| Purchase | The original Product Details frame establishes the photo, key specifications, and one-unit quote. The localized native crop at widths below 1024 shows the initial quote and camera thumbnail. V03 supports the transition to three units with its Cart poster and manual playback. | The EN line shows $447.00 excluding tax in Cart. The RU three-unit quote explains 38 700 ₽ before VAT, 7 740 ₽ VAT and 46 440 ₽ gross. The RU Cart poster shows 38 700 ₽ net. |
+| Responsive row | The real KX-2CB4046F2-I before-add state appears twice. Desktop has the full row at 1024 and above. Smaller widths show the desktop action detail and the full stacked narrow row. Both link to context. | Specifications and availability can be inspected through the full desktop original. The side-by-side widths show the fixed quantity/action relationship. The EN narrow row now contains the camera photo. |
+
+I chose an 896 px Details lane and a roughly 304 px Cart lane at 1440. The Stage 5.1 side-by-side micro-crops made amounts easy to scan and obscured the product's structure. The revised desktop layout gives the complete Product Details context the larger lane. At 768 the native quote and Cart sit side by side, and at 390 they stack. The restored detail and clear state labels add vertical reading space. The cart clip remains a supplementary manual control with a full-screen option where the browser supports one.
+
+| Matched viewport | Stage 5.1 EN → 5.2 | Stage 5.1 RU → 5.2 |
+| --- | --- | --- |
+| 1440 × 900 | 5,690 → 6,010 px · +320 | 5,794 → 6,102 px · +308 |
+| 1024 × 768 | 5,027 → 5,183 px · +156 | 5,148 → 5,371 px · +223 |
+| 768 × 1024 | 4,629 → 5,106 px · +477 | 4,844 → 5,321 px · +477 |
+| 390 × 844 | 6,938 → 7,696 px · +758 | 7,278 → 8,107 px · +829 |
+| 360 × 800 | 6,993 → 7,722 px · +729 | 7,409 → 8,185 px · +776 |
+| 844 × 390 | 4,625 → 5,167 px · +542 | 4,776 → 5,381 px · +605 |
+
+The added portrait length comes mainly from the starting quote (one unit), the approved historical fragment and the receipt. The system text is shorter and the tablet pairings share a row. At 390 the change is +10.9% EN / +11.4% RU. The narrative, labels and controls use the existing typography.
+
+| Locale | Narrative | Figure captions and provenance | Labels and controls | Total visible in article |
+| --- | --- | --- | --- | --- |
+| EN | 382 → 353 | 88 → 101 | 138 → 139 | 608 → 593 |
+| RU | 317 → 300 | 89 → 103 | 129 → 130 | 535 → 533 |
+
+Counts use the matched 1440 browser document and locale segmentation. The complete evidence pack contains the native screenshots and source hashes. See [claims and provenance](CLAIMS-AND-PROVENANCE.md), [reference comparisons](VISUAL-COMPARISONS.md) and [release security](SECURITY.md).
+
+## Gates
+
+- Q1 and Q2 require the independent reviewer. Their Stage 5.1 result and the Stage 5.2 evidence are inputs for that decision.
+- Stage 6 requires independent acceptance and an explicit sharing decision. Five to seven minutes is a target review path. The [invite and feedback form](../../tasks/review-2026-11/stage-6-pilot.md) are ready for that gate. No responses exist yet.
+- 7A and 8A keep separate product gates. 7B and 8B wait for both Stage 6 and the corresponding product gate.
+- Stage 9 remains blocked by rights, dependency remediation, final QA and the owner’s approval. The existing Learn CTA verifier fails at `Missing Learn card` on both stock revisions. Remote Vercel, native Safari and iPhone, assistive technology and real-time human viewing remain open.

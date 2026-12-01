@@ -1,0 +1,18 @@
+# Stage 5.2 · separate security remediation plan
+
+**Release blocked.** Fresh audits on 1 December 2026 returned exit 1. The all-dependency graph reports 1 critical, 10 high, 3 moderate and 1 low package findings. The production graph reports 1 critical, 9 high, 1 moderate and 1 low. The lockfile is unchanged. The private evidence includes both npm reports and a per-advisory ledger of 63 unique IDs, npm ranges, installed versions, authoritative patched versions and production graph membership. The GitHub-reviewed records were checked via the OSV advisory mirror or GitHub Advisory Database.
+
+| Package family | Locked and fixed versions | Local reachability and release check |
+| --- | --- | --- |
+| Astro | 5.18.2. The critical AVIF issue is fixed in 7.2.8. The verified direct Astro rows include patches through 7.4.7. npm proposed 7.4.13 when resolving the graph. [Critical advisory](https://github.com/advisories/GHSA-26w7-cxv4-gfx2) | The local build is prerendered static without an adapter. No public image optimization endpoint or server actions were observed in the local build. Build and development still execute Astro. Inventory the asset inputs and verify hosted settings in the release workflow. |
+| Astro image endpoint issue | Astro patch 7.4.7 for GHSA-r3h5-4585-7x3w. [Advisory](https://github.com/advisories/GHSA-r3h5-4585-7x3w) | The described request path needs the Node adapter and an image service. This local build has neither a Node adapter nor a dynamic image route. |
+| sharp and satori | sharp 0.34.5 and 0.35.3, patched through 0.35.5 for the reported rows. satori 0.33.4, patched 0.33.5. fflate 0.7.3, patch in the 0.7 line is 0.7.5. | Build-time asset and OG processing are the relevant surfaces. Verify only known and approved inputs enter image and font processing. Check both direct and Astro-transitive installations. |
+| Vite and esbuild | Vite 6.4.3, patched 6-line version 6.4.4. esbuild 0.27.7, patched 0.28.1. | Local tooling is reachable when building or running a dev server. Review listens on loopback. Keep that perimeter and verify build tooling independently of the static site. |
+| Devalue, Zod, Undici | devalue 5.9.1 → 5.9.3. zod 3.25.76 → verified fix 4.6.6. undici 8.10.0 → 8.12.2 on the 8.x line. | Follow parents and inventory data entering serialization, validation and HTTP. Flag server-only affected features separately from the npm production graph. `zod-to-ts` is a dependent finding via Zod. |
+| Parsers and CSS tooling | fast-uri 3.1.6 → 3.1.9 on 3.x, js-yaml 4.3.1 → 4.3.2, smol-toml 1.8.0 → 1.9.0, source-map-js 1.2.1 → 1.2.2, SVGO 4.0.2 → 4.1.0. | Locate transitive parents and the relevant build/development inputs. Confirm affected dependency instances clear in the resolved graph. |
+
+1. Start a dedicated dependency branch from the release candidate after owner approval. Evaluate a supported Astro major and Node version against the patched ranges, then update each parent deliberately. Review the resolved lockfile and both audit graphs. Track remaining findings by advisory, package instance and runtime path.
+2. Run clean install, static build, scoped CSS/content/typecheck, browser, accessibility, public route and private boundary checks. Verify generated images and OG cards on trusted representative inputs, then compare public artifacts with the previous build.
+3. Inspect the actual Vercel adapter, serving configuration and deployed artifact paths in the owner-approved release workflow. Verify patch reachability and retest production parity before asking for release approval.
+
+This branch keeps the existing dependencies and deployment configuration. Local static observations describe the checked build. Remote Vercel remains unverified.

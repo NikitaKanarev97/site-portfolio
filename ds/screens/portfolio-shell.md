@@ -16,3 +16,7 @@ The media geometry stays native. P1, P3 and Product Details select native narrow
 ## Stage 5.1 · evidence order within the flagship
 
 The opening uses the Stage 5 composition. Three historical sections sit under a single rule. The 2026 sequence uses a Catalog result crop and then a decision band with two parallel alternatives and one marked choice. The selected P3 sits before the supporting parse and receipt walkthrough. A compact quote crop and Cart poster support the separate purchase example. A pair of native catalog row crops shows the same technical fields and quantity/action rule at two widths. The close remains two plain links before the shared contact. Full native sources open through PortfolioMedia. Player posters preserve the delivery ratio and its space before manual Play.
+
+## Stage 5.2 · native evidence in the flagship
+
+The EN narrow opening uses a Portal-specific decoded Catalog capture. Home retains its own asset. Selected P3 remains the first and largest decision proof. The sequence and the V02 confirmation crop share one support lane next to the manual walkthrough. The V03 chapter pairs full Product Details and a localized native starting quote on phones with the separate three-unit Cart poster. The system keeps the two real specimen widths and uses the desktop action detail on phones. Each figure retains full-size access. The owner-cleared production stock crop sits with the shipped chapter in the local candidate.

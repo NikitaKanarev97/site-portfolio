@@ -7,7 +7,7 @@ import PortfolioPlayer from './PortfolioPlayer.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
-import { portalReviewAsset } from '../../lib/portfolio-review';
+import { portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 
 interface Props { locale: Locale; title: string; description: string }
@@ -16,6 +16,8 @@ const copy = portfolioCopy(locale);
 const p = copy.portal;
 const story = partnerPortalFlagship(locale);
 const portalAsset = (id: string) => portalReviewAsset(id, locale);
+const catalogNarrow = portalAsset(locale === 'ru' ? 'catalog-mobile' : 'portal-catalog-mobile');
+const shippedStock = reviewAsset('portal-shipped-stock');
 const history = [
   { id: 'diagnosis', ...story.broken },
   { id: 'process', ...story.process },
@@ -31,7 +33,7 @@ const [onSelect, onConfirm] = story.decision.options;
       <a class="portfolio-link portfolio-link--accent procurement__jump" href="#decision">
         {story.jump}<IconArrow direction="down" size="small" />
       </a>
-      <PortfolioMedia {copy} asset={portalAsset('catalog')} narrow={portalAsset('catalog-mobile')}
+      <PortfolioMedia {copy} asset={portalAsset('catalog')} narrow={catalogNarrow}
         label={p.catalog} alt={p.catalogAlt} sourceLabel={story.source} unavailable={p.localeUnavailable} eager />
     </section>
 
@@ -40,6 +42,10 @@ const [onSelect, onConfirm] = story.decision.options;
         <section id={id} tabindex="-1" data-portfolio-anchor aria-labelledby={id + '-title'}>
           <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
           <p class="portfolio-prose">{text}</p>
+          {id === 'shipped' && shippedStock && (
+            <PortfolioMedia {copy} asset={shippedStock} label={story.shipped.imageLabel}
+              alt={story.shipped.imageAlt} caption={story.shipped.imageCaption} />
+          )}
         </section>
       ))}
     </div>
@@ -79,11 +85,15 @@ const [onSelect, onConfirm] = story.decision.options;
           original={portalAsset('resolution-selection-full')} label={story.decision.proof} alt={story.decision.proofAlt}
           caption={story.decision.proofCaption} sourceLabel={story.source} unavailable={p.detailUnavailable} />
         <div class="procurement__player procurement__split">
-          <dl class="procurement__sequence" id="specification-sequence">
-            {story.decision.sequence.map(({ term, value }) => (
-              <div><dt>{term}</dt><dd class="portfolio-prose">{value}</dd></div>
-            ))}
-          </dl>
+          <div class="procurement__resolution-support">
+            <dl class="procurement__sequence" id="specification-sequence">
+              {story.decision.sequence.map(({ term, value }) => (
+                <div><dt>{term}</dt><dd class="portfolio-prose">{value}</dd></div>
+              ))}
+            </dl>
+            <PortfolioMedia {copy} asset={portalAsset('resolution-receipt')} original={portalAsset('resolution-receipt-full')}
+              label={story.decision.receipt} alt={story.decision.receiptAlt} caption={story.decision.receiptCaption} />
+          </div>
           <PortfolioPlayer {copy} clip={portalAsset('resolution-video')} poster={portalAsset('resolution-parse-poster')}
             descriptionId="specification-sequence" label={p.video} caption={story.decision.caption}
             duration={story.decision.duration} />
@@ -96,7 +106,7 @@ const [onSelect, onConfirm] = story.decision.options;
           <p class="portfolio-prose" id="purchase-description">{story.purchase.text}</p>
         </div>
         <div class="procurement__split procurement__quote">
-          <PortfolioMedia {copy} asset={portalAsset('purchase-quote')} original={portalAsset('purchase-quote-full')}
+          <PortfolioMedia {copy} asset={portalAsset('purchase-detail')} narrow={portalAsset('purchase-detail-inline')} narrowUntil="bp-lg"
             label={story.purchase.still} alt={story.purchase.alt} caption={story.purchase.stillCaption} />
           <PortfolioPlayer {copy} clip={portalAsset('purchase-video')} poster={portalAsset('purchase-cart-poster')}
             descriptionId="purchase-description" label={story.purchase.label} caption={story.purchase.caption}
@@ -110,11 +120,11 @@ const [onSelect, onConfirm] = story.decision.options;
         <h2 class="ds-section-portfolio" id="design-system-title">{story.system.title}</h2>
         <p class="portfolio-prose">{story.system.text}</p>
       </div>
-      <div class="procurement__split">
-        <PortfolioMedia {copy} asset={portalAsset('catalog-row-wide')} original={portalAsset('catalog')}
-          label={story.system.wide} alt={story.system.wideAlt} caption={story.system.crop} />
-        <PortfolioMedia {copy} asset={portalAsset('catalog-row-narrow')} original={portalAsset('catalog-mobile')}
-          label={story.system.narrow} alt={story.system.narrowAlt} caption={story.system.crop} />
+      <div class="procurement__split procurement__specimens">
+        <PortfolioMedia {copy} asset={portalAsset('catalog-row-wide')} narrow={portalAsset('catalog-action-detail')} narrowUntil="bp-lg"
+          original={portalAsset('catalog')} label={story.system.wide} alt={story.system.wideAlt} caption={story.system.wideCaption} />
+        <PortfolioMedia {copy} asset={portalAsset(locale === 'ru' ? 'catalog-row-narrow' : 'catalog-row-decoded')}
+          original={catalogNarrow} label={story.system.narrow} alt={story.system.narrowAlt} />
       </div>
     </section>
     <section class="procurement__outcome procurement__chapter-copy" id="outcome" tabindex="-1" data-portfolio-anchor aria-labelledby="outcome-title">
@@ -150,6 +160,7 @@ const [onSelect, onConfirm] = story.decision.options;
   .procurement__chapter-copy > * + *, .procurement__history h2 + p {
     margin-block-start: var(--space-2);
   }
+  .procurement__history section > :global(portfolio-image) { margin-block-start: var(--space-4); }
   .procurement__period {
     display: grid;
     gap: var(--space-2);
@@ -176,8 +187,15 @@ const [onSelect, onConfirm] = story.decision.options;
     color: var(--text-subtle);
   }
   .procurement__sequence > div + div { margin-block-start: var(--space-3); }
-  .procurement__quote > :global(portfolio-image) { max-inline-size: calc(var(--portfolio-reader) / 2); }
-  .procurement__system :global(portfolio-image:last-child) { max-inline-size: calc(var(--portfolio-reader) / 2); }
+  .procurement__resolution-support {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .procurement__resolution-support > :global(portfolio-image),
+  .procurement__quote > :global(portfolio-player),
+  .procurement__specimens > :global(portfolio-image:last-child) {
+    max-inline-size: calc(var(--portfolio-reader) / 2);
+  }
   .procurement__closing {
     display: flex;
     flex-wrap: wrap;
@@ -192,6 +210,11 @@ const [onSelect, onConfirm] = story.decision.options;
     .procurement__split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
     .procurement__split > :global(portfolio-player) { max-inline-size: var(--measure-case); }
     .procurement__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .procurement__system .procurement__split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .procurement__quote, .procurement__specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (--bp-lg) {
+    .procurement__quote, .procurement__specimens {
+      grid-template-columns: minmax(0, var(--portfolio-reader)) minmax(calc(var(--portfolio-reader) / 3), 1fr);
+    }
   }
 </style>

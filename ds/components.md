@@ -725,3 +725,7 @@ Stage 4.2.3 · PortfolioMedia can place a source label immediately before the im
 Stage 5 · The private flagship reuses PortfolioCaseHeader, PortfolioContext, PortfolioMedia and PortfolioPlayer. PortfolioContext offers compact inline fact pairs on narrow screens. PortfolioPlayer can put an explicit source label above the poster. V02 spans the evidence lane while V01 and V03 stay within the reader measure.
 
 Stage 5.1 · PortfolioMedia can separate the inline source crop from the full native viewer image. Width and height follow the image in each context. PortfolioPlayer can reference the chapter’s visible text alternative using `descriptionId`. Both options are opt-in. The Partner Portal owns the editorial spacing and comparison emphasis.
+
+### Stage 5.2 · responsive PortfolioMedia
+
+The existing picture may select its native detail through the medium or large DS breakpoint. The default stays medium. The large breakpoint is used for the procurement Details and desktop row detail at tablet widths. Viewer originals remain separate from inline crops.

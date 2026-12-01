@@ -8,6 +8,7 @@ interface Props {
   copy: PortfolioCopy;
   asset?: ReviewAsset;
   narrow?: ReviewAsset;
+  narrowUntil?: 'bp-md' | 'bp-lg';
   original?: ReviewAsset;
   label: string;
   alt: string;
@@ -17,7 +18,7 @@ interface Props {
   eager?: boolean;
 }
 
-const { copy, asset, narrow, original, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
+const { copy, asset, narrow, narrowUntil = 'bp-md', original, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
 const fullAsset = original ?? asset;
 ---
 {asset && fullAsset ? (
@@ -26,7 +27,7 @@ const fullAsset = original ?? asset;
       {sourceLabel && <p class="portfolio-image__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
       <div class="portfolio-image__frame">
         <picture>
-          {narrow && <source media={'(width < ' + token('bp-md') + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
+          {narrow && <source media={'(width < ' + token(narrowUntil) + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
           <img
             data-portfolio-image
             src={asset.src}
