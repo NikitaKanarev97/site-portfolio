@@ -8,6 +8,7 @@ interface Props {
   copy: PortfolioCopy;
   asset?: ReviewAsset;
   narrow?: ReviewAsset;
+  original?: ReviewAsset;
   label: string;
   alt: string;
   caption?: string;
@@ -16,9 +17,10 @@ interface Props {
   eager?: boolean;
 }
 
-const { copy, asset, narrow, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
+const { copy, asset, narrow, original, label, alt, caption, sourceLabel, unavailable, eager = false } = Astro.props;
+const fullAsset = original ?? asset;
 ---
-{asset ? (
+{asset && fullAsset ? (
   <portfolio-image class="portfolio-image">
     <figure>
       {sourceLabel && <p class="portfolio-image__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
@@ -40,7 +42,7 @@ const { copy, asset, narrow, label, alt, caption, sourceLabel, unavailable, eage
       </div>
       <figcaption class="portfolio-image__caption ds-body-sm">
         <span><strong>{label}.</strong>{caption && [' ', caption]}</span>
-        <a href={asset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
+        <a href={fullAsset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
           {copy.open}<IconArrow direction="up-right" size="small" />
         </a>
       </figcaption>
@@ -51,7 +53,7 @@ const { copy, asset, narrow, label, alt, caption, sourceLabel, unavailable, eage
         <form method="dialog"><button class="portfolio-link" type="submit" autofocus>{copy.close}</button></form>
       </div>
       <div class="portfolio-image__viewport" data-image-viewport tabindex="0" role="region" aria-label={alt}>
-        <img alt="" data-image-full width={asset.width} height={asset.height} />
+        <img alt="" data-image-full width={fullAsset.width} height={fullAsset.height} />
       </div>
     </dialog>
   </portfolio-image>

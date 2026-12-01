@@ -42,8 +42,6 @@ export function portfolioCopy(locale: Locale) {
       source: t('2026 rework · synthetic data', 'Переработка 2026 года · синтетические данные'),
       localeUnavailable: t('The Catalog still is unavailable in this review.', 'Русский кадр каталога этой версии недоступен для ревью.'),
       detail: t('Resolution Center', 'Разбор спецификации'),
-      detailAlt: t('Row 19 requests two units. The candidates differ on object detection. Apply is unavailable before selection.', 'Для строки 19 запрошены две единицы. Варианты различаются наличием детекции объектов. До выбора кнопка «Применить» недоступна.'),
-      detailCaption: t('Line 19 requests two units. One match supports object detection. Apply stays disabled until the buyer selects a candidate.', 'Для строки 19 запрошены две единицы. Один из вариантов поддерживает детекцию объектов. Кнопка «Применить» становится доступна после выбора.'),
       detailUnavailable: t('The comparison still is unavailable in this review.', 'Русский кадр сравнения этой версии недоступен для ревью.'),
       video: t('Specification resolution', 'Замена в спецификации'),
     },

@@ -723,3 +723,5 @@ Portfolio layout uses the existing NK mark, skip link, Onest and canonical metad
 Stage 4.2.3 · PortfolioMedia can place a source label immediately before the image. Partner Portal review media resolves by locale, with native narrow stills and the full desktop original in the dialog. PortfolioPlayer puts its manual action below the poster and caption. On narrow screens the player offers an additional fullscreen control where the browser supports it.
 
 Stage 5 · The private flagship reuses PortfolioCaseHeader, PortfolioContext, PortfolioMedia and PortfolioPlayer. PortfolioContext offers compact inline fact pairs on narrow screens. PortfolioPlayer can put an explicit source label above the poster. V02 spans the evidence lane while V01 and V03 stay within the reader measure.
+
+Stage 5.1 · PortfolioMedia can separate the inline source crop from the full native viewer image. Width and height follow the image in each context. PortfolioPlayer can reference the chapter’s visible text alternative using `descriptionId`. Both options are opt-in. The Partner Portal owns the editorial spacing and comparison emphasis.

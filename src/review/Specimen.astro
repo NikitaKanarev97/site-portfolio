@@ -47,7 +47,7 @@ const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
           alt={swapped ? portal.catalogAlt : learn.readerAlt} />
       </div>
     </section>
-    <PortfolioPlayer {copy} clip={portalReviewAsset('resolution-video', locale)} poster={portalReviewAsset('resolution-poster', locale)}
+    <PortfolioPlayer {copy} clip={portalReviewAsset('resolution-video', locale)} poster={portalReviewAsset('resolution-parse-poster', locale)}
       label={portal.video} caption={decision.caption} duration={decision.duration} />
     <PortfolioMedia {copy} label={portal.catalog} alt="" />
     <PortfolioMedia {copy} label={isRu ? 'Ошибка загрузки кадра' : 'Image error'} alt="" asset={{ src: '/__portfolio-media/unavailable.png', width: 1440, height: 900 }} />

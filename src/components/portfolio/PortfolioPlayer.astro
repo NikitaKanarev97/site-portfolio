@@ -6,18 +6,19 @@ interface Props {
   clip?: ReviewAsset;
   poster?: ReviewAsset;
   sourceLabel?: string;
+  descriptionId?: string;
   label: string;
   caption: string;
   duration: string;
 }
-const { copy, clip, poster, sourceLabel, label, caption, duration } = Astro.props;
+const { copy, clip, poster, sourceLabel, descriptionId, label, caption, duration } = Astro.props;
 ---
 {clip && poster ? (
   <portfolio-player class="portfolio-player" data-src={clip.src} data-loading={copy.loading}>
     <figure>
       {sourceLabel && <p class="portfolio-player__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
       <div class="portfolio-player__frame">
-        <video aria-label={label} poster={poster.src} muted playsinline preload="none" width={clip.width} height={clip.height}></video>
+        <video aria-label={label} aria-describedby={descriptionId} poster={poster.src} muted playsinline preload="none" width={clip.width} height={clip.height}></video>
       </div>
       <figcaption class="portfolio-player__caption ds-body-sm"><strong>{label}.</strong>{[' ', caption]}</figcaption>
     </figure>
