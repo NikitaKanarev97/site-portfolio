@@ -27,10 +27,10 @@ The added portrait length comes mainly from the starting quote (one unit), the a
 
 | Locale | Narrative | Figure captions and provenance | Labels and controls | Total visible in article |
 | --- | --- | --- | --- | --- |
-| EN | 382 → 353 | 88 → 101 | 138 → 139 | 608 → 593 |
-| RU | 317 → 300 | 89 → 103 | 129 → 130 | 535 → 533 |
+| EN | 382 → 353 | 88 → 114 | 138 → 139 | 608 → 606 |
+| RU | 317 → 300 | 89 → 114 | 129 → 130 | 535 → 544 |
 
-Counts use the matched 1440 browser document and locale segmentation. The complete evidence pack contains the native screenshots and source hashes. See [claims and provenance](CLAIMS-AND-PROVENANCE.md), [reference comparisons](VISUAL-COMPARISONS.md) and [release security](SECURITY.md).
+Counts use the matched 1440 browser document, locale segmentation and the Stage 5.1 caption/control partition. The authorized history caption contributes to the final totals. The complete evidence pack contains the native screenshots and source hashes. See [claims and provenance](CLAIMS-AND-PROVENANCE.md), [reference comparisons](VISUAL-COMPARISONS.md) and [release security](SECURITY.md).
 
 ## Gates
 
