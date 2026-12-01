@@ -4,12 +4,14 @@ import PortfolioCaseHeader from '../components/portfolio/PortfolioCaseHeader.ast
 import PortfolioContext from '../components/portfolio/PortfolioContext.astro';
 import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
 import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
+import { partnerPortalFlagship } from '../copy/partner-portal-flagship';
 import { portfolioCopy } from '../copy/portfolio';
 import { portalReviewAsset, reviewAsset } from '../lib/portfolio-review';
 
 const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
 const copy = portfolioCopy(locale);
 const { portal, learn } = copy;
+const { facts, decision } = partnerPortalFlagship(locale);
 const title = locale === 'ru' ? 'Компоненты портфолио' : 'Portfolio components';
 const isRu = locale === 'ru';
 const catalog = portalReviewAsset('catalog', locale);
@@ -25,9 +27,9 @@ const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
       <a class="portfolio-link portfolio-link--accent" href={portal.href}>{portal.cta}</a>
       <a class="portfolio-link" href={learn.href}>{learn.title}</a>
     </nav>
-    <PortfolioContext items={portal.caseMeta} />
-    <p class="portfolio-prose">{portal.decisionIntro}</p>
-    <PortfolioContext items={portal.options} comparison />
+    <PortfolioContext items={facts} />
+    <p class="portfolio-prose">{decision.text}</p>
+    <PortfolioContext items={decision.options} comparison />
     <section class="specimen__compare">
       {!isRu && (
         <a class="portfolio-link portfolio-link--accent" href={swapped ? './' : '?composition=swap'}>
@@ -46,7 +48,7 @@ const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
       </div>
     </section>
     <PortfolioPlayer {copy} clip={portalReviewAsset('resolution-video', locale)} poster={portalReviewAsset('resolution-poster', locale)}
-      label={portal.video} caption={portal.videoCaption} duration={portal.videoDuration} />
+      label={portal.video} caption={decision.caption} duration={decision.duration} />
     <PortfolioMedia {copy} label={portal.catalog} alt="" />
     <PortfolioMedia {copy} label={isRu ? 'Ошибка загрузки кадра' : 'Image error'} alt="" asset={{ src: '/__portfolio-media/unavailable.png', width: 1440, height: 900 }} />
   </article>

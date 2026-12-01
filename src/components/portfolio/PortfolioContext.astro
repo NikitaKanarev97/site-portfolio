@@ -1,9 +1,9 @@
 ---
 interface Item { term: string; value: string }
-interface Props { items: Item[]; comparison?: boolean }
-const { items, comparison = false } = Astro.props;
+interface Props { items: Item[]; comparison?: boolean; compact?: boolean }
+const { items, comparison = false, compact = false } = Astro.props;
 ---
-<dl class:list={['portfolio-context', { 'portfolio-context--comparison': comparison }]}>
+<dl class:list={['portfolio-context', { 'portfolio-context--comparison': comparison, 'portfolio-context--compact': compact }]}>
   {items.map(item => (
     <div>
       <dt>{item.term}</dt>
@@ -22,6 +22,11 @@ const { items, comparison = false } = Astro.props;
   .portfolio-context dt { font-weight: var(--weight-semibold); }
   .portfolio-context dd { margin-block-start: var(--space-1); }
   .portfolio-context--comparison > div { padding-block-end: var(--space-2); }
+  @media (--below-bp-md) {
+    .portfolio-context--compact { row-gap: var(--space-2); }
+    .portfolio-context--compact dt, .portfolio-context--compact dd { display: inline; }
+    .portfolio-context--compact dt { margin-inline-end: var(--space-2); }
+  }
   @media (--bp-md) {
     .portfolio-context { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .portfolio-context--comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }

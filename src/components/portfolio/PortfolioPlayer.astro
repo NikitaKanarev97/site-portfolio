@@ -5,15 +5,17 @@ interface Props {
   copy: PortfolioCopy;
   clip?: ReviewAsset;
   poster?: ReviewAsset;
+  sourceLabel?: string;
   label: string;
   caption: string;
   duration: string;
 }
-const { copy, clip, poster, label, caption, duration } = Astro.props;
+const { copy, clip, poster, sourceLabel, label, caption, duration } = Astro.props;
 ---
 {clip && poster ? (
   <portfolio-player class="portfolio-player" data-src={clip.src} data-loading={copy.loading}>
     <figure>
+      {sourceLabel && <p class="portfolio-player__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
       <div class="portfolio-player__frame">
         <video aria-label={label} poster={poster.src} muted playsinline preload="none" width={clip.width} height={clip.height}></video>
       </div>
@@ -87,6 +89,7 @@ const { copy, clip, poster, label, caption, duration } = Astro.props;
 
 <style>
   .portfolio-player { display: block; }
+  .portfolio-player__source { margin-block-end: var(--space-2); }
   .portfolio-player__frame {
     border-radius: var(--portfolio-media-radius);
     box-shadow: 0 0 0 var(--border-width) var(--border-default);

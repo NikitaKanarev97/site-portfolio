@@ -4,53 +4,138 @@ import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
 import PortfolioContext from './PortfolioContext.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
+import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
+import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
 import { portalReviewAsset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
+
 interface Props { locale: Locale; title: string; description: string }
 const { locale, title, description } = Astro.props;
 const copy = portfolioCopy(locale);
 const p = copy.portal;
+const story = partnerPortalFlagship(locale);
 const portalAsset = (id: string) => portalReviewAsset(id, locale);
+const history = [
+  { id: 'diagnosis', ...story.broken },
+  { id: 'process', ...story.process },
+  { id: 'shipped', ...story.shipped },
+];
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'} localOnly>
   <article class="portfolio-width procurement" data-composition="procurement">
     <section class="procurement__opening" aria-labelledby="portal-cover">
-      <PortfolioCaseHeader {copy} title={p.title} lead={p.intro} id="portal-cover" />
-      <PortfolioContext items={p.caseMeta} />
+      <PortfolioCaseHeader {copy} title={p.title} lead={story.premise} id="portal-cover" />
+      <PortfolioContext items={story.facts} compact />
+      <a class="portfolio-link portfolio-link--accent procurement__jump" href="#decision">
+        {story.jump}<IconArrow direction="down" size="small" />
+      </a>
       <PortfolioMedia {copy} asset={portalAsset('catalog')} narrow={portalAsset('catalog-mobile')}
-        label={p.catalog} alt={p.catalogAlt} sourceLabel={p.source} unavailable={p.localeUnavailable} eager />
+        label={p.catalog} alt={p.catalogAlt} sourceLabel={story.source} unavailable={p.localeUnavailable} eager />
     </section>
-    <section class="procurement__decision" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-decision-title">
-      <div class="procurement__decision-copy">
-        <p class="ds-body-sm portfolio-muted">{p.source}</p>
-        <h2 id="portal-decision-title" class="ds-section-portfolio">{p.decision}</h2>
-        <p class="portfolio-prose">{p.decisionIntro}</p>
+
+    <div class="procurement__history">
+      {history.map(({ id, title, text }) => (
+        <section class="procurement__editorial" id={id} tabindex="-1" data-portfolio-anchor aria-labelledby={id + '-title'}>
+          <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
+          <p class="portfolio-prose">{text}</p>
+        </section>
+      ))}
+    </div>
+
+    <section class="procurement__rework" id="rework" tabindex="-1" data-portfolio-anchor aria-labelledby="rework-title">
+      <h2 class="ds-section-portfolio" id="rework-title">{story.rework}</h2>
+
+      <section class="procurement__chapter" id="catalog" tabindex="-1" data-portfolio-anchor aria-labelledby="catalog-title">
+        <div class="procurement__chapter-copy">
+          <h3 id="catalog-title">{story.catalog.title}</h3>
+          <p class="portfolio-prose">{story.catalog.text}</p>
+        </div>
+        <PortfolioPlayer {copy} clip={portalAsset('catalog-video')} poster={portalAsset('catalog-poster')}
+          sourceLabel={story.source} label={story.catalog.label} caption={story.catalog.caption}
+          duration={story.catalog.duration} />
+      </section>
+
+      <section class="procurement__chapter procurement__decision" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-decision-title">
+        <div class="procurement__chapter-copy">
+          <h3 id="portal-decision-title">{story.decision.title}</h3>
+          <p class="portfolio-prose">{story.decision.text}</p>
+        </div>
+        <PortfolioContext items={story.decision.options} comparison />
+        <PortfolioMedia {copy} asset={portalAsset('resolution')} narrow={portalAsset('resolution-detail')}
+          label={p.detail} alt={p.detailAlt} caption={p.detailCaption} sourceLabel={story.source}
+          unavailable={p.detailUnavailable} />
+        <div class="procurement__player">
+          <PortfolioPlayer {copy} clip={portalAsset('resolution-video')} poster={portalAsset('resolution-poster')}
+            sourceLabel={story.source} label={p.video} caption={story.decision.caption}
+            duration={story.decision.duration} />
+        </div>
+      </section>
+
+      <section class="procurement__chapter procurement__purchase" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">
+        <div class="procurement__chapter-copy">
+          <h3 id="portal-purchase-title">{story.purchase.title}</h3>
+          <p class="portfolio-prose">{story.purchase.text}</p>
+        </div>
+        <PortfolioMedia {copy} asset={portalAsset('purchase-detail')} narrow={portalAsset('purchase-detail-mobile')}
+          label={story.purchase.still} alt={story.purchase.alt} caption={story.purchase.stillCaption} sourceLabel={story.source} />
+        <PortfolioPlayer {copy} clip={portalAsset('purchase-video')} poster={portalAsset('purchase-poster')}
+          sourceLabel={story.source} label={story.purchase.label} caption={story.purchase.caption}
+          duration={story.purchase.duration} />
+      </section>
+    </section>
+
+    <section class="procurement__editorial" id="design-system" tabindex="-1" data-portfolio-anchor aria-labelledby="design-system-title">
+      <h2 class="ds-section-portfolio" id="design-system-title">{story.system.title}</h2>
+      <p class="portfolio-prose">{story.system.text}</p>
+    </section>
+    <section class="procurement__editorial" id="outcome" tabindex="-1" data-portfolio-anchor aria-labelledby="outcome-title">
+      <h2 class="ds-section-portfolio" id="outcome-title">{story.outcome.title}</h2>
+      <p class="portfolio-prose">{story.outcome.text}</p>
+    </section>
+
+    <nav class="procurement__closing" aria-label={copy.more}>
+      <div>
+        <p class="portfolio-muted ds-body-sm">{story.next}</p>
+        <a class="portfolio-link portfolio-link--accent" href={copy.learn.href}>
+          {copy.learn.title}<IconArrow direction="right" size="small" />
+        </a>
       </div>
-      <PortfolioContext items={p.options} comparison />
-      <PortfolioMedia {copy} asset={portalAsset('resolution')} narrow={portalAsset('resolution-detail')}
-        label={p.detail} alt={p.detailAlt} caption={p.detailCaption} unavailable={p.detailUnavailable} />
-      <div class="procurement__player">
-        <PortfolioPlayer {copy} clip={portalAsset('resolution-video')} poster={portalAsset('resolution-poster')}
-          label={p.video} caption={p.videoCaption} duration={p.videoDuration} />
-      </div>
-    </section>
-    <section class="procurement__purchase" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">
-      <h2 id="portal-purchase-title" class="ds-section-portfolio">{p.purchase}</h2>
-      <p class="portfolio-prose">{p.purchaseCopy}</p>
-      <p class="portfolio-prose portfolio-muted">{p.limit}</p>
-    </section>
-    <a class="portfolio-link portfolio-link--accent" href={copy.prefix + '/#work'}>{copy.back}</a>
+      <a class="portfolio-link" href="#contact">{story.contact}</a>
+    </nav>
   </article>
 </PortfolioLayout>
 
 <style>
   .procurement > * + * { margin-block-start: var(--portfolio-section); }
-  .procurement__opening, .procurement__decision { display: grid; gap: var(--portfolio-rhythm); }
-  .procurement__opening { gap: var(--portfolio-lane); }
-  .procurement__decision { border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-6); }
-  .procurement__decision-copy > * + *, .procurement__purchase > * + * { margin-block-start: var(--space-3); }
-  .procurement__player { width: min(100%, var(--portfolio-reader)); }
-  .procurement__purchase { border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-6); }
-  .procurement > a:last-child { margin-block-start: var(--space-6); }
+  .procurement__opening, .procurement__chapter { display: grid; gap: var(--portfolio-rhythm); }
+  .procurement__opening { gap: var(--space-4); }
+  .procurement__jump { justify-self: start; text-decoration: underline; }
+  .procurement__history { display: grid; gap: var(--portfolio-rhythm); }
+  .procurement__editorial {
+    display: grid;
+    gap: var(--space-3) var(--portfolio-lane);
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--space-4);
+  }
+  .procurement__chapter > :global(portfolio-player) { inline-size: min(100%, var(--portfolio-reader)); }
+  .procurement__rework > h2 { margin-block-end: var(--portfolio-rhythm); }
+  .procurement__chapter + .procurement__chapter { margin-block-start: var(--portfolio-section); }
+  .procurement__chapter-copy > * + * { margin-block-start: var(--space-3); }
+  .procurement__chapter-copy h3 { font-size: var(--portfolio-section-size); }
+  .procurement__rework, .procurement__decision, .procurement__purchase, .procurement__closing {
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--space-6);
+  }
+  .procurement__closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-2) var(--portfolio-lane);
+  }
+  @media (--bp-md) {
+    .procurement__opening { gap: var(--space-6); }
+    .procurement__editorial { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  }
 </style>
