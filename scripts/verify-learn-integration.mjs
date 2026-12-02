@@ -142,8 +142,14 @@ try {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
     for (const width of [360, 768, 1440]) {
-      const home = await inspect(page, lang === 'ru' ? '/ru/' : '/', lang, width, 'home');
-      assert(home.links.includes(`${lang === 'ru' ? '/ru' : ''}/work/learn`), 'Missing Learn card');
+      await inspect(page, lang === 'ru' ? '/ru/' : '/', lang, width, 'home');
+      const learnCard = page.locator('main .portfolio-support li').getByRole('link', { name: 'TRASSIR Learn', exact: true });
+      assert.equal(await learnCard.count(), 1, 'Expected one Learn card link in Home supporting work');
+      assert(await learnCard.isVisible(), 'Learn card link is hidden');
+      const href = await learnCard.evaluate((link) => link.href);
+      assert(hasDestination(new URL(href), casePath(lang)), 'Learn card points to the wrong case or locale');
+      await learnCard.click();
+      await page.waitForURL(new URL(casePath(lang), origin).href);
       await inspect(page, casePath(lang), lang, width, 'case');
       for (const route of productRoutes) {
         const url = new URL(`/prototypes/learn${route}`, origin);
