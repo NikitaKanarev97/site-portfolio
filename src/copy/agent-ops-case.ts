@@ -30,7 +30,7 @@ export const agentCaseCopy = {
     verdictBody: 'A Risky verdict requires a rationale. Once submitted, the verdict stays pending while Undo is available. Undo restores the selected verdict and rationale to the same form, where the reviewer can edit them.',
     verdictClip: 'Submit a verdict and undo it',
     verdictCaption: 'The restored draft keeps the Risky selection and the rationale.',
-    data: 'The examples use synthetic data to protect confidential details.',
+    data: 'To comply with the NDA, I show my redesign using synthetic data.',
     next: 'Next work',
   },
   ru: {
@@ -57,7 +57,7 @@ export const agentCaseCopy = {
     verdictBody: 'Вердикт «Есть риск» требует обоснования. Пока доступна отмена, вердикт ожидает записи. После отмены выбранный вердикт и введённое обоснование возвращаются в ту же форму, где их можно отредактировать.',
     verdictClip: 'Отправка и отмена вердикта',
     verdictCaption: 'В восстановленном черновике видны выбор «Есть риск» и обоснование.',
-    data: 'В примерах используются синтетические данные для защиты конфиденциальной информации.',
+    data: 'С учётом NDA я показываю свой редизайн на синтетических данных.',
     next: 'Следующая работа',
   },
 } satisfies Record<Locale, Record<string, string>>;

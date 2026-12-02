@@ -2,7 +2,7 @@
   {
     "file": "product/originals/queue-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -21,7 +21,7 @@
   {
     "file": "product/web/queue-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -41,12 +41,24 @@
     ],
     "assetId": "agent-queue-en-desktop",
     "bytes": 103574,
-    "sha256": "cd415cfb44c66228bb74452da9ac0e1ee4248dab6aee1303c6b6d0dbab5259d8"
+    "sha256": "cd415cfb44c66228bb74452da9ac0e1ee4248dab6aee1303c6b6d0dbab5259d8",
+    "heroAlternatives7A": {
+      "expandedQueue": {
+        "file": "screenshots/desktop/p2-review-queue-expanded-en-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p2-review-queue-expanded-en-1440.png",
+        "sha256": "f014c766c797cb15c956d48432d8b1ae3efd4cf2b74900bcb0c10a8d5edc6f75"
+      },
+      "evidence": {
+        "file": "screenshots/desktop/p3-run-detail-evidence-en-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-en-1440.png",
+        "sha256": "3187ad230387d5c524812b0e71eea9d61cd1749fd83332f46dfbd4090313218b"
+      }
+    }
   },
   {
     "file": "product/originals/evidence-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -65,7 +77,7 @@
   {
     "file": "product/web/evidence-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -90,7 +102,7 @@
   {
     "file": "product/originals/pending-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -108,7 +120,7 @@
   {
     "file": "product/originals/restored-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -127,7 +139,7 @@
   {
     "file": "product/web/restored-en-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -152,7 +164,7 @@
   {
     "file": "product/web/clip-5-en-desktop.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -192,12 +204,37 @@
     "audioTracks": 0,
     "assetId": "agent-clip-5-en-desktop",
     "bytes": 485738,
-    "sha256": "9811b8ab03d5265fd41f8df49850fe6b473c4931e151d66c5d3e84bb5abd1ec9"
+    "sha256": "9811b8ab03d5265fd41f8df49850fe6b473c4931e151d66c5d3e84bb5abd1ec9",
+    "poster": {
+      "file": "product/web/queue-en-desktop.png",
+      "sha256": "cd415cfb44c66228bb74452da9ac0e1ee4248dab6aee1303c6b6d0dbab5259d8"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      5.55,
+      7.153,
+      9.978
+    ],
+    "canonical7AVariant": {
+      "file": "motion/delivery/m2-queue-to-evidence-en-1440.mp4",
+      "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/delivery/m2-queue-to-evidence-en-1440.mp4",
+      "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+      "sha256": "e772d76a31a2aa65dda8542ae358921e0c940972c88488a08ccd2898313be5db",
+      "durationSeconds": 8.433,
+      "width": 1440,
+      "height": 900,
+      "state": "Queue → Run Detail → evidence",
+      "poster": {
+        "file": "motion/posters/m2-queue-to-evidence-en-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/posters/m2-queue-to-evidence-en-1440.png",
+        "sha256": "49da22e8d1fcb3bab857135c19963aeadaf1efda3135ed726753d65f782eda7c"
+      }
+    }
   },
   {
     "file": "product/web/clip-6-en-desktop.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 1440,
@@ -237,12 +274,37 @@
     "audioTracks": 0,
     "assetId": "agent-clip-6-en-desktop",
     "bytes": 200064,
-    "sha256": "c56ab7869461e6ac00bef66730b8e5a5fdc13c9e9570daa983a1316ad2c320bc"
+    "sha256": "c56ab7869461e6ac00bef66730b8e5a5fdc13c9e9570daa983a1316ad2c320bc",
+    "poster": {
+      "file": "product/web/restored-en-desktop.png",
+      "sha256": "289efdff2d5021e6079f622b490f525ce71c2f42b34544df823d0587cc10096f"
+    },
+    "reviewTimecodesSeconds": [
+      1.051,
+      6.175,
+      8.236,
+      10.687
+    ],
+    "canonical7AVariant": {
+      "file": "motion/delivery/m3-verdict-undo-restore-en-1440.mp4",
+      "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/delivery/m3-verdict-undo-restore-en-1440.mp4",
+      "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+      "sha256": "1ae68e9cbc553cd74133e134f72b680f0f3ad0f207957f31041a3494c6b80127",
+      "durationSeconds": 21.967,
+      "width": 1440,
+      "height": 900,
+      "state": "Verdict → Submit → Undo → restored draft → resubmit → recorded",
+      "poster": {
+        "file": "motion/posters/m3-verdict-undo-restore-en-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/posters/m3-verdict-undo-restore-en-1440.png",
+        "sha256": "c6f69ca790135a8557641f2046e51535bb27a23e9b5442ab8b33e79824ce000a"
+      }
+    }
   },
   {
     "file": "product/originals/queue-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -261,7 +323,7 @@
   {
     "file": "product/web/queue-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -286,7 +348,7 @@
   {
     "file": "product/originals/evidence-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -305,7 +367,7 @@
   {
     "file": "product/web/quote-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -330,7 +392,7 @@
   {
     "file": "product/web/evidence-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -355,7 +417,7 @@
   {
     "file": "product/originals/pending-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -373,7 +435,7 @@
   {
     "file": "product/originals/restored-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -392,7 +454,7 @@
   {
     "file": "product/web/restored-en-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -417,7 +479,7 @@
   {
     "file": "product/web/clip-5-en-mobile.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -457,12 +519,22 @@
     "audioTracks": 0,
     "assetId": "agent-clip-5-en-mobile",
     "bytes": 312154,
-    "sha256": "bae7956b1e05b9f4ba73edee762f1b80acffd4800ca492c8be5075ce87e322f3"
+    "sha256": "bae7956b1e05b9f4ba73edee762f1b80acffd4800ca492c8be5075ce87e322f3",
+    "poster": {
+      "file": "product/web/queue-en-mobile.png",
+      "sha256": "f434eaf8884bfcac8776adf4e39a1ae7e0ce3b4fd7715572f52b931f24bcc728"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      4.53,
+      7.177,
+      10.017
+    ]
   },
   {
     "file": "product/web/clip-6-en-mobile.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "en",
     "viewport": {
       "width": 390,
@@ -502,12 +574,22 @@
     "audioTracks": 0,
     "assetId": "agent-clip-6-en-mobile",
     "bytes": 147362,
-    "sha256": "7e7630616af4444f6857b98f5a92a46d584217eff88e4924587a977232f36cf4"
+    "sha256": "7e7630616af4444f6857b98f5a92a46d584217eff88e4924587a977232f36cf4",
+    "poster": {
+      "file": "product/web/restored-en-mobile.png",
+      "sha256": "034da25928560c835269e7057cbaa222e6dded10867a72a9184827cab9cd4b71"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      6.031,
+      8.092,
+      10.54
+    ]
   },
   {
     "file": "product/originals/queue-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -526,7 +608,7 @@
   {
     "file": "product/web/queue-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -546,12 +628,24 @@
     ],
     "assetId": "agent-queue-ru-desktop",
     "bytes": 111883,
-    "sha256": "057f4308ea19139f5c38e57c9582b9afdf3a139316339a2e51174b901e0eb9f8"
+    "sha256": "057f4308ea19139f5c38e57c9582b9afdf3a139316339a2e51174b901e0eb9f8",
+    "heroAlternatives7A": {
+      "expandedQueue": {
+        "file": "screenshots/desktop/p2-review-queue-expanded-ru-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p2-review-queue-expanded-ru-1440.png",
+        "sha256": "655330426af0a5e82f6d432b9c341a2b3addad5853a9a8431d4b16dea91be4c8"
+      },
+      "evidence": {
+        "file": "screenshots/desktop/p3-run-detail-evidence-ru-1440.png",
+        "source": "https://github.com/NikitaKanarev97/Agent-ops-console/blob/aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e/audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-ru-1440.png",
+        "sha256": "5c54eabe92e1a376fdeed5fd59c3d0b50efd3f245c4f3db95f34bf899e2f7bce"
+      }
+    }
   },
   {
     "file": "product/originals/evidence-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -570,7 +664,7 @@
   {
     "file": "product/web/evidence-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -595,7 +689,7 @@
   {
     "file": "product/originals/pending-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -613,7 +707,7 @@
   {
     "file": "product/originals/restored-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -632,7 +726,7 @@
   {
     "file": "product/web/restored-ru-desktop.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -657,7 +751,7 @@
   {
     "file": "product/web/clip-5-ru-desktop.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -697,12 +791,22 @@
     "audioTracks": 0,
     "assetId": "agent-clip-5-ru-desktop",
     "bytes": 549045,
-    "sha256": "8034abef8acd2bf089a7f08a2cb6e2609cda4725b89fef41fd05ef16ad8645d3"
+    "sha256": "8034abef8acd2bf089a7f08a2cb6e2609cda4725b89fef41fd05ef16ad8645d3",
+    "poster": {
+      "file": "product/web/queue-ru-desktop.png",
+      "sha256": "057f4308ea19139f5c38e57c9582b9afdf3a139316339a2e51174b901e0eb9f8"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      4.526,
+      7.176,
+      10.025
+    ]
   },
   {
     "file": "product/web/clip-6-ru-desktop.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 1440,
@@ -742,12 +846,22 @@
     "audioTracks": 0,
     "assetId": "agent-clip-6-ru-desktop",
     "bytes": 226603,
-    "sha256": "a60f188dee81fc93d68db21221e5e08cb329959c51296a40ac4fc631f1f399a9"
+    "sha256": "a60f188dee81fc93d68db21221e5e08cb329959c51296a40ac4fc631f1f399a9",
+    "poster": {
+      "file": "product/web/restored-ru-desktop.png",
+      "sha256": "d8c686183249c4c287b44938e596e2b4064565b4a8443f9b761f360e92663003"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      5.887,
+      7.942,
+      10.39
+    ]
   },
   {
     "file": "product/originals/queue-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -766,7 +880,7 @@
   {
     "file": "product/web/queue-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -791,7 +905,7 @@
   {
     "file": "product/originals/evidence-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -810,7 +924,7 @@
   {
     "file": "product/web/quote-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -835,7 +949,7 @@
   {
     "file": "product/web/evidence-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -860,7 +974,7 @@
   {
     "file": "product/originals/pending-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -878,7 +992,7 @@
   {
     "file": "product/originals/restored-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -897,7 +1011,7 @@
   {
     "file": "product/web/restored-ru-mobile.png",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -922,7 +1036,7 @@
   {
     "file": "product/web/clip-5-ru-mobile.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -962,12 +1076,22 @@
     "audioTracks": 0,
     "assetId": "agent-clip-5-ru-mobile",
     "bytes": 401051,
-    "sha256": "b4ace68ae8374aa39c9d3594cc2fde4684c24c681a41c50e7746764a73b880a3"
+    "sha256": "b4ace68ae8374aa39c9d3594cc2fde4684c24c681a41c50e7746764a73b880a3",
+    "poster": {
+      "file": "product/web/queue-ru-mobile.png",
+      "sha256": "9449c44d06db6312f3c6d634818b7b81861cf321cdc0465254e6c61bd97ce927"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      4.52,
+      7.167,
+      10.014
+    ]
   },
   {
     "file": "product/web/clip-6-ru-mobile.mp4",
     "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
-    "status": "PROVISIONAL",
+    "status": "RETAINED_FOR_FINAL_REVIEW",
     "locale": "ru",
     "viewport": {
       "width": 390,
@@ -1007,6 +1131,16 @@
     "audioTracks": 0,
     "assetId": "agent-clip-6-ru-mobile",
     "bytes": 163942,
-    "sha256": "23d04f6738d57f14b6a8e7351fee802681fbb50c4358b6c402a28f735a12425f"
+    "sha256": "23d04f6738d57f14b6a8e7351fee802681fbb50c4358b6c402a28f735a12425f",
+    "poster": {
+      "file": "product/web/restored-ru-mobile.png",
+      "sha256": "b5cbbf932b1cbc816e8cb097433c9901a55db03994ea900cbc71dc7d3f2fc8be"
+    },
+    "reviewTimecodesSeconds": [
+      1.05,
+      6.025,
+      8.097,
+      10.547
+    ]
   }
 ]
