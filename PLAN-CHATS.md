@@ -22,13 +22,14 @@
 | 5 | Partner Portal: кейс | Site-portfolio | принятый продукт G7.2 и сохранённая оболочка A+ | кейс EN/RU и материалы для закрытого ревью | **5.2.1 ACCEPTED WITH BACKLOG** по независимому ревью ChatGPT · 5.2 **ACCEPTED WITH FIXES**. Q1 PASS, статическая Q2 PASS WITH BACKLOG, motion parity PENDING. Кандидат `42401393` принят для подготовки внутреннего пилота. [Отчёт](audit/stage-5-2-flagship-visual-closure/REPORT.md) |
 | 6 | Внутренний пилот и Hiring Review | — | Stage 5.2.1 | `tasks/review-2026-11/pilot-feedback.md` | Внутренний пилот **ACCEPTED WITH BACKLOG**. Отзывы Hiring Review **PENDING**. [Методика](tasks/review-2026-11/stage-6-pilot.md) · [Исторический отчёт](audit/stage-6-hiring-review/REPORT.md) |
 | 6.1 | Технический кандидат | Site-portfolio | локальный Stage 6 | совместимые обновления, регрессия и Learn verifier | Технические результаты `9a5acd58` сохранены. Миграция Astro в бэклоге. [Исторический отчёт](audit/stage-6-1-technical-readiness/REPORT.md) |
-| 6.2 | Evidence Handoff | Site-portfolio | документационный HEAD `83473bf9`, проверенный runtime `9a5acd58` | архив исходников, браузерных PNG, видео и логов | **READY FOR INDEPENDENT REVIEW — EVIDENCE HANDOFF**. [Отчёт](audit/stage-6-2-evidence-handoff/REPORT.md) |
-| 7A | Agent Ops: Final Design Refinement — Review Queue, Run Detail, Action Approvals | Agent-ops-console | отдельный implementation brief ChatGPT (G3) | BEFORE/AFTER, QA, приёмка ChatGPT | G7.1.1 `080a9ceb` — актуальный продуктовый кандидат. Финальный вердикт G5 по этому SHA ещё нужен. |
-| 7 (7B) | Agent Ops: кейс | Site-portfolio | 6.2, принятый 7A, V3, материал по O4 и бриф с референсами | ветка кейса | Следующий кейс для подготовки брифа. [Handoff](audit/stage-6-2-evidence-handoff/NEXT-STAGE-HANDOFF.md) |
+| 6.2 | Evidence Handoff | Site-portfolio | локальный HEAD `cae5b97e`, проверенный runtime `9a5acd58` | архив исходников, браузерных PNG, видео и логов | **ACCEPTED WITH BACKLOG**, независимая проверка 02.12. Stage 6.3 не требуется. [Карта прогресса](audit/stage-6-2-evidence-handoff/PROGRESS.md) |
+| 7A | Agent Ops: Final Design Refinement — Review Queue, Run Detail, Action Approvals | Agent-ops-console | отдельный implementation brief ChatGPT (G3) | BEFORE/AFTER, QA, приёмка ChatGPT | G7.1.1 `1f18f04a` — актуальный продуктовый кандидат. Независимый финальный вердикт G5 PENDING; Q2 Approvals PARTIAL, O4 открыт. |
+| 7B.0 | Agent Ops: входы и архитектура кейса | Site-portfolio | 6.2 и доступные входы 7A | двуязычная история, реестр, шоты и приватный ZIP | **PREPARATION COMPLETE — WAITING FOR 7A INPUTS**. [Пакет подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md) |
+| 7B.1 | Agent Ops: реализация кейса | Site-portfolio | принятый 7A, V3, решение о P1/O4, независимый бриф | ветка кейса | Ожидает принятые входы и независимый бриф. |
 | 8A / 8B | TRASSIR Learn: Program и кейс | learn, Site-portfolio | 8A — B8/G6, 8B — 6.2, принятый Program, V2, бриф с референсами | экран Program и ветка кейса | 8A может идти параллельно. Для 8B нужны приёмка Program по SHA и клип 4. |
 | 9 | Интеграция, сборка и выкладка | Site-portfolio, `cv/`, `upwork/` | этапы 7B и 8B | интеграционная ветка с тремя продуктами | Ожидает два кейса, техническую готовность и финальный QA. Для операций выкладки нужна отдельная команда владельца. |
 
-**Переход после Stage 6.2.** Независимый ревьюер получает архив и готовит бриф следующего кейса по принятому продуктовому источнику. Статус Hiring Review отмечается отдельно. При поступлении отзывов учитываем их в брифе или приёмке. Независимые продуктовые работы могут идти параллельно.
+**Переход после Stage 6.2.** Архив принят 02.12. Stage 7B.0 подготовил входы для второго кейса параллельно с финальным 7A и 8A Learn. Независимый ревьюер готовит бриф реализации по принятому продуктовому источнику. Hiring Review идёт отдельно, поступившие отзывы учитываются в брифе или приёмке.
 
 **Порядок внутри Stage 2:** сперва полностью исследовать, реализовать варианты и получить решение владельца по Partner Portal (2.0–2.5); лишь затем Agent Ops (2.6), после его решения — TRASSIR Learn (2.7); в конце общий тест подмены (2.8). Переход к Stage 3 — только после завершения Stage 2. Исследования нельзя считать выполненными без реально просмотренных визуальных доказательств.**
 
@@ -330,7 +331,7 @@ Git: ветка stage-5-portal-case от зафиксированного base S
 
 **02.12.2026 · Решение владельца V2.** Публичность материалов исключена из критериев готовности и движения по плану. Исторические findings сохраняют свои фактические статусы. Containment, исторические URL, Git-history cleanup, смена видимости, пересмотр разрешений, O2/O3/O6 workflow и повторные проверки этой области выведены из scope. Дополнительных этапов по ним нет. Merge в main, deploy, promotion и Figma-правки требуют отдельных команд владельца.
 
-Архив содержит проверяемые артефакты Stage 6.1 и новые браузерные доказательства для недостающих состояний. Дизайн и runtime сохраняются. Далее независимый ревьюер готовит implementation brief для 7B при наличии принятого продуктового источника; 8A может идти параллельно. [Отчёт](audit/stage-6-2-evidence-handoff/REPORT.md) · [Карта прогресса](audit/stage-6-2-evidence-handoff/PROGRESS.md) · [Следующий этап](audit/stage-6-2-evidence-handoff/NEXT-STAGE-HANDOFF.md)
+**02.12.2026 · Независимый вердикт — ACCEPTED WITH BACKLOG.** Архив содержит проверяемые артефакты Stage 6.1 и браузерные доказательства недостающих состояний. A+ Home и Partner Portal сохранены. Astro advisory и migration backlog, внешняя motion parity, human playback, WebKit, физический iPhone, screen reader и Hiring Review остаются открытыми в своих проверках. [Отчёт передачи](audit/stage-6-2-evidence-handoff/REPORT.md) · [Карта прогресса](audit/stage-6-2-evidence-handoff/PROGRESS.md) · [Входы 7B.0](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md)
 
 ## Этап 7A — Agent Ops: Final Design Refinement
 
@@ -350,26 +351,17 @@ Git: ветка claude/agent-ops-final-refinement от головы codex/stage-
 
 ## Этап 7 (7B) — Agent Ops: кейс
 
-> **28.11.2026.** Продуктовая часть этапа перенесена в этап 7A. Здесь остаётся кейс по [STORYBOARDS §3](audit/portfolio-first-strategy/STORYBOARDS.md): без строки о происхождении, экраны из 7A, клипы 5–6. Пункты ниже о ДС и стартовой странице прототипа не выполняются (Portfolio-first, SCOPE).
+Второй короткий кейс по [STORYBOARDS §3](audit/portfolio-first-strategy/STORYBOARDS.md). Подача использует переосмысленный Shift Board на синтетических данных, без отдельной строки о происхождении. Продуктовый поток 7A заканчивает и передаёт принятый материал.
 
-**Зачем:** второй кейс по отработанному шаблону, «как сделал бы сейчас».
-**Навыки:** `product-polish`, `emil-design-eng`, `case-refresh`, `prototype-i18n`
-**Definition of done:**
-- ДС продукта по направлению из этапа 2; ключевые экраны переведены; здоровый сценарий первым; правки ревью закрыты.
-- Не показывается ничего, что ушло в прод клиента; кейс подан как переосмысленная версия; каждый публикуемый артефакт — со статусом «разрешено» в `evidence-inventory`.
-- Cross-product Visual Review против Partner Portal и Learn пройден.
-- Ветки `stage-7-agent-ops` в Agent-ops-console и Site-portfolio; правки только в файлах этапа 7 по таблице владения; запросы к общим файлам — в `shared-requests.md`. Страница кейса EN + RU проверена локально или в preview на 1440 и 390.
+### 7B.0 · Подготовка
 
-**Промпт:**
-```
-Проекты: d:\Claude-projects\Agent-ops-console и d:\Claude-projects\Site-portfolio. Это этап 7 из 9 плана PLAN-CHATS.md.
-Прочитай DIRECTION-2026-11.md, tasks/review-2026-11/criteria.md, case-frames.md (Agent Ops), art-direction/decision.md, pilot-feedback.md и итог кейса Partner Portal как образец подхода (не структуры).
-Сделай: 1) ДС Agent Ops по выбранному направлению и ключевые экраны — здоровый сценарий первым, правки ревью; 2) своя стартовая страница прототипа; 3) кейс из набора блоков этапа 4 со своей композицией — «как сделал бы сейчас», решения «ограничение → сейчас», без данных клиентского прода.
-Git: ветки stage-7-agent-ops в обоих репозиториях от зафиксированного base SHA по разделу «Git и выкладка» PLAN-CHATS.md; без merge, push в main и деплоя без моего слова.
-Владение (параллельно идёт этап 8): трогаешь только Agent-ops-console и в Site-portfolio — src/copy/cases/agent-ops*, src/copy/ru/cases/agent-ops*, медиа кейса Agent Ops, свои записи в tasks/review-2026-11/. Общие файлы сайта не трогаешь — запрос в tasks/review-2026-11/shared-requests.md.
-Ограничения: стоп-лист на каждом экране; не сглаживать отличия направления; факты не выдумывать; публикуемые артефакты — только «разрешено» в evidence-inventory.
-После ДС и первого экрана покажи скриншоты и дождись «ок». Перед закрытием — Cross-product Visual Review трёх продуктов и скриншоты кейса EN/RU на 1440 и 390.
-```
+**02.12.2026 — PREPARATION COMPLETE — WAITING FOR 7A INPUTS.** Собраны сценарии, двуязычный outline, claim ledger, shot list и имеющийся reference pack. Входы 7A и V3, расхождения по сценарию и O4 перечислены в [отчёте подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md). Реализация сайта остаётся в 7B.1.
+
+### 7B.1 · Реализация по независимому брифу
+
+Входы — независимая приёмка 7A по точному SHA, соответствующие кадры и V3, подтверждённый scope P1/O4 и независимый бриф композиции, читаемости доказательств и motion. Бюджет текста 200–300 слов на EN/RU. Не более трёх основных продуктовых экранов, здоровый сценарий первым. Home остаётся flagship-first, Agent Ops идёт в supporting work перед Learn. Владение по таблице выше; общие изменения через shared requests.
+
+Проверки 7B.1 — EN/RU 1440/390/360, 768 по необходимости, нативные и полноразмерные кадры, плеер, keyboard/focus, Escape, reduced motion, overflow и ссылки; typecheck/build/content/CSS/harmony; независимая Q1/Q2 и Cross-product Visual Review трёх кейсов. Публикуемые материалы — по действующим правилам прав и отдельному решению о выкладке.
 
 ## Этап 8 — TRASSIR Learn: прототип и кейс
 
