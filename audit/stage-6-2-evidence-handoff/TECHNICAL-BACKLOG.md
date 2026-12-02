@@ -1,0 +1,18 @@
+# Технический бэклог
+
+## Astro и транзитивный граф
+
+Текущий lockfile содержит Astro **5.18.2** с вложенным Sharp **0.34.5**. Прямая dev-зависимость Sharp **0.35.5** используется отдельно. GitHub указывает затронутый диапазон Astro <7.2.8 и исправление в **7.2.8**, которое требует Sharp **0.35.4+**. Другие находки по Astro доходят до **7.4.7**, включая отдельный advisory с условием `@astrojs/node`. Целевой stable pin для миграции — **Astro 7.4.14**, Vite **^8.4.0**. После установки проверить фактически разрешившиеся Sharp **≥0.35.5**, Zod **≥4.6.6** и esbuild **≥0.28.1** там, где их устанавливает новый граф. Для 7.4.14 npm указывает Node **≥22.23.4**. В текущих проверках Node 24.18.0. [AVIF advisory](https://github.com/withastro/astro/security/advisories/GHSA-26w7-cxv4-gfx2) · [Astro 7.4.7 advisory](https://github.com/advisories/GHSA-r3h5-4585-7x3w) · [Astro v7 migration](https://docs.astro.build/en/guides/upgrade-to/v7/) · [7.4.14 release](https://github.com/withastro/astro/releases/tag/astro%407.4.14)
+
+**Наблюдаемые пути.** `output: 'static'`, SSR-адаптер отсутствует. Новый публичный build содержит тот же набор и байты, что статическая выдача Stage 6.1. Условие критического advisory — обработка недоверенного AVIF через Astro — не обнаружено в штатной публикации статических файлов этого кандидата. Build и dev исполняют затронутый инструмент. Их входы в проверке — закреплённые файлы Git или проверенные хешами локальные медиа. Review middleware слушает loopback и обслуживает allowlist PNG, WebP, JPEG и MP4. Любой будущий режим с обработкой недоверенных изображений, внешним dev-сервером или on-demand image service требует отдельной оценки до использования. Присутствие зависимости подтверждено аудитом. Эксплуатация не проверялась.
+
+**План.** Сделать отдельный технический diff на изолированной ветке от стабильного runtime. Начать с Astro 7.4.14, проверить список optional/native зависимостей и разрешённые package install scripts. Настроить новый compiler и Vite graph, сохранив работу scoped CSS/custom media, dynamic routes, локального review middleware и OG PNG. Установить lockfile чистым `npm ci`, проверить `npm ls` и оба audit, затем build, check, check:content, check:css, check:harmony, verify:learn и git diff --check. Сверить EN/RU 1440/1024/768/390/360, navigation, media decode, overflow, focus/Escape, locale switch, reduced motion и axe. Сравнить статический output и реальные PNG с этим архивом. Основные риски — строгий Rust compiler вместо Go, смена Vite, JSX/HTML/Markdown, dev routing и native Sharp. Stage 6.2 сохранил lockfile и фиксирует advisory как открытый.
+
+## Малые совместимые обновления
+
+| Пакет | Решение для технической ветки |
+| --- | --- |
+| smol-toml 1.8.0 → 1.9.0 | Оба родителя допускают `^1.6.0`. Предлагается узкое обновление lockfile до **1.9.0** без override, затем сборка/контент и сверка HTML. [Advisory](https://github.com/advisories/GHSA-r4xh-jqrq-34v2) |
+| Satori 0.33.4 → 0.33.5 | Патч устраняет advisory на уровне Satori. Версия 0.33.5 всё ещё точно pinned к `fflate@0.7.3`. Предлагается отдельно решить оба ребра fflate, включая OpenType, на версии с **0.7.5+** в ветке 0.7.x. Override проверять только при отсутствии подходящего upstream-релиза. Сверить OG и CV PNG/PDF. [Satori advisory](https://github.com/advisories/GHSA-wx4j-mvgx-mqwp) · [fflate advisory](https://github.com/advisories/GHSA-px8p-9vwx-vf98) |
+
+Новый аудит того же lockfile подтвердил **8** package findings full и **6** omit-dev. Проверены официальные диапазоны всех 21 уникальной записи в fresh full audit. Остаток — Astro, esbuild, fflate, Satori, Sharp, smol-toml, Zod и zod-to-ts. Satori и fflate входят в dev graph. Остальные в этой сборке в основном исполняют build/dev.
