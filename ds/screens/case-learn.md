@@ -1,5 +1,10 @@
 ## Premium V3 · 02.11.2026
 
+## Stage 8B · A+ EN/RU
+
+`PortfolioLearn` обслуживает оба маршрута Learn. Существующий A+ вопрос и авторство соседствуют с Home. Ниже идут компактная колонка Reader и широкая программа с 2/6 и следующим шагом. `PortfolioPlayer` показывает отдельные 1440×900 и 390×844 заведомо соответствующие постеры и MP4, только по действию. Сравнение двух гостевых Project открывается через нативную строку `details`. Оба состояния сохраняют одинаковый масштаб. Перед контактами приведена граница демонстрационного документа. Маршрут Home, якорь `#material` и переключение локали используют нынешнюю A+ оболочку.
+
+
 Owner-authorized composition: research `4b9744d`, `audit/trassir-learn-portfolio-premium-v3/BENCHMARK.md` prepared before implementation. Supersedes V2 case composition below; Home remains V2 unchanged.
 
 `LearnCase` composes existing LearnShot/CaseScreen, Diagram, TextLink and CaseNext. V3 copy is isolated in `src/copy/cases/learn-v3.ts`; Learn-only selection in work/[slug] keeps Home V2 copy untouched. No shared catalog/token/motion or product-source edit.

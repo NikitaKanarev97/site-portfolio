@@ -1,0 +1,886 @@
+{
+  "sourceArchive": {
+    "sha256": "fdddc5d9a6e269ba17f138ad2d06ea235fa0ddb81096dbbb32bb8806387866bb",
+    "entries": 87,
+    "verifiedManifestEntries": 81
+  },
+  "learnBase": "9a12eb71cebe8cd56e5523db9f19620630b93f8a",
+  "learnRuntime": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+  "learnEvidence": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+  "assets": [
+    {
+      "kind": "poster",
+      "key": "en-1440",
+      "destinationPath": "public/media/case-learn-8b/clip-4-en-1440-poster.jpg",
+      "bytes": 190065,
+      "sha256": "48626b6343cc6aff813536b0ca4da4894b5f0485e54ade8bbb8f2a9f83a3054a",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-en-1440-poster.jpg",
+      "sourceSha256": "48626b6343cc6aff813536b0ca4da4894b5f0485e54ade8bbb8f2a9f83a3054a",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-en-1440-poster.jpg",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "posterAtSeconds": 0.8
+    },
+    {
+      "kind": "video",
+      "key": "en-1440",
+      "destinationPath": "public/media/case-learn-8b/clip-4-en-1440.mp4",
+      "bytes": 1406041,
+      "sha256": "7b8e6454ec9502c70e220dd23f74ea8ac0011f260228619e10249633f4f7ec43",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-en-1440.mp4",
+      "sourceSha256": "7b8e6454ec9502c70e220dd23f74ea8ac0011f260228619e10249633f4f7ec43",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-en-1440.mp4",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "durationSeconds": 12.12,
+      "codec": "h264",
+      "fps": 25,
+      "audio": false,
+      "browserPlayback": {
+        "tag": "en-1440",
+        "source": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-en-1440.mp4",
+        "poster": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-en-1440-poster.jpg",
+        "width": 1440,
+        "height": 900,
+        "duration": 12.12,
+        "currentTime": 12.12,
+        "rate": 1,
+        "ended": true,
+        "error": null,
+        "controls": true,
+        "muted": true,
+        "events": [
+          [
+            "loadedmetadata",
+            0,
+            1
+          ],
+          [
+            "playing",
+            0.0041,
+            1
+          ],
+          [
+            "playing",
+            0.237,
+            1
+          ],
+          [
+            "playing",
+            4.9071,
+            1
+          ],
+          [
+            "pause",
+            12.12,
+            1
+          ],
+          [
+            "ended",
+            12.12,
+            1
+          ]
+        ],
+        "videoBox": [
+          896,
+          560
+        ],
+        "controlsSmoke": {
+          "keyboardPlay": true,
+          "keyboardPause": true,
+          "fullScreen": "native"
+        },
+        "browser": "Chrome 158.0.8127.89",
+        "independentContinuousVisualReview": "pending"
+      }
+    },
+    {
+      "kind": "poster",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/clip-4-en-390-poster.jpg",
+      "bytes": 73352,
+      "sha256": "865e3a979dd5f52cc40b47af262216fffe473dd46e4f025723d26bfc78c44b41",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-en-390-poster.jpg",
+      "sourceSha256": "865e3a979dd5f52cc40b47af262216fffe473dd46e4f025723d26bfc78c44b41",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-en-390-poster.jpg",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "posterAtSeconds": 4.302
+    },
+    {
+      "kind": "video",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/clip-4-en-390.mp4",
+      "bytes": 1220689,
+      "sha256": "1b9947d768aedb98129d3ca25261e81723605eb0c46e5a8b0d25bfcfa8ee405b",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-en-390.mp4",
+      "sourceSha256": "1b9947d768aedb98129d3ca25261e81723605eb0c46e5a8b0d25bfcfa8ee405b",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-en-390.mp4",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "durationSeconds": 12.12,
+      "codec": "h264",
+      "fps": 25,
+      "audio": false,
+      "browserPlayback": {
+        "tag": "en-390",
+        "source": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-en-390.mp4",
+        "poster": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-en-390-poster.jpg",
+        "width": 390,
+        "height": 844,
+        "duration": 12.12,
+        "currentTime": 12.12,
+        "rate": 1,
+        "ended": true,
+        "error": null,
+        "controls": true,
+        "muted": true,
+        "events": [
+          [
+            "loadedmetadata",
+            0,
+            1
+          ],
+          [
+            "playing",
+            0.0041,
+            1
+          ],
+          [
+            "playing",
+            0.1998,
+            1
+          ],
+          [
+            "playing",
+            0.5088,
+            1
+          ],
+          [
+            "playing",
+            5.0878,
+            1
+          ],
+          [
+            "pause",
+            12.12,
+            1
+          ],
+          [
+            "ended",
+            12.12,
+            1
+          ]
+        ],
+        "videoBox": [
+          345,
+          746
+        ],
+        "controlsSmoke": {
+          "keyboardPlay": true,
+          "keyboardPause": true,
+          "fullScreen": "passed"
+        },
+        "browser": "Chrome 158.0.8127.89",
+        "independentContinuousVisualReview": "pending"
+      }
+    },
+    {
+      "kind": "poster",
+      "key": "ru-1440",
+      "destinationPath": "public/media/case-learn-8b/clip-4-ru-1440-poster.jpg",
+      "bytes": 187120,
+      "sha256": "d42ae10dfe39fcc1cc0f42c3f7968abfd4c642d12534a90e692c6d0279e79683",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-ru-1440-poster.jpg",
+      "sourceSha256": "d42ae10dfe39fcc1cc0f42c3f7968abfd4c642d12534a90e692c6d0279e79683",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-ru-1440-poster.jpg",
+      "locale": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "posterAtSeconds": 0.8
+    },
+    {
+      "kind": "video",
+      "key": "ru-1440",
+      "destinationPath": "public/media/case-learn-8b/clip-4-ru-1440.mp4",
+      "bytes": 1354649,
+      "sha256": "3784b5bcc3d5e8c804e9bf0f2632dd620bdfe6d595e2c653d315b9add9772f9d",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-ru-1440.mp4",
+      "sourceSha256": "3784b5bcc3d5e8c804e9bf0f2632dd620bdfe6d595e2c653d315b9add9772f9d",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-ru-1440.mp4",
+      "locale": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "durationSeconds": 12.12,
+      "codec": "h264",
+      "fps": 25,
+      "audio": false,
+      "browserPlayback": {
+        "tag": "ru-1440",
+        "source": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-ru-1440.mp4",
+        "poster": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-ru-1440-poster.jpg",
+        "width": 1440,
+        "height": 900,
+        "duration": 12.12,
+        "currentTime": 12.12,
+        "rate": 1,
+        "ended": true,
+        "error": null,
+        "controls": true,
+        "muted": true,
+        "events": [
+          [
+            "loadedmetadata",
+            0,
+            1
+          ],
+          [
+            "playing",
+            0.0029,
+            1
+          ],
+          [
+            "playing",
+            0.1977,
+            1
+          ],
+          [
+            "playing",
+            0.4285,
+            1
+          ],
+          [
+            "playing",
+            5.0569,
+            1
+          ],
+          [
+            "pause",
+            12.12,
+            1
+          ],
+          [
+            "ended",
+            12.12,
+            1
+          ]
+        ],
+        "videoBox": [
+          896,
+          560
+        ],
+        "browser": "Chrome 158.0.8127.89",
+        "independentContinuousVisualReview": "pending"
+      }
+    },
+    {
+      "kind": "poster",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/clip-4-ru-390-poster.jpg",
+      "bytes": 68720,
+      "sha256": "37987a298325a76b7f1243da04925b28c45a287256c849736cde1e654efe62ca",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-ru-390-poster.jpg",
+      "sourceSha256": "37987a298325a76b7f1243da04925b28c45a287256c849736cde1e654efe62ca",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-ru-390-poster.jpg",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "posterAtSeconds": 4.305
+    },
+    {
+      "kind": "video",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/clip-4-ru-390.mp4",
+      "bytes": 1302519,
+      "sha256": "75da3057f87b9b33bebfa0c07a7ed9eee1e987be664efb677cddc5326f25e637",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/V2/clip-4-ru-390.mp4",
+      "sourceSha256": "75da3057f87b9b33bebfa0c07a7ed9eee1e987be664efb677cddc5326f25e637",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/V2/clip-4-ru-390.mp4",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "started · 2/6 → 3/6",
+      "fixture": "otkazy",
+      "durationSeconds": 12.12,
+      "codec": "h264",
+      "fps": 25,
+      "audio": false,
+      "browserPlayback": {
+        "tag": "ru-390",
+        "source": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-ru-390.mp4",
+        "poster": "http://127.0.0.1:4483/media/case-learn-8b/clip-4-ru-390-poster.jpg",
+        "width": 390,
+        "height": 844,
+        "duration": 12.12,
+        "currentTime": 12.12,
+        "rate": 1,
+        "ended": true,
+        "error": null,
+        "controls": true,
+        "muted": true,
+        "events": [
+          [
+            "loadedmetadata",
+            0,
+            1
+          ],
+          [
+            "playing",
+            0.0042,
+            1
+          ],
+          [
+            "playing",
+            0.1646,
+            1
+          ],
+          [
+            "playing",
+            0.4488,
+            1
+          ],
+          [
+            "playing",
+            5.0483,
+            1
+          ],
+          [
+            "pause",
+            12.12,
+            1
+          ],
+          [
+            "ended",
+            12.12,
+            1
+          ]
+        ],
+        "videoBox": [
+          345,
+          746
+        ],
+        "browser": "Chrome 158.0.8127.89",
+        "independentContinuousVisualReview": "pending"
+      }
+    },
+    {
+      "kind": "home",
+      "key": "en-1440",
+      "destinationPath": "public/media/case-learn-8b/home-en-1440.jpg",
+      "bytes": 92531,
+      "sha256": "74d3ae7810b942e04b080b27db7fc5bbfaafbd296defb01992626591eb2f296a",
+      "imageOrVideo": {
+        "width": 1376,
+        "height": 435
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/home-v2/HomeV2.tsx",
+      "route": "/home",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 32,
+        "y": 104,
+        "width": 1376,
+        "height": 435
+      },
+      "state": "Guest commissioning home",
+      "fixture": "setup"
+    },
+    {
+      "kind": "home",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/home-en-390.jpg",
+      "bytes": 63194,
+      "sha256": "76f137a8a71906e9e00255b131cf495df3ec61c2f550d3d218b04597bd2ce6cf",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 704
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/home-v2/HomeV2.tsx",
+      "route": "/home",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 0,
+        "y": 134,
+        "width": 390,
+        "height": 704
+      },
+      "state": "Guest commissioning home",
+      "fixture": "setup"
+    },
+    {
+      "kind": "home",
+      "key": "ru-1440",
+      "destinationPath": "public/media/case-learn-8b/home-ru-1440.jpg",
+      "bytes": 81800,
+      "sha256": "7699a9f368e2abea62fe3b6c58ce831549c93edafc9f5196a8801317fb2059c4",
+      "imageOrVideo": {
+        "width": 1376,
+        "height": 435
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/home-v2/HomeV2.tsx",
+      "route": "/home",
+      "locale": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 32,
+        "y": 104,
+        "width": 1376,
+        "height": 435
+      },
+      "state": "Guest commissioning home",
+      "fixture": "setup"
+    },
+    {
+      "kind": "home",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/home-ru-390.jpg",
+      "bytes": 59152,
+      "sha256": "3e8ecb99ec397099d7afa75098cf7e2cbe9844f55e6d1fa7793d64569c7dcea8",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 685
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/home-v2/HomeV2.tsx",
+      "route": "/home",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 0,
+        "y": 134,
+        "width": 390,
+        "height": 685
+      },
+      "state": "Guest commissioning home",
+      "fixture": "setup"
+    },
+    {
+      "kind": "program",
+      "key": "en-1440",
+      "destinationPath": "public/media/case-learn-8b/program-en-1440.jpg",
+      "bytes": 171615,
+      "sha256": "1df71c4b02a2e908268efb2007f943d9da7792f4f2cb0ca7d3d9333bcf28ed6c",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/trajectorycard/TrajectoryCard.tsx",
+      "route": "/trajectory/otkazy",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": null,
+      "state": "Started, 2/6 complete and step 03 current",
+      "fixture": "otkazy"
+    },
+    {
+      "kind": "program",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/program-en-390.jpg",
+      "bytes": 82287,
+      "sha256": "47828d46176962ad2d566889ab2baf63b6dcff2416fdcbc63bfed8613aa4883f",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/trajectorycard/TrajectoryCard.tsx",
+      "route": "/trajectory/otkazy",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": null,
+      "state": "Started, 2/6 complete and step 03 current",
+      "fixture": "otkazy"
+    },
+    {
+      "kind": "program",
+      "key": "ru-1440",
+      "destinationPath": "public/media/case-learn-8b/program-ru-1440.jpg",
+      "bytes": 166814,
+      "sha256": "73eb58a23aec649e67c3820a05180cbd17417dcb74f486b95efcf4c006c118c8",
+      "imageOrVideo": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/trajectorycard/TrajectoryCard.tsx",
+      "route": "/trajectory/otkazy",
+      "locale": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": null,
+      "state": "Started, 2/6 complete and step 03 current",
+      "fixture": "otkazy"
+    },
+    {
+      "kind": "program",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/program-ru-390.jpg",
+      "bytes": 81383,
+      "sha256": "32d93b9befe90c02753168f89ea4f3c246e7c108eb111be898fefa252a1c5bce",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/trajectorycard/TrajectoryCard.tsx",
+      "route": "/trajectory/otkazy",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": null,
+      "state": "Started, 2/6 complete and step 03 current",
+      "fixture": "otkazy"
+    },
+    {
+      "kind": "project-after",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/project-after-en-390.jpg",
+      "bytes": 60805,
+      "sha256": "f978f4fa05aa6649f65c578b9a3e79d9c8cfd42ac4b5e203a4948377bf4d4999",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/AFTER/guest-en-390-fold.jpg",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/AFTER/guest-en-390-fold.jpg",
+      "sourceSha256": "f978f4fa05aa6649f65c578b9a3e79d9c8cfd42ac4b5e203a4948377bf4d4999",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "Project guest, fold",
+      "fixture": "proekt",
+      "route": "/trajectory/proekt"
+    },
+    {
+      "kind": "project-after",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/project-after-ru-390.jpg",
+      "bytes": 60991,
+      "sha256": "75dc5255b3f444b5d2053d85c9087980c83b0b504d8615f83b76b5fab590cde5",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "audit/stage-8a-learn-program/AFTER/guest-ru-390-fold.jpg",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/AFTER/guest-ru-390-fold.jpg",
+      "sourceSha256": "75dc5255b3f444b5d2053d85c9087980c83b0b504d8615f83b76b5fab590cde5",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "Project guest, fold",
+      "fixture": "proekt",
+      "route": "/trajectory/proekt"
+    },
+    {
+      "kind": "project-before",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/project-before-en-390.jpg",
+      "bytes": 59639,
+      "sha256": "71c96d57c1fa73bc6b4986d0fdf6d1a75d5bc276b4b779abdd595b7364532cd5",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "9a12eb71cebe8cd56e5523db9f19620630b93f8a",
+      "sourcePath": "audit/stage-8a-learn-program/BEFORE/guest-en-390-fold.jpg",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/BEFORE/guest-en-390-fold.jpg",
+      "sourceSha256": "71c96d57c1fa73bc6b4986d0fdf6d1a75d5bc276b4b779abdd595b7364532cd5",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "Project guest, fold",
+      "fixture": "proekt",
+      "route": "/trajectory/proekt"
+    },
+    {
+      "kind": "project-before",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/project-before-ru-390.jpg",
+      "bytes": 57377,
+      "sha256": "c07320c1165ad1fbc47b65daef95796da4ffa6c63ae94c86c66bd0bed28ab296",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceCommit": "e31fb26ad33256c960612ef56e74ea5c1a446802",
+      "runtimeCommit": "9a12eb71cebe8cd56e5523db9f19620630b93f8a",
+      "sourcePath": "audit/stage-8a-learn-program/BEFORE/guest-ru-390-fold.jpg",
+      "sourceUrl": "https://github.com/NikitaKanarev97/learn/blob/e31fb26ad33256c960612ef56e74ea5c1a446802/audit/stage-8a-learn-program/BEFORE/guest-ru-390-fold.jpg",
+      "sourceSha256": "c07320c1165ad1fbc47b65daef95796da4ffa6c63ae94c86c66bd0bed28ab296",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "state": "Project guest, fold",
+      "fixture": "proekt",
+      "route": "/trajectory/proekt"
+    },
+    {
+      "kind": "reader",
+      "key": "en-1440",
+      "destinationPath": "public/media/case-learn-8b/reader-en-1440.jpg",
+      "bytes": 120348,
+      "sha256": "150d4f076833ccb121574236afda7f7ca71e6e2e8ea4cd0bd346426b07a3e50d",
+      "imageOrVideo": {
+        "width": 1136,
+        "height": 610
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/materialpage/MaterialPage.tsx",
+      "route": "/material/onvif-not-found",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 152,
+        "y": 88,
+        "width": 1136,
+        "height": 610
+      },
+      "state": "Guest ONVIF Reader",
+      "fixture": "onvif-not-found"
+    },
+    {
+      "kind": "reader",
+      "key": "en-390",
+      "destinationPath": "public/media/case-learn-8b/reader-en-390.jpg",
+      "bytes": 60766,
+      "sha256": "ae03d9cf64bf24dc294ba8992203525c818ed3095c55f3dc7705e20af414db1b",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 729
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/materialpage/MaterialPage.tsx",
+      "route": "/material/onvif-not-found",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 0,
+        "y": 138,
+        "width": 390,
+        "height": 729
+      },
+      "state": "Guest ONVIF Reader",
+      "fixture": "onvif-not-found"
+    },
+    {
+      "kind": "reader",
+      "key": "ru-1440",
+      "destinationPath": "public/media/case-learn-8b/reader-ru-1440.jpg",
+      "bytes": 108738,
+      "sha256": "d3f8313bde0b063cf8d3409c0ce055e0d5ac9fbb3b9fee46d578c605266f3463",
+      "imageOrVideo": {
+        "width": 1136,
+        "height": 615
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/materialpage/MaterialPage.tsx",
+      "route": "/material/onvif-not-found",
+      "locale": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 152,
+        "y": 88,
+        "width": 1136,
+        "height": 615
+      },
+      "state": "Guest ONVIF Reader",
+      "fixture": "onvif-not-found"
+    },
+    {
+      "kind": "reader",
+      "key": "ru-390",
+      "destinationPath": "public/media/case-learn-8b/reader-ru-390.jpg",
+      "bytes": 58966,
+      "sha256": "c304525db5bee1a26012216e5f432d6802c9fce12c1a13d8b97218258e581244",
+      "imageOrVideo": {
+        "width": 390,
+        "height": 705
+      },
+      "sourceCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "runtimeCommit": "5f50a5545e53d8758a691abddc03d36c2ced26a7",
+      "sourcePath": "src/screens/materialpage/MaterialPage.tsx",
+      "route": "/material/onvif-not-found",
+      "locale": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "crop": {
+        "x": 0,
+        "y": 138,
+        "width": 390,
+        "height": 705
+      },
+      "state": "Guest ONVIF Reader",
+      "fixture": "onvif-not-found"
+    }
+  ],
+  "portfolioRuntime": "f4bf17ed009d9dc87f1ad3fd8af7db4c4cbce8f4"
+}

@@ -1,0 +1,66 @@
+{
+  "locale": "en",
+  "width": 1440,
+  "height": 900,
+  "deviceScaleFactor": 1,
+  "mobileViewport": false,
+  "fixture": "Known demo account; Troubleshooting Common Commissioning Failures (otkazy); units 01 and 02 completed through Player before recording",
+  "browser": "Chromium 158.0.8127.89, viewport capture via CDP",
+  "sourceFrames": 146,
+  "duration": 12.12,
+  "fps": 25,
+  "video": "clip-4-en-1440.mp4",
+  "bytes": 1406041,
+  "sha256": "7b8e6454ec9502c70e220dd23f74ea8ac0011f260228619e10249633f4f7ec43",
+  "poster": "clip-4-en-1440-poster.jpg",
+  "posterAt": 0.8,
+  "audio": false,
+  "actions": [
+    {
+      "time": 0,
+      "action": "Player at unit 03",
+      "route": "/player/otkazy/2",
+      "completed": 2,
+      "total": 6,
+      "title": "Connecting an IP camera over RTSP when ONVIF is unavailable"
+    },
+    {
+      "time": 2.253,
+      "action": "Scroll down to the end of unit 03",
+      "target": 534
+    },
+    {
+      "time": 4.012,
+      "action": "Completion CTA visible",
+      "oldCountVisible": false
+    },
+    {
+      "time": 5.877,
+      "action": "Click completion CTA once"
+    },
+    {
+      "time": 5.917,
+      "action": "Player at unit 04",
+      "route": "/player/otkazy/3",
+      "completed": 3,
+      "total": 6,
+      "title": "The camera was added, but recordings are not being saved"
+    },
+    {
+      "time": 8.027,
+      "action": "Open leave-program dialog"
+    },
+    {
+      "time": 8.964,
+      "action": "Confirm return to Program"
+    },
+    {
+      "time": 9,
+      "action": "Program shows new completion count and current step",
+      "route": "/trajectory/otkazy",
+      "completed": 3,
+      "total": 6,
+      "cursor": 3
+    }
+  ]
+}

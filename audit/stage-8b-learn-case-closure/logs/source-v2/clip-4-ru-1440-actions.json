@@ -1,0 +1,66 @@
+{
+  "locale": "ru",
+  "width": 1440,
+  "height": 900,
+  "deviceScaleFactor": 1,
+  "mobileViewport": false,
+  "fixture": "Known demo account; Troubleshooting Common Commissioning Failures (otkazy); units 01 and 02 completed through Player before recording",
+  "browser": "Chromium 158.0.8127.89, viewport capture via CDP",
+  "sourceFrames": 153,
+  "duration": 12.12,
+  "fps": 25,
+  "video": "clip-4-ru-1440.mp4",
+  "bytes": 1354649,
+  "sha256": "3784b5bcc3d5e8c804e9bf0f2632dd620bdfe6d595e2c653d315b9add9772f9d",
+  "poster": "clip-4-ru-1440-poster.jpg",
+  "posterAt": 0.8,
+  "audio": false,
+  "actions": [
+    {
+      "time": 0,
+      "action": "Player at unit 03",
+      "route": "/player/otkazy/2",
+      "completed": 2,
+      "total": 6,
+      "title": "Подключение IP-камеры по RTSP, когда ONVIF недоступен"
+    },
+    {
+      "time": 2.252,
+      "action": "Scroll down to the end of unit 03",
+      "target": 555
+    },
+    {
+      "time": 4.005,
+      "action": "Completion CTA visible",
+      "oldCountVisible": false
+    },
+    {
+      "time": 5.862,
+      "action": "Click completion CTA once"
+    },
+    {
+      "time": 5.905,
+      "action": "Player at unit 04",
+      "route": "/player/otkazy/3",
+      "completed": 3,
+      "total": 6,
+      "title": "Камера добавилась, но архив не пишется"
+    },
+    {
+      "time": 8.011,
+      "action": "Open leave-program dialog"
+    },
+    {
+      "time": 8.947,
+      "action": "Confirm return to Program"
+    },
+    {
+      "time": 8.984,
+      "action": "Program shows new completion count and current step",
+      "route": "/trajectory/otkazy",
+      "completed": 3,
+      "total": 6,
+      "cursor": 3
+    }
+  ]
+}

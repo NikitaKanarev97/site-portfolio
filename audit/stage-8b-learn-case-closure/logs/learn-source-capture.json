@@ -1,0 +1,298 @@
+[
+  {
+    "state": "home",
+    "key": "en-1440",
+    "locale": "en",
+    "route": "/home",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1376,
+      "height": 435
+    },
+    "clip": {
+      "x": 32,
+      "y": 104,
+      "width": 1376,
+      "height": 435
+    },
+    "title": "I’m commissioning a site"
+  },
+  {
+    "state": "home",
+    "key": "en-390",
+    "locale": "en",
+    "route": "/home",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 704
+    },
+    "clip": {
+      "x": 0,
+      "y": 134,
+      "width": 390,
+      "height": 704
+    },
+    "title": "I’m commissioning a site"
+  },
+  {
+    "state": "home",
+    "key": "ru-390",
+    "locale": "ru",
+    "route": "/home",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 685
+    },
+    "clip": {
+      "x": 0,
+      "y": 134,
+      "width": 390,
+      "height": 685
+    },
+    "title": "Настраиваю объект"
+  },
+  {
+    "state": "home",
+    "key": "ru-1440",
+    "locale": "ru",
+    "route": "/home",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1376,
+      "height": 435
+    },
+    "clip": {
+      "x": 32,
+      "y": 104,
+      "width": 1376,
+      "height": 435
+    },
+    "title": "Настраиваю объект"
+  },
+  {
+    "state": "reader",
+    "key": "ru-390",
+    "locale": "ru",
+    "route": "/material/onvif-not-found",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 705
+    },
+    "clip": {
+      "x": 0,
+      "y": 138,
+      "width": 390,
+      "height": 705
+    },
+    "title": "TRASSIR не видит камеру по ONVIF: порядок проверки"
+  },
+  {
+    "state": "reader",
+    "key": "en-390",
+    "locale": "en",
+    "route": "/material/onvif-not-found",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 729
+    },
+    "clip": {
+      "x": 0,
+      "y": 138,
+      "width": 390,
+      "height": 729
+    },
+    "title": "TRASSIR cannot discover an ONVIF camera: diagnostic sequence"
+  },
+  {
+    "state": "reader",
+    "key": "en-1440",
+    "locale": "en",
+    "route": "/material/onvif-not-found",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1136,
+      "height": 610
+    },
+    "clip": {
+      "x": 152,
+      "y": 88,
+      "width": 1136,
+      "height": 610
+    },
+    "title": "TRASSIR cannot discover an ONVIF camera: diagnostic sequence"
+  },
+  {
+    "state": "reader",
+    "key": "ru-1440",
+    "locale": "ru",
+    "route": "/material/onvif-not-found",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1136,
+      "height": 615
+    },
+    "clip": {
+      "x": 152,
+      "y": 88,
+      "width": 1136,
+      "height": 615
+    },
+    "title": "TRASSIR не видит камеру по ONVIF: порядок проверки"
+  },
+  {
+    "state": "program",
+    "key": "en-390",
+    "locale": "en",
+    "route": "/trajectory/otkazy",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 844
+    },
+    "clip": null,
+    "title": "Troubleshooting common commissioning faults"
+  },
+  {
+    "key": "en-390",
+    "chain": [
+      "/home",
+      "/material/onvif-not-found",
+      "/trajectory/otkazy"
+    ],
+    "guestProgram": "Troubleshooting common commissioning faults",
+    "progress": "2 / 6",
+    "currentStep": "03\nConnecting an IP camera over RTSP when ONVIF is unavailable\nResource\nCurrent step\n7 min",
+    "button": "Continue from step 3",
+    "errors": []
+  },
+  {
+    "state": "program",
+    "key": "en-1440",
+    "locale": "en",
+    "route": "/trajectory/otkazy",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1440,
+      "height": 900
+    },
+    "clip": null,
+    "title": "Troubleshooting common commissioning faults"
+  },
+  {
+    "state": "program",
+    "key": "ru-390",
+    "locale": "ru",
+    "route": "/trajectory/otkazy",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 390,
+      "height": 844
+    },
+    "clip": null,
+    "title": "Разбор типовых отказов на пусконаладке"
+  },
+  {
+    "state": "program",
+    "key": "ru-1440",
+    "locale": "ru",
+    "route": "/trajectory/otkazy",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "image": {
+      "width": 1440,
+      "height": 900
+    },
+    "clip": null,
+    "title": "Разбор типовых отказов на пусконаладке"
+  },
+  {
+    "key": "ru-390",
+    "chain": [
+      "/home",
+      "/material/onvif-not-found",
+      "/trajectory/otkazy"
+    ],
+    "guestProgram": "Разбор типовых отказов на пусконаладке",
+    "progress": "2 / 6",
+    "currentStep": "03\nПодключение IP-камеры по RTSP, когда ONVIF недоступен\nМатериал\nТекущий шаг\n7 мин",
+    "button": "Продолжить с шага 3",
+    "errors": []
+  },
+  {
+    "key": "en-1440",
+    "chain": [
+      "/home",
+      "/material/onvif-not-found",
+      "/trajectory/otkazy"
+    ],
+    "guestProgram": "Troubleshooting common commissioning faults",
+    "progress": "2 / 6",
+    "currentStep": "03\nConnecting an IP camera over RTSP when ONVIF is unavailable\nResource\nCurrent step\n7 min",
+    "button": "Continue from step 3",
+    "errors": []
+  },
+  {
+    "key": "ru-1440",
+    "chain": [
+      "/home",
+      "/material/onvif-not-found",
+      "/trajectory/otkazy"
+    ],
+    "guestProgram": "Разбор типовых отказов на пусконаладке",
+    "progress": "2 / 6",
+    "currentStep": "03\nПодключение IP-камеры по RTSP, когда ONVIF недоступен\nМатериал\nТекущий шаг\n7 мин",
+    "button": "Продолжить с шага 3",
+    "errors": []
+  }
+]
