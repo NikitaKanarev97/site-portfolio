@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const { site, portal, learn } = copy;
 const catalog = portalReviewAsset('catalog', locale);
-const catalogMobile = portalReviewAsset('catalog-mobile', locale);
+const catalogMobile = portalReviewAsset(locale === 'ru' ? 'catalog-mobile' : 'portal-catalog-mobile', locale);
 const learnHome = reviewAsset(`learn-home-${locale}`);
 const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
 const cv = site.contact.links.find(link => !link.external);

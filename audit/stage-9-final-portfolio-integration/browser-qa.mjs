@@ -49,12 +49,30 @@ async function visit(locale, kind, width, height, work) {
 }
 
 const center = element => element.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+async function loadImagesByScrolling(page) {
+  const images = page.locator('main img:not([data-image-full]):visible');
+  await page.mouse.move(8, 200);
+  let position = await page.evaluate(() => scrollY);
+  while (await page.evaluate(() => scrollY + innerHeight < document.documentElement.scrollHeight - 1)) {
+    await page.mouse.wheel(0, Math.floor(page.viewportSize().height * 0.7));
+    await page.waitForFunction(previous => scrollY > previous, position);
+    position = await page.evaluate(() => scrollY);
+    await images.evaluateAll(nodes => Promise.all(nodes.filter(img => {
+      const { top, bottom } = img.getBoundingClientRect();
+      return top < innerHeight && bottom > 0;
+    }).map(img => img.decode())));
+  }
+  await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+  await page.evaluate(async () => {
+    scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
 async function snapshot(locale, kind, width, height, capture) {
   return visit(locale, kind, width, height, async page => {
     const name = `${kind}-${locale}-${width}`;
-    await page.locator('main img:not([data-image-full]):visible').evaluateAll(async images => {
-      await Promise.all(images.map(img => { img.loading = 'eager'; return img.decode(); }));
-    });
+    await loadImagesByScrolling(page);
     const state = await page.evaluate(() => ({
       lang: document.documentElement.lang,
       view: innerWidth,
