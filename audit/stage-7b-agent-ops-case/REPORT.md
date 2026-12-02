@@ -11,7 +11,7 @@
 | Branch | `claude/stage-7b-agent-ops-case` | Added to the Vercel guard (`"claude/stage-7b-agent-ops-case": false`); other branches' entries unchanged. Config guard ≠ deployment history: no claim of zero deploys. |
 | Product (frozen) | Agent-ops-console `1f18f04a479355d12124ddff6af67a2b3107a139` | G7.1.1, ACCEPTED WITH BACKLOG per the Stage 7B brief. No product change. |
 | Evidence source | `aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e` (links `6daf136`) | Every still and both clips are read with `git show aaa9eb6:<path>` and matched to the SHA-256 in the 7A `ASSET-MANIFEST.md` (30/30). |
-| Final site commit | see [EVIDENCE-LINKS.md](EVIDENCE-LINKS.md) | Pinned in the follow-up commit. |
+| Site candidate | `e67d8fd29a130c6350dc104c9cbf5434907c6e99` | Case, copy, route, Home entry, guard, scripts, logs. The next commit adds [EVIDENCE-LINKS.md](EVIDENCE-LINKS.md) and report link fixes only (docs, no runtime change). |
 
 ## Route
 
@@ -84,11 +84,11 @@ The site repository is public and Agent-ops-console is private (anonymous GitHub
 
 | Check | Command | Result |
 |---|---|---|
-| Typecheck | `npm run check` | 0 errors, 0 warnings ([log](logs/check.log)) |
+| Typecheck | `npm run check` | 0 errors, 0 warnings ([result lines](logs/site-checks.md)) |
 | Lint | — | none configured in this repository |
 | Production build | `npm run build` | exit 0, 25 pages, same as Stage 6.2 ([log](logs/build.log)) |
-| Content rules | `npm run check:content`; `node scripts/check-public-content.mjs --dist <rendered review pages>` | 0 findings in built HTML and in the 4 rendered review pages ([log](logs/check-content-review-pages.log)) |
-| Scoped CSS · harmony | `npm run check:css` · `npm run check:harmony` | exit 0 · exit 0 |
+| Content rules | `npm run check:content`; `node scripts/check-public-content.mjs --dist <rendered review pages>` | 0 findings in built HTML and in the 4 rendered review pages ([result lines](logs/site-checks.md)) |
+| Scoped CSS · harmony | `npm run check:css` · `npm run check:harmony` | exit 0 · exit 0 ([result lines](logs/site-checks.md)) |
 | Layout probe | `node capture.mjs …`: EN/RU × 1440/768/390/360, Home + case | 200, all images loaded, no horizontal overflow, 0 console errors ([after](logs/probe-after.json), [before](logs/probe-before.json)) |
 | Interaction smoke | `node smoke.mjs …`: EN/RU × 1440, 360, 360 reduced motion | **124/124** ([smoke.json](logs/smoke.json)): Home → case; no autoplay (no src, paused, muted, `preload=none`); Enter plays muted with native controls and focus; pause; pause on leaving the viewport; full-screen control on phone; Clip 6 loads; viewer open, full-size, Escape returns focus; all article controls tabbable, focus outline; language switch keeps the case; All work → `/#work`; Next → Learn |
 | Accessibility | `node axe.mjs …`: WCAG 2.0/2.1 A/AA + 2.2 AA, case and Home, EN/RU, 1440/360 | 0 violations in 8 runs ([axe.json](logs/axe.json)) |
