@@ -1,0 +1,8 @@
+---
+// Review-only route (injected in astro.config.mjs under PORTFOLIO_LOCAL_REVIEW=1).
+// Production builds do not export it, matching the other A+ case routes.
+import PortfolioAgentOps from '../components/portfolio/PortfolioAgentOps.astro';
+
+const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
+---
+<PortfolioAgentOps {locale} />

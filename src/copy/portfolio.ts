@@ -62,6 +62,9 @@ export function portfolioCopy(locale: Locale) {
     },
     agent: {
       title: 'Agent Ops Console',
+      href: prefix + '/work/agent-ops-console/',
+      homeLabel: t('Run Detail', 'Разбор запуска'),
+      homeAlt: t('Run Detail with the agent’s commitment, the finding, the highlighted turn and the open source excerpt.', 'Разбор запуска: обещание агента, наблюдение, выделенная реплика и открытая выдержка источника.'),
       intro: t('Review an automated run and decide when an action needs human approval.', 'Разобрать автоматический прогон и решить, когда действие требует подтверждения человеком.'),
     },
   };

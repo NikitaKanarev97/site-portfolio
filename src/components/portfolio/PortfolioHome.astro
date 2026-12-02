@@ -14,6 +14,8 @@ const catalog = portalReviewAsset('catalog', locale);
 const catalogMobile = portalReviewAsset('catalog-mobile', locale);
 const learnHome = reviewAsset(`learn-home-${locale}`);
 const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
+const agentHome = reviewAsset(`agent-hero-${locale}`);
+const agentMobile = reviewAsset(`agent-hero-mobile-${locale}`);
 const cv = site.contact.links.find(link => !link.external);
 ---
 <PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'} localOnly={portfolioReview}>
@@ -48,9 +50,10 @@ const cv = site.contact.links.find(link => !link.external);
       {portfolioReview && (
         <li class="portfolio-support__row">
           <div>
-            <h3 class="ds-heading-2xl">{agent.title}</h3>
+            <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={agent.href}>{agent.title}<IconArrow size="small" /></a></h3>
             <p class="portfolio-prose portfolio-muted">{agent.intro}</p>
           </div>
+          {agentHome && <PortfolioMedia {copy} asset={agentHome} narrow={agentMobile} label={agent.homeLabel} alt={agent.homeAlt} />}
         </li>
       )}
       <li class="portfolio-support__row">

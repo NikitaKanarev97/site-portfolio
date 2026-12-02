@@ -1,0 +1,108 @@
+
+> site-portfolio@0.1.0 build
+> astro build
+
+[2m15:52:37[22m [34m[content][39m Syncing content
+[2m15:52:37[22m [34m[content][39m Synced content
+[2m15:52:37[22m [34m[types][39m Generated [2m54ms[22m
+[2m15:52:37[22m [34m[build][39m output: [34m"static"[39m
+[2m15:52:37[22m [34m[build][39m mode: [34m"static"[39m
+[2m15:52:37[22m [34m[build][39m directory: [34mD:\Claude-projects\Site-portfolio-stage-7b\dist\[39m
+[2m15:52:37[22m [34m[build][39m Collecting build info...
+[2m15:52:37[22m [34m[build][39m [32m✓ Completed in 75ms.[39m
+[2m15:52:38[22m [34m[build][39m Building static entrypoints...
+[2m15:52:42[22m [34m[vite][39m [32m✓ built in 4.36s[39m
+[2m15:52:42[22m [34m[build][39m [32m✓ Completed in 4.40s.[39m
+
+[42m[30m building client (vite) [39m[49m
+[2m15:52:42[22m [34m[vite][39m transforming...
+[2m15:52:42[22m [34m[vite][39m [32m✓[39m 36 modules transformed.
+[2m15:52:42[22m [34m[vite][39m rendering chunks...
+[2m15:52:42[22m [34m[vite][39m computing gzip size...
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/page.IvKoM_B8.js                                                        [39m[1m[2m 0.05 kB[22m[1m[22m[2m │ gzip:  0.07 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/presence.BvmujstD.js                                                    [39m[1m[2m 1.38 kB[22m[1m[22m[2m │ gzip:  0.56 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/Navbar.astro_astro_type_script_index_0_lang.BxKLCLpF.js                 [39m[1m[2m 1.67 kB[22m[1m[22m[2m │ gzip:  0.82 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/index.BbWtjHji.js                                                       [39m[1m[2m 2.30 kB[22m[1m[22m[2m │ gzip:  1.05 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/MediaZoom.astro_astro_type_script_index_0_lang.BAzXa0bk.js              [39m[1m[2m 2.42 kB[22m[1m[22m[2m │ gzip:  1.12 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/ClientRouter.astro_astro_type_script_index_0_lang.BFfqj1ee.js           [39m[1m[2m13.11 kB[22m[1m[22m[2m │ gzip:  4.54 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/motion.TSgk1nB9.js                                                      [39m[1m[2m72.22 kB[22m[1m[22m[2m │ gzip: 28.60 kB[22m
+[2m15:52:42[22m [34m[vite][39m [2mdist/[22m[36m_astro/LegacyPortfolioMotion.astro_astro_type_script_index_0_lang.xYv0_AYX.js  [39m[1m[2m81.74 kB[22m[1m[22m[2m │ gzip: 31.70 kB[22m
+[2m15:52:42[22m [34m[vite][39m [32m✓ built in 501ms[39m
+
+[42m[30m generating static routes [39m[49m
+[2m15:52:43[22m [32m▶[39m src/pages/404.astro
+[2m15:52:43[22m   [34m└─[39m [2m/404.html[22m [2m(+18ms)[22m 
+[2m15:52:43[22m [32m▶[39m src/pages/500.astro
+[2m15:52:43[22m   [34m└─[39m [2m/500.html[22m [2m(+6ms)[22m 
+[2m15:52:43[22m [32m▶[39m src/pages/about.astro
+[2m15:52:43[22m   [34m└─[39m [2m/about/index.html[22m [2m(+7ms)[22m 
+[2m15:52:43[22m [32m▶[39m src/pages/index.astro
+[2m15:52:43[22m   [34m└─[39m [2m/index.html[22m [2m(+4ms)[22m 
+[2m15:52:44[22m [35mλ[39m src/pages/og/[card].png.ts
+[2m15:52:44[22m   [34m├─[39m [2m/og/work-vet-clinic-v2.png[22m [2m(+177ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/work-vet-clinic-v2-onest.png[22m [2m(+110ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/work-vet-clinic-v2-ru.png[22m [2m(+107ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/work-vet-clinic-v2-ru-onest.png[22m [2m(+102ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/default.png[22m [2m(+128ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/default-onest.png[22m [2m(+112ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/about.png[22m [2m(+103ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/about-onest.png[22m [2m(+101ms)[22m 
+[2m15:52:44[22m   [34m├─[39m [2m/og/work-partner-portal.png[22m [2m(+169ms)[22m 
+[2m15:52:45[22m   [34m├─[39m [2m/og/work-partner-portal-onest.png[22m [2m(+215ms)[22m 
+[2m15:52:45[22m   [34m├─[39m [2m/og/work-learn.png[22m [2m(+179ms)[22m 
+[2m15:52:45[22m   [34m├─[39m [2m/og/work-learn-onest.png[22m [2m(+103ms)[22m 
+[2m15:52:45[22m   [34m├─[39m [2m/og/work-vet-clinic.png[22m [2m(+168ms)[22m 
+[2m15:52:45[22m   [34m├─[39m [2m/og/work-vet-clinic-onest.png[22m [2m(+381ms)[22m 
+[2m15:52:46[22m   [34m├─[39m [2m/og/work-pawly.png[22m [2m(+356ms)[22m 
+[2m15:52:46[22m   [34m├─[39m [2m/og/work-pawly-onest.png[22m [2m(+273ms)[22m 
+[2m15:52:46[22m   [34m├─[39m [2m/og/default-ru.png[22m [2m(+173ms)[22m 
+[2m15:52:46[22m   [34m├─[39m [2m/og/default-ru-onest.png[22m [2m(+196ms)[22m 
+[2m15:52:47[22m   [34m├─[39m [2m/og/about-ru.png[22m [2m(+256ms)[22m 
+[2m15:52:47[22m   [34m├─[39m [2m/og/about-ru-onest.png[22m [2m(+235ms)[22m 
+[2m15:52:47[22m   [34m├─[39m [2m/og/work-partner-portal-ru.png[22m [2m(+211ms)[22m 
+[2m15:52:47[22m   [34m├─[39m [2m/og/work-partner-portal-ru-onest.png[22m [2m(+195ms)[22m 
+[2m15:52:48[22m   [34m├─[39m [2m/og/work-learn-ru.png[22m [2m(+206ms)[22m 
+[2m15:52:48[22m   [34m├─[39m [2m/og/work-learn-ru-onest.png[22m [2m(+188ms)[22m 
+[2m15:52:48[22m   [34m├─[39m [2m/og/work-vet-clinic-ru.png[22m [2m(+176ms)[22m 
+[2m15:52:48[22m   [34m├─[39m [2m/og/work-vet-clinic-ru-onest.png[22m [2m(+160ms)[22m 
+[2m15:52:48[22m   [34m├─[39m [2m/og/work-pawly-ru.png[22m [2m(+188ms)[22m 
+[2m15:52:48[22m   [34m└─[39m [2m/og/work-pawly-ru-onest.png[22m [2m(+199ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/preview/film-common/[locale].astro
+[2m15:52:49[22m   [34m├─[39m [2m/preview/film-common/en/index.html[22m [2m(+31ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/preview/film-common/ru/index.html[22m [2m(+30ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/preview/learn-rebuild/[locale].astro
+[2m15:52:49[22m   [34m├─[39m [2m/preview/learn-rebuild/en/index.html[22m [2m(+108ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/preview/learn-rebuild/ru/index.html[22m [2m(+55ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/preview/partner-portal-rebuild/[locale].astro
+[2m15:52:49[22m   [34m├─[39m [2m/preview/partner-portal-rebuild/en/index.html[22m [2m(+35ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/preview/partner-portal-rebuild/ru/index.html[22m [2m(+33ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/preview/pawly-rebuild/[locale].astro
+[2m15:52:49[22m   [34m├─[39m [2m/preview/pawly-rebuild/en/index.html[22m [2m(+46ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/preview/pawly-rebuild/ru/index.html[22m [2m(+49ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/preview/vet-clinic-rebuild/[locale].astro
+[2m15:52:49[22m   [34m├─[39m [2m/preview/vet-clinic-rebuild/en/index.html[22m [2m(+39ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/preview/vet-clinic-rebuild/ru/index.html[22m [2m(+33ms)[22m 
+[2m15:52:49[22m [35mλ[39m src/pages/robots.txt.ts
+[2m15:52:49[22m   [34m└─[39m [2m/robots.txt[22m [2m(+2ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/ru/404.astro
+[2m15:52:49[22m   [34m└─[39m [2m/ru/404/index.html[22m [2m(+5ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/ru/about.astro
+[2m15:52:49[22m   [34m└─[39m [2m/ru/about/index.html[22m [2m(+6ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/ru/index.astro
+[2m15:52:49[22m   [34m└─[39m [2m/ru/index.html[22m [2m(+4ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/ru/work/[slug].astro
+[2m15:52:49[22m   [34m├─[39m [2m/ru/work/partner-portal/index.html[22m [2m(+14ms)[22m 
+[2m15:52:49[22m   [34m├─[39m [2m/ru/work/learn/index.html[22m [2m(+35ms)[22m 
+[2m15:52:49[22m   [34m├─[39m [2m/ru/work/vet-clinic/index.html[22m [2m(+40ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/ru/work/pawly/index.html[22m [2m(+10ms)[22m 
+[2m15:52:49[22m [35mλ[39m src/pages/sitemap.xml.ts
+[2m15:52:49[22m   [34m└─[39m [2m/sitemap.xml[22m [2m(+2ms)[22m 
+[2m15:52:49[22m [32m▶[39m src/pages/work/[slug].astro
+[2m15:52:49[22m   [34m├─[39m [2m/work/partner-portal/index.html[22m [2m(+12ms)[22m 
+[2m15:52:49[22m   [34m├─[39m [2m/work/learn/index.html[22m [2m(+35ms)[22m 
+[2m15:52:49[22m   [34m├─[39m [2m/work/vet-clinic/index.html[22m [2m(+37ms)[22m 
+[2m15:52:49[22m   [34m└─[39m [2m/work/pawly/index.html[22m [2m(+9ms)[22m 
+[2m15:52:49[22m [32m✓ Completed in 6.92s.
+[39m
+[2m15:52:50[22m [34m[build][39m 25 page(s) built in [1m12.11s[22m
+[2m15:52:50[22m [34m[build][39m [1mComplete![22m

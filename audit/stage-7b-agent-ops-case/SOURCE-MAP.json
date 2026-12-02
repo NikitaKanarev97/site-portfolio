@@ -1,0 +1,307 @@
+{
+  "evidenceCommit": "aaa9eb6f5ba46f67c952ca08456fcdef76a64e2e",
+  "productCommit": "1f18f04a479355d12124ddff6af67a2b3107a139",
+  "root": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/",
+  "assets": {
+    "agent-hero-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-en-1440.png",
+      "sourceSha256": "3187ad230387d5c524812b0e71eea9d61cd1749fd83332f46dfbd4090313218b",
+      "cropCssPx": null,
+      "output": "agent-hero-en.webp",
+      "outputSha256": "e8bc90824ea59a202c6c1e1f03d6d6f1d5de550013f3ea4c6c316549b989f87e"
+    },
+    "agent-hero-full-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-en-1440-full.png",
+      "sourceSha256": "eb7529e8622666e08fe87a6d77600c284a4d253a86cd9a78e525901aa428a86b",
+      "cropCssPx": null,
+      "output": "agent-hero-full-en.webp",
+      "outputSha256": "22dd8e2574d125f0fdff13375243cb541ffbcbf220acc4c9f890959c66664b98"
+    },
+    "agent-hero-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p3-run-detail-evidence-en-390-full.png",
+      "sourceSha256": "8a8936dce36bfd44e1315e5b9eb2d884eeb1ad7dc21fba4b7443b2183f23954d",
+      "cropCssPx": [
+        0,
+        260,
+        390,
+        838
+      ],
+      "output": "agent-hero-mobile-en.webp",
+      "outputSha256": "68db35dbb0e3317d6247fe4e97510254e77c90a59fcfdf1271123adfe8003b80"
+    },
+    "agent-queue-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p2-review-queue-expanded-en-1440.png",
+      "sourceSha256": "f014c766c797cb15c956d48432d8b1ae3efd4cf2b74900bcb0c10a8d5edc6f75",
+      "cropCssPx": [
+        0,
+        0,
+        1440,
+        620
+      ],
+      "output": "agent-queue-en.webp",
+      "outputSha256": "07f3993de7458dbfaedffd9788b8c4d88741d06330b353b40543663479938847"
+    },
+    "agent-queue-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p2-review-queue-expanded-en-390.png",
+      "sourceSha256": "e0f47b2f1ec8a07b78448b99677ba93e8cb89bd6c60cace872387481584ce3a6",
+      "cropCssPx": null,
+      "output": "agent-queue-mobile-en.webp",
+      "outputSha256": "b73aa834d5270859934cf432f2cc45cb988d91c9b60a47f4924f68cc8f5ecc97"
+    },
+    "agent-pending-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-verdict-pending-en-1440.png",
+      "sourceSha256": "a02d4ff520c4f3e4f984cd806054b2846a039515b5b849826b93949de0b8d482",
+      "cropCssPx": [
+        40,
+        535,
+        1400,
+        835
+      ],
+      "output": "agent-pending-en.webp",
+      "outputSha256": "5d153c45c82850fcb091f5a7f8c83a42c0a36bfc3f6255da4bc305e39ee68816"
+    },
+    "agent-pending-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-verdict-pending-en-390.png",
+      "sourceSha256": "ca84ffb961751667678638f2679727ee4d8b6ddb5028e712b276cc53bfa330dc",
+      "cropCssPx": [
+        0,
+        345,
+        390,
+        725
+      ],
+      "output": "agent-pending-mobile-en.webp",
+      "outputSha256": "40a1c13794f3c87d582df90d0b58882df6de8639e70a38154ae35aa162d8b39e"
+    },
+    "agent-restored-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-draft-restored-en-1440.png",
+      "sourceSha256": "f6810bda30827507dc31f593a0bda0e2b77c8b19ce465e5475bf4da79f447f0e",
+      "cropCssPx": [
+        40,
+        535,
+        1400,
+        835
+      ],
+      "output": "agent-restored-en.webp",
+      "outputSha256": "ef3ab1bf9d85c037afa6a47833315f39e8378b17a70299f8dc599d999226177e"
+    },
+    "agent-restored-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-draft-restored-en-390.png",
+      "sourceSha256": "a8fbdb84292b408739e7cf38184a9986d663884de86e88e2a30c35af38ec0816",
+      "cropCssPx": [
+        0,
+        345,
+        390,
+        725
+      ],
+      "output": "agent-restored-mobile-en.webp",
+      "outputSha256": "d513b4dc07e1d7e85524619cb140da9d446c3bce189d30da3e6c7441b91b4fb5"
+    },
+    "agent-approvals-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p1-approvals-en-1440.png",
+      "sourceSha256": "d5d328d5f84d6b53a272744732ee27e954801315d0194f2223fde2ac725b514c",
+      "cropCssPx": [
+        0,
+        0,
+        1440,
+        820
+      ],
+      "output": "agent-approvals-en.webp",
+      "outputSha256": "8c5311fe4b5377290bd0533bc48d6dc593dd92345471cfc8ed8ddfd31a4984a6"
+    },
+    "agent-approvals-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p1-approvals-en-390.png",
+      "sourceSha256": "3914077d3ca04ba93ccc926b13023e819f7da7ac4b4f57557be258e5e9cd4ae7",
+      "cropCssPx": null,
+      "output": "agent-approvals-mobile-en.webp",
+      "outputSha256": "5dc4a9c2b91cf30a60decd6fc4cc3857a68b470fec62323819969823a93f73a2"
+    },
+    "agent-final-check-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-final-check-en-1440.png",
+      "sourceSha256": "14bb0734d628207a7dc242f4ef23c58f831ca3233819b6b777014920ad4b4ec6",
+      "cropCssPx": [
+        380,
+        250,
+        1060,
+        650
+      ],
+      "output": "agent-final-check-en.webp",
+      "outputSha256": "8eee9bc424e8005bac1264fc2ac136867202d7c3514f20c9ea4480be31c281b8"
+    },
+    "agent-final-check-mobile-en": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-final-check-en-390.png",
+      "sourceSha256": "478615094c56592ad197606a248aacedf3930217836d18c6b44f2216f89d4e76",
+      "cropCssPx": [
+        0,
+        225,
+        390,
+        625
+      ],
+      "output": "agent-final-check-mobile-en.webp",
+      "outputSha256": "1d018855bada12b735b802065c05c0f0a3af76a8025466e4b3d3f31ae9e63c17"
+    },
+    "agent-hero-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-ru-1440.png",
+      "sourceSha256": "5c54eabe92e1a376fdeed5fd59c3d0b50efd3f245c4f3db95f34bf899e2f7bce",
+      "cropCssPx": null,
+      "output": "agent-hero-ru.webp",
+      "outputSha256": "cfda1de5f4d69c682dd8cdde82bdc98363b3f4f81715e3371a32c04142f11b39"
+    },
+    "agent-hero-full-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p3-run-detail-evidence-ru-1440-full.png",
+      "sourceSha256": "507c66002eb76207c2daecbd1feff54564cf31919ea89198b92bb66f72057b5d",
+      "cropCssPx": null,
+      "output": "agent-hero-full-ru.webp",
+      "outputSha256": "8d255dce3e23fac420c788dfac0b333ba1ae4a396ac384aa2a4528cbd8f646bd"
+    },
+    "agent-hero-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p3-run-detail-evidence-ru-390-full.png",
+      "sourceSha256": "9970662835f811b9c34f8ef522e22003b6e7c40768e63870849378a9060f6ba4",
+      "cropCssPx": [
+        0,
+        260,
+        390,
+        898
+      ],
+      "output": "agent-hero-mobile-ru.webp",
+      "outputSha256": "ae7e5e873155aad44529d06f43a5d4da1fa23010de6fbb1a44941402bb256509"
+    },
+    "agent-queue-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p2-review-queue-expanded-ru-1440.png",
+      "sourceSha256": "655330426af0a5e82f6d432b9c341a2b3addad5853a9a8431d4b16dea91be4c8",
+      "cropCssPx": [
+        0,
+        0,
+        1440,
+        620
+      ],
+      "output": "agent-queue-ru.webp",
+      "outputSha256": "a5f9315153c29a25ac8fd114c32188221985c895c3a391ee2fde2a6d1699ab40"
+    },
+    "agent-queue-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p2-review-queue-expanded-ru-390.png",
+      "sourceSha256": "09970ee11f1ded060b89ba0e5e6d25e1f5d9e23394bb1be3e502e91858f881a1",
+      "cropCssPx": null,
+      "output": "agent-queue-mobile-ru.webp",
+      "outputSha256": "f7db7b51f34db8ef6d084e2c5adf354ca42ec25802d945a56f213ab42b8e49e3"
+    },
+    "agent-pending-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-verdict-pending-ru-1440.png",
+      "sourceSha256": "32c52d17d51a9fc396b866837ecb7305bfd7f161ac4fae63f1c57c425de45e51",
+      "cropCssPx": [
+        40,
+        535,
+        1400,
+        835
+      ],
+      "output": "agent-pending-ru.webp",
+      "outputSha256": "0139cbb22c7c607393062aefddcf234f27823dee2d4d48452f529ae5609bbda5"
+    },
+    "agent-pending-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-verdict-pending-ru-390.png",
+      "sourceSha256": "c8115983563635c9237877c74a592da2109cea12f19a66837030accbd3dcb7c2",
+      "cropCssPx": [
+        0,
+        318,
+        390,
+        725
+      ],
+      "output": "agent-pending-mobile-ru.webp",
+      "outputSha256": "c6a65083089365f86c0f008e7b20fdfc70a0ec4ba3fee9e4253a0a221bb5501e"
+    },
+    "agent-restored-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-draft-restored-ru-1440.png",
+      "sourceSha256": "79cf07ff6f09e2e87699d8c1940fe2d98794336c5988ce3797ffb97d9cce0497",
+      "cropCssPx": [
+        40,
+        535,
+        1400,
+        835
+      ],
+      "output": "agent-restored-ru.webp",
+      "outputSha256": "a5f2787ff4be2c883e624145a79eb5b04d70ade405fd0dedaa131784f6d41f01"
+    },
+    "agent-restored-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-draft-restored-ru-390.png",
+      "sourceSha256": "53dbfbd8645af01c398c3b92279a35e99dfbf864064ee12039925b8702e4c5eb",
+      "cropCssPx": [
+        0,
+        318,
+        390,
+        725
+      ],
+      "output": "agent-restored-mobile-ru.webp",
+      "outputSha256": "c1a86520253d48788646db98d836986842c4f580add78cd42bba38c471dd24b1"
+    },
+    "agent-approvals-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/desktop/p1-approvals-ru-1440.png",
+      "sourceSha256": "6864b6fcfd2861d5f8574adce71eff2e19a27442323b7ae75d75d0466fc616fb",
+      "cropCssPx": [
+        0,
+        0,
+        1440,
+        820
+      ],
+      "output": "agent-approvals-ru.webp",
+      "outputSha256": "c515dad9677b3a05c504c6c8b88f83144295692bb8e09f34c4dfebf9b9344ce8"
+    },
+    "agent-approvals-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/mobile/p1-approvals-ru-390.png",
+      "sourceSha256": "062b4ecf8a18c3809133b9d0f9af8279a65f40e353ee883378a726ceccf5b60b",
+      "cropCssPx": null,
+      "output": "agent-approvals-mobile-ru.webp",
+      "outputSha256": "b113c8204f9e44797b0f9b0ae9bbfa7dab49962837e4e57650c621378f3adee5"
+    },
+    "agent-final-check-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-final-check-ru-1440.png",
+      "sourceSha256": "1446cfa9bc3873af2fc96fa12b2c27dc2d24c491c30d54bc794715bcbd841d64",
+      "cropCssPx": [
+        380,
+        250,
+        1060,
+        650
+      ],
+      "output": "agent-final-check-ru.webp",
+      "outputSha256": "bf9abab14ba77d0b95bececb44d221ef509a966d2e8c772f0bf3fbd5400c85c4"
+    },
+    "agent-final-check-mobile-ru": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/screenshots/states/state-final-check-ru-390.png",
+      "sourceSha256": "ce9490efce6374c93ea657aae6e67c1e6fa75320646f51aa7c0f1db9aad31739",
+      "cropCssPx": [
+        0,
+        225,
+        390,
+        625
+      ],
+      "output": "agent-final-check-mobile-ru.webp",
+      "outputSha256": "6b0cab758e4ccf4b3b7b38c165e0b005c70cbfff8f01e3f290dd77ca50a0b301"
+    },
+    "agent-clip-evidence": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/delivery/m2-queue-to-evidence-en-1440.mp4",
+      "sourceSha256": "e772d76a31a2aa65dda8542ae358921e0c940972c88488a08ccd2898313be5db",
+      "cropCssPx": null,
+      "output": "agent-clip-evidence.mp4",
+      "outputSha256": "e772d76a31a2aa65dda8542ae358921e0c940972c88488a08ccd2898313be5db"
+    },
+    "agent-clip-evidence-poster": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/posters/m2-queue-to-evidence-en-1440.png",
+      "sourceSha256": "49da22e8d1fcb3bab857135c19963aeadaf1efda3135ed726753d65f782eda7c",
+      "cropCssPx": null,
+      "output": "agent-clip-evidence-poster.png",
+      "outputSha256": "49da22e8d1fcb3bab857135c19963aeadaf1efda3135ed726753d65f782eda7c"
+    },
+    "agent-clip-verdict": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/delivery/m3-verdict-undo-restore-en-1440.mp4",
+      "sourceSha256": "1ae68e9cbc553cd74133e134f72b680f0f3ad0f207957f31041a3494c6b80127",
+      "cropCssPx": null,
+      "output": "agent-clip-verdict.mp4",
+      "outputSha256": "1ae68e9cbc553cd74133e134f72b680f0f3ad0f207957f31041a3494c6b80127"
+    },
+    "agent-clip-verdict-poster": {
+      "source": "audit/stage-7a-final-refinement/7a-6-1-final-interaction-closure/motion/posters/m3-verdict-undo-restore-en-1440.png",
+      "sourceSha256": "c6f69ca790135a8557641f2046e51535bb27a23e9b5442ab8b33e79824ce000a",
+      "cropCssPx": null,
+      "output": "agent-clip-verdict-poster.png",
+      "outputSha256": "c6f69ca790135a8557641f2046e51535bb27a23e9b5442ab8b33e79824ce000a"
+    }
+  }
+}

@@ -31,6 +31,10 @@ export default defineConfig({
           const entrypoint = './src/review/Specimen.astro';
           injectRoute({ pattern: '/_review/', entrypoint });
           injectRoute({ pattern: '/ru/_review/', entrypoint });
+          // Stage 7B · Agent Ops case, local review only.
+          const agentOps = './src/review/AgentOpsCase.astro';
+          injectRoute({ pattern: '/work/agent-ops-console/', entrypoint: agentOps });
+          injectRoute({ pattern: '/ru/work/agent-ops-console/', entrypoint: agentOps });
         }
       },
     },

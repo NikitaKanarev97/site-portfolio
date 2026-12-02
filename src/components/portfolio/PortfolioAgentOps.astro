@@ -1,0 +1,152 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
+import PortfolioContext from './PortfolioContext.astro';
+import PortfolioMedia from './PortfolioMedia.astro';
+import PortfolioPlayer from './PortfolioPlayer.astro';
+import IconArrow from '../IconArrow.astro';
+import { portfolioCopy } from '../../copy/portfolio';
+import { agentOpsCase } from '../../copy/agent-ops-case';
+import { reviewAsset } from '../../lib/portfolio-review';
+import type { Locale } from '../../copy/routes';
+
+// Stage 7B · compact Agent Ops case. Composition map: ds/screens/agent-ops-case.md.
+// Stills are crops of authentic 1f18f04 captures in the page locale; both clips are EN 1440.
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = portfolioCopy(locale);
+const c = agentOpsCase(locale);
+const still = (id: string) => reviewAsset(`agent-${id}-${locale}`);
+const media = (id: string) => reviewAsset(`agent-${id}`);
+const { evidence, decision, approvals } = c;
+---
+<PortfolioLayout {copy} title={c.meta.title} description={c.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'} localOnly
+  localePaths={{ en: '/work/agent-ops-console/', ru: '/ru/work/agent-ops-console/' }}>
+  <article class="portfolio-width oversight" data-composition="oversight">
+    <section class="oversight__opening" aria-labelledby="agent-cover">
+      <PortfolioCaseHeader {copy} title={c.title} label={c.label} lead={c.lead} id="agent-cover" />
+      <PortfolioMedia {copy} asset={still('hero')} narrow={still('hero-mobile')} original={still('hero-full')}
+        label={c.hero.label} alt={c.hero.alt} caption={c.hero.caption} eager />
+      <PortfolioContext items={c.facts} compact />
+      <a class="portfolio-link portfolio-link--accent oversight__jump" href="#approvals">
+        {c.jump}<IconArrow direction="down" size="small" />
+      </a>
+    </section>
+
+    <section class="oversight__chapter" id="evidence" tabindex="-1" data-portfolio-anchor aria-labelledby="evidence-title">
+      <div class="oversight__copy">
+        <h2 class="ds-section-portfolio" id="evidence-title">{evidence.title}</h2>
+        <p class="portfolio-prose">{evidence.text}</p>
+      </div>
+      <PortfolioMedia {copy} asset={still('queue')} narrow={still('queue-mobile')}
+        label={evidence.queue.label} alt={evidence.queue.alt} caption={evidence.queue.caption} />
+      <div class="oversight__watch">
+        <ol class="oversight__steps" id="evidence-trail" aria-label={evidence.trailLabel}>
+          {evidence.trail.map(({ term, value }) => (
+            <li><span class="oversight__step">{term}</span><span class="portfolio-muted">{value}</span></li>
+          ))}
+        </ol>
+        <PortfolioPlayer {copy} clip={media('clip-evidence')} poster={media('clip-evidence-poster')} sourceLabel={c.videoLanguage}
+          descriptionId="evidence-trail" label={evidence.clip.label} caption={evidence.clip.caption} duration={evidence.clip.duration} />
+      </div>
+    </section>
+
+    <section class="oversight__chapter" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="decision-title">
+      <div class="oversight__copy">
+        <h2 class="ds-section-portfolio" id="decision-title">{decision.title}</h2>
+        <p class="portfolio-prose">{decision.text}</p>
+      </div>
+      <PortfolioMedia {copy} asset={still('pending')} narrow={still('pending-mobile')}
+        label={decision.pending.label} alt={decision.pending.alt} caption={decision.pending.caption} />
+      <PortfolioMedia {copy} asset={still('restored')} narrow={still('restored-mobile')}
+        label={decision.restored.label} alt={decision.restored.alt} caption={decision.restored.caption} />
+      <div class="oversight__watch">
+        <ol class="oversight__steps" id="decision-steps" aria-label={decision.stepsLabel}>
+          {decision.steps.map(({ term, value }) => (
+            <li><span class="oversight__step">{term}</span><span class="portfolio-muted">{value}</span></li>
+          ))}
+        </ol>
+        <PortfolioPlayer {copy} clip={media('clip-verdict')} poster={media('clip-verdict-poster')} sourceLabel={c.videoLanguage}
+          descriptionId="decision-steps" label={decision.clip.label} caption={decision.clip.caption} duration={decision.clip.duration} />
+      </div>
+    </section>
+
+    <section class="oversight__chapter" id="approvals" tabindex="-1" data-portfolio-anchor aria-labelledby="approvals-title">
+      <div class="oversight__copy">
+        <h2 class="ds-section-portfolio" id="approvals-title">{approvals.title}</h2>
+        <p class="portfolio-prose">{approvals.text}</p>
+      </div>
+      <PortfolioMedia {copy} asset={still('approvals')} narrow={still('approvals-mobile')}
+        label={approvals.screen.label} alt={approvals.screen.alt} caption={approvals.screen.caption} />
+      <div class="oversight__check">
+        <PortfolioMedia {copy} asset={still('final-check')} narrow={still('final-check-mobile')}
+          label={approvals.check.label} alt={approvals.check.alt} caption={approvals.check.caption} />
+      </div>
+    </section>
+
+    <section class="oversight__decisions" id="decisions" tabindex="-1" data-portfolio-anchor aria-labelledby="decisions-title">
+      <h2 class="ds-section-portfolio" id="decisions-title">{c.decisions.title}</h2>
+      <ol>
+        {c.decisions.items.map(({ term, value }) => (
+          <li><h3 class="ds-heading-xl">{term}</h3><p class="portfolio-prose portfolio-muted">{value}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="oversight__closing" aria-label={copy.more}>
+      <div>
+        <p class="portfolio-muted ds-body-sm">{c.next}</p>
+        <a class="portfolio-link portfolio-link--accent" href={copy.learn.href}>
+          {copy.learn.title}<IconArrow direction="right" size="small" />
+        </a>
+      </div>
+      <a class="portfolio-link" href="#contact">{c.contact}</a>
+    </nav>
+  </article>
+</PortfolioLayout>
+
+<style>
+  .oversight > * + * { margin-block-start: var(--portfolio-section); }
+  .oversight__opening, .oversight__chapter { display: grid; gap: var(--space-6); }
+  .oversight__opening { gap: var(--space-4); }
+  .oversight__jump { justify-self: start; text-decoration: underline; }
+  .oversight__chapter, .oversight__decisions, .oversight__closing {
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--space-4);
+  }
+  .oversight__copy { max-inline-size: var(--portfolio-reader); }
+  .oversight__copy > * + * { margin-block-start: var(--space-2); }
+
+  /* Numbered steps beside each clip: the path the reviewer follows, read before or instead of the video. */
+  .oversight__watch { display: grid; gap: var(--space-6) var(--portfolio-lane); align-items: start; }
+  .oversight__steps { display: grid; gap: var(--space-3); counter-reset: step; }
+  .oversight__steps li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block-start: var(--space-2);
+    border-block-start: var(--focus-ring-width) solid var(--border-default);
+    counter-increment: step;
+  }
+  .oversight__steps li:last-child { border-color: var(--text-link); }
+  .oversight__step { font-weight: var(--weight-semibold); }
+  .oversight__step::before { content: counter(step) '  '; color: var(--text-link); white-space: pre; }
+  .oversight__check { max-inline-size: var(--portfolio-reader); }
+
+  .oversight__decisions ol { display: grid; gap: var(--space-4) var(--portfolio-lane); margin-block-start: var(--space-4); }
+  .oversight__decisions li p { margin-block-start: var(--space-1); }
+  .oversight__closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-2) var(--portfolio-lane);
+  }
+  @media (--bp-md) {
+    .oversight__opening { gap: var(--space-6); }
+    .oversight__decisions ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (--bp-lg) {
+    .oversight__watch { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .oversight__check { max-inline-size: calc(var(--portfolio-reader) * 0.75); }
+  }
+</style>
