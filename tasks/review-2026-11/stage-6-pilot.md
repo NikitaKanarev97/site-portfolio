@@ -1,35 +1,45 @@
-# Stage 6 · hiring review draft
+# Stage 6 · закрытый Hiring Review
 
-Send after independent Stage 5.2.1 acceptance and the owner’s approval of the recipient, materials and sharing method. Confirm that the review copy includes only material cleared for that audience.
+[Допуск материалов и статус подготовки](../../audit/stage-6-hiring-review/REPORT.md). Версия для фиксации ответов — `42401393c8cc00d1107cbf46711624f3cb27e50f`.
+
+## Инструкция владельцу
+
+1. Подберите исходного ревьюера и ещё 1–2 Design Lead с опытом найма. По возможности включите одного англоязычного или зарубежного специалиста. 4–5 участников допустимы по вашему решению. Согласуйте каждого получателя, способ доступа и точный состав показа, включая право на исторический кадр. Показ по ссылке возможен после проверки O2.
+2. Отправьте приглашение на языке участника и дайте ему начать с согласованной главной. На **проход A** отведите 5–7 минут. Дайте самостоятельно выбирать, что открыть и когда остановиться. Если вы управляете экраном, следуйте указаниям участника и отметьте этот формат. Маршрут ниже держите у себя до фиксации ответов.
+3. После просмотра дайте четыре вопроса. Форма копируется в личное сообщение или заполняется устно. Уточните согласие на сохранение цитат и возможное обезличенное использование. Сохраните ответы дословно и приватно. Если участник сам сообщил, что пропустил и почему, запишите это вместе с фактическим временем и просмотренными видео.
+4. **Проход B** предложите после записи A. Запишите дополнительные наблюдения отдельно. Передайте записи приватно вместе с кодом участника, ролью, локалью, устройством или viewport, датой и версией, где они известны. Эти отзывы оценивают подачу портфолио со стороны найма. Для выводов о закупщиках или коммерческих результатах нужны другие данные.
 
 ## Invitation · EN
 
-Hi! I’ve revised my product design portfolio and would value a quick hiring-side read. Could you spend 5–7 minutes on the homepage and the Partner Portal case, starting from [approved review link]?
-
-After skimming, what would you say the product does, what did I personally do, and what trade-off did I make? Was there anywhere the work felt generic or the evidence didn’t convince you? One or two candid sentences per question are plenty. Thank you.
+> Hi! I’d value your perspective as someone who reviews design portfolios. Could you spend 5–7 minutes on my portfolio and the Partner Portal case, starting from the homepage? Browse as you normally would. I’ll share four short questions afterward. Would you be up for it?
 
 ## Приглашение · RU
 
-Привет! Я обновил портфолио продуктового дизайнера и хочу понять, как оно читается со стороны найма. Посмотри, пожалуйста, главную и кейс Partner Portal по [согласованной ссылке]. На просмотр хватит 5–7 минут.
+> Привет! Хочу проверить, как моё портфолио читается со стороны найма. Сможешь уделить 5–7 минут портфолио и кейсу Partner Portal? Начни с главной и смотри в своём темпе. После просмотра пришлю четыре коротких вопроса. Удобно будет посмотреть?
 
-После просмотра расскажи, как ты понял, для чего нужен продукт, за что отвечал лично я и какой компромисс выбрал. Где работа кажется шаблонной или доказательств не хватает? По одному-два честных предложения на вопрос будет достаточно. Спасибо!
+## Pass A · форма ответа
 
-## Suggested route · маршрут
+Ответьте одним-двумя предложениями на каждый вопрос. По возможности назовите конкретное место в кейсе. Ответы можно прислать в том же личном сообщении.
 
-| Time | EN | RU |
+| EN | RU |
+| --- | --- |
+| 1. What does the product do and who uses it? | 1. Что делает продукт и кто им пользуется? |
+| 2. What did the author personally do? | 2. Что автор сделал лично? |
+| 3. What trade-off did the author make and why? | 3. Какой компромисс выбрал автор и почему? |
+| 4. What felt generic or unconvincing, and where? | 4. Что показалось шаблонным или неубедительным и где? |
+
+## Pass B · дополнительный маршрут
+
+| Порядок | EN | RU |
 | --- | --- | --- |
-| 0:00–0:45 | Start on Home. Open Partner Portal and skim the first fold. | Начните с главной. Откройте Partner Portal и прочитайте первый экран. |
-| 0:45–2:00 | Read the commercial redesign and skim the 2026 Catalog. | Прочитайте про коммерческий редизайн и пролистайте каталог 2026 года. |
-| 2:00–4:30 | Follow the decision link, read both alternatives, and inspect line 19 and the confirmation. Play the specification video if helpful. | Перейдите к решению, прочитайте оба подхода и посмотрите строку 19 и подтверждение. При желании запустите видео со спецификацией. |
-| 4:30–7:00 | Skim the separate quote example, outcome and next-case link. Record your first impressions. | Просмотрите отдельный пример с расчётом цены, итог и ссылку на следующий кейс. Запишите первое впечатление. |
+| 1 | Find the shipped redesign and inspect the commercial evidence. | Найдите коммерческий редизайн и посмотрите, чем подтверждено внедрение. |
+| 2 | Scan the 2026 Catalog and optionally play the filtering clip. | Посмотрите каталог 2026 года. По желанию включите фильтрацию в каталоге. |
+| 3 | Read the specification alternatives, inspect line 19 and open the confirmation. Optionally play the specification clip. | Сравните варианты разбора спецификации, найдите строку 19 и откройте подтверждение. По желанию включите ролик со спецификацией. |
+| 4 | Inspect the separate Product Details and Cart example. Optionally play the quote clip. | Посмотрите отдельный пример Product Details и Cart. По желанию включите ролик с расчётом цены. |
+| 5 | Read the outcome and note which evidence helped you understand the choices. | Прочитайте итог и отметьте, какие доказательства помогли понять решения. |
 
-## Feedback template · форма ответа
+**EN** · Did any still or clip clarify a specific choice? Which one, and where were you still unsure?
 
-| Question | Вопрос | Verbatim response |
-| --- | --- | --- |
-| What does the product do and who uses it? | Что делает продукт и кто им пользуется? | |
-| What did the author personally do? | Что автор сделал лично? | |
-| What trade-off did the author make and why? | Какой компромисс выбрал автор и почему? | |
-| What felt generic or unconvincing? Where? | Что показалось шаблонным или неубедительным? В каком месте? | |
+**RU** · Какой кадр или ролик помог понять конкретное решение? Где остались вопросы?
 
-Record the review date, locale, viewport and approved candidate version with each set of answers. Save actual responses in `pilot-feedback.md` before synthesizing edits.
+В каждой записи A/B укажите время просмотра, какие видео участник запустил и досмотрел, что пропустил и почему, если эти сведения известны. Используйте [пустой шаблон](pilot-feedback.md) в приватной копии.

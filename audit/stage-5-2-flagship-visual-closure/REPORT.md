@@ -1,6 +1,6 @@
 # Stage 5.2 · Partner Portal
 
-**Stage 5.2 ACCEPTED WITH FIXES. Stage 5.2.1 READY FOR INDEPENDENT REVIEW.** Stage 5.1 received REVISION REQUIRED after the reviewer inspected the offline master. The Stage 5.2 review closed Q1 and closed static Q2 with a backlog. Continuous visual quality and motion parity remain open.
+**Stage 5.2.1 ACCEPTED WITH BACKLOG.** Q1 PASS. Static Q2 PASS WITH BACKLOG. Motion parity PENDING. Stage 5.1 received REVISION REQUIRED after the reviewer inspected the offline master. Stage 5.2 received ACCEPTED WITH FIXES. The candidate can enter closed pilot preparation. Public release HOLD.
 
 Exact base `842c5a048514eefdbce14533bc9a81df853e50ef`. Earlier Stage 5 `5861977d799e28e46728f583322aa2f431bb31cf`. Product fixture `9d031b4e60aa2acc9786806179fa31f77384ad19`. Local branch `codex/stage-5-2-flagship-visual-closure`. The external build receipt records the final SHA, changed paths and archive checksum.
 
@@ -49,9 +49,14 @@ Counts use the matched 1440 browser document and locale segmentation. The histor
 
 Проверены хеши всех 63 унаследованных разрешённых медиа и двух новых кропов. Публичная сборка из 962 файлов отличается от базы только двумя неразрывными пробелами в alt прежнего RU-кейса. Сборка, Astro check, проверки контента, CSS и harmony прошли. `verify:learn` воспроизводит известное падение `Missing Learn card`.
 
+## Независимое решение по Stage 5.2.1
+
+02.12.2026 · Владелец передал вердикт ChatGPT в задании Stage 6. Ранее статус пакета от `d975511e` был **READY FOR INDEPENDENT REVIEW**. Принятый кандидат `42401393c8cc00d1107cbf46711624f3cb27e50f` включает исправления `c1ac837e` и запрет автодеплоя ветки Stage 5.2. Независимая приёмка относится к подготовке закрытого пилота.
+
+В бэклоге остаются курсор на P3, мелкие детали кадра коммерческого редизайна на 768 px и небольшое увеличение кадра подтверждения на 1440 px. Нового внешнего motion benchmark не было. `verify:learn` выдаёт `Missing Learn card`. ChatGPT не проводил полного независимого ретеста браузерных сценариев и фактических деплоев Vercel. Проверки реализации выше записаны из Stage 5.2.1. [Отдельный прогон Codex и сверка архивов](../stage-6-hiring-review/REPORT.md) относятся к Stage 6.
+
 ## Gates
 
-- Q1 is closed and static Q2 is closed with a backlog. The Stage 5.2.1 fixes are ready for independent review. The cursor in P3 and motion parity remain in the backlog.
-- Stage 6 requires independent acceptance and an explicit sharing decision. Five to seven minutes is a target review path. The [invite and feedback form](../../tasks/review-2026-11/stage-6-pilot.md) are ready for that gate. No responses exist yet.
+- Stage 6 requires audience-specific clearance and the owner’s sharing decision. The [pilot protocol](../../tasks/review-2026-11/stage-6-pilot.md) starts with 5–7 minutes of self-directed review. Real feedback and the owner’s decision are required to close the gate.
 - 7A and 8A keep separate product gates. 7B and 8B wait for both Stage 6 and the corresponding product gate.
 - Stage 9 remains blocked by rights, dependency remediation, final QA and the owner’s approval. The existing Learn CTA verifier fails at `Missing Learn card` on both stock revisions. Remote Vercel, native Safari and iPhone, assistive technology and real-time human viewing remain open.
