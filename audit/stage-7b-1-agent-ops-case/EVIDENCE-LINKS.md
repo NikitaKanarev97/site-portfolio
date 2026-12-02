@@ -15,6 +15,7 @@
 | SHA runtime и артефактов, fixture, viewport, state и статус | `MEDIA-MANIFEST.json` |
 | Тексты и утверждения | `COPY-EN.md`, `COPY-RU.md`, `CLAIM-LEDGER.md` |
 | Сопоставление референсов | `REFERENCE-MAPPING.md`, `references/` |
+| Поздний пакет 7A | `logs/late-7a-crosscheck.json` |
 | Фактические проверки | `logs/`, `tools/browser-qa.mjs`, `tools/capture.mjs` |
 
 [Отчёт](REPORT.md) · [Manifest](MEDIA-MANIFEST.json) · [Карта прогресса](PROGRESS.md)
