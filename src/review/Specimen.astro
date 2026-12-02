@@ -6,7 +6,8 @@ import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
 import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
 import { partnerPortalFlagship } from '../copy/partner-portal-flagship';
 import { portfolioCopy } from '../copy/portfolio';
-import { portalReviewAsset, reviewAsset } from '../lib/portfolio-review';
+import { portalReviewAsset } from '../lib/portfolio-review';
+import media from '../data/learn-8b-media.json';
 
 const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
 const copy = portfolioCopy(locale);
@@ -15,7 +16,7 @@ const { facts, decision } = partnerPortalFlagship(locale);
 const title = locale === 'ru' ? 'Компоненты портфолио' : 'Portfolio components';
 const isRu = locale === 'ru';
 const catalog = portalReviewAsset('catalog', locale);
-const reader = reviewAsset('learn-reader-' + locale);
+const reader = media.reader[`${locale}-1440`];
 const wideLabel = isRu ? 'Широкое поле' : 'Wide evidence';
 const readingLabel = isRu ? 'Раздел для чтения' : 'Reading chapter';
 const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';

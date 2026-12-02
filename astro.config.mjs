@@ -2,43 +2,44 @@
 import { defineConfig } from 'astro/config';
 import customMedia from 'postcss-custom-media';
 import breakpoints from './scripts/postcss-breakpoints.mjs';
-import { agentCasePath } from './src/copy/agent-ops-case';
-import { readReviewMedia, reviewMediaMetadata, serveReviewMedia } from './scripts/portfolio-review.mjs';
+import { readCandidateMedia, reviewMediaMetadata, serveReviewMedia, writeCandidateMedia } from './scripts/portfolio-review.mjs';
+
+/** @returns {import('astro').AstroIntegration} */
+function portfolioIntegration() {
+  let assets = new Map();
+  return {
+    name: 'portfolio-candidate',
+    hooks: {
+      'astro:config:setup'({ command, updateConfig, injectRoute }) {
+        const dev = command === 'dev';
+        if (dev || command === 'build') assets = readCandidateMedia();
+
+        updateConfig({
+          vite: {
+            define: { __portfolioMedia: JSON.stringify(reviewMediaMetadata(assets)) },
+            ...(dev ? { server: { host: '127.0.0.1' }, plugins: [serveReviewMedia(assets)] } : {}),
+          },
+          ...(dev ? { server: { host: '127.0.0.1' }, devToolbar: { enabled: false } } : {}),
+        });
+        if (dev && process.env.PORTFOLIO_LOCAL_REVIEW === '1') {
+          for (const pattern of ['/_review/', '/ru/_review/']) {
+            injectRoute({ pattern, entrypoint: './src/review/Specimen.astro' });
+          }
+        }
+      },
+      'astro:build:done'({ dir }) {
+        writeCandidateMedia(assets, dir);
+      },
+    },
+  };
+}
 
 // Статическая сборка под Vercel. Адаптер не нужен: маршрутов SSR нет,
 // весь продукт — префрендер (ds/motion-concept.md §2).
 export default defineConfig({
   site: 'https://kanarev.com',
   output: 'static',
-  integrations: [{
-    name: 'portfolio-local-review',
-    hooks: {
-      'astro:config:setup'({ command, updateConfig, injectRoute }) {
-        const review = command === 'dev' && process.env.PORTFOLIO_LOCAL_REVIEW === '1';
-        const assets = review ? readReviewMedia(process.env.PORTFOLIO_MEDIA_MANIFEST) : new Map();
-
-        updateConfig({
-          vite: {
-            define: {
-              __portfolioReview: JSON.stringify(review),
-              __portfolioMedia: JSON.stringify(reviewMediaMetadata(assets)),
-            },
-            ...(review ? { server: { host: '127.0.0.1' }, plugins: [serveReviewMedia(assets)] } : {}),
-          },
-          ...(review ? { server: { host: '127.0.0.1' }, devToolbar: { enabled: false } } : {}),
-        });
-
-        if (review) {
-          const entrypoint = './src/review/Specimen.astro';
-          injectRoute({ pattern: '/_review/', entrypoint });
-          injectRoute({ pattern: '/ru/_review/', entrypoint });
-          for (const pattern of Object.values(agentCasePath)) {
-            injectRoute({ pattern, entrypoint: './src/review/AgentOps.astro' });
-          }
-        }
-      },
-    },
-  }],
+  integrations: [portfolioIntegration()],
   build: {
     // 404 и 500 отдаются хостингом настоящими HTTP-кодами (TECH-06).
     format: 'directory',

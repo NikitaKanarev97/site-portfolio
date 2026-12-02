@@ -1,0 +1,532 @@
+{
+  "archives": {
+    "portal": {
+      "name": "STAGE-6.2-INDEPENDENT-REVIEW.zip",
+      "sha256": "180ce348690bdfd4a5d1993b90884c70cba7572d0697cefd0732344a7e2b0c38"
+    },
+    "agent": {
+      "name": "STAGE-7B.1-AGENT-OPS-INDEPENDENT-REVIEW.zip",
+      "sha256": "879ffc1aa5e0c60243b45afa1c6e09cac79c5b3850f6eaf25ccca0a8d0fb0a0f"
+    }
+  },
+  "assets": {
+    "agent-clip-5-en-desktop": {
+      "width": 1440,
+      "height": 640,
+      "sha256": "9811b8ab03d5265fd41f8df49850fe6b473c4931e151d66c5d3e84bb5abd1ec9",
+      "archive": "agent",
+      "member": "product/web/clip-5-en-desktop.mp4"
+    },
+    "agent-clip-5-en-mobile": {
+      "width": 390,
+      "height": 844,
+      "sha256": "bae7956b1e05b9f4ba73edee762f1b80acffd4800ca492c8be5075ce87e322f3",
+      "archive": "agent",
+      "member": "product/web/clip-5-en-mobile.mp4"
+    },
+    "agent-clip-5-ru-desktop": {
+      "width": 1440,
+      "height": 640,
+      "sha256": "8034abef8acd2bf089a7f08a2cb6e2609cda4725b89fef41fd05ef16ad8645d3",
+      "archive": "agent",
+      "member": "product/web/clip-5-ru-desktop.mp4"
+    },
+    "agent-clip-5-ru-mobile": {
+      "width": 390,
+      "height": 844,
+      "sha256": "b4ace68ae8374aa39c9d3594cc2fde4684c24c681a41c50e7746764a73b880a3",
+      "archive": "agent",
+      "member": "product/web/clip-5-ru-mobile.mp4"
+    },
+    "agent-clip-6-en-desktop": {
+      "width": 1440,
+      "height": 640,
+      "sha256": "c56ab7869461e6ac00bef66730b8e5a5fdc13c9e9570daa983a1316ad2c320bc",
+      "archive": "agent",
+      "member": "product/web/clip-6-en-desktop.mp4"
+    },
+    "agent-clip-6-en-mobile": {
+      "width": 390,
+      "height": 844,
+      "sha256": "7e7630616af4444f6857b98f5a92a46d584217eff88e4924587a977232f36cf4",
+      "archive": "agent",
+      "member": "product/web/clip-6-en-mobile.mp4"
+    },
+    "agent-clip-6-ru-desktop": {
+      "width": 1440,
+      "height": 640,
+      "sha256": "a60f188dee81fc93d68db21221e5e08cb329959c51296a40ac4fc631f1f399a9",
+      "archive": "agent",
+      "member": "product/web/clip-6-ru-desktop.mp4"
+    },
+    "agent-clip-6-ru-mobile": {
+      "width": 390,
+      "height": 844,
+      "sha256": "23d04f6738d57f14b6a8e7351fee802681fbb50c4358b6c402a28f735a12425f",
+      "archive": "agent",
+      "member": "product/web/clip-6-ru-mobile.mp4"
+    },
+    "agent-evidence-en-desktop": {
+      "width": 2676,
+      "height": 741,
+      "sha256": "57d0897350c3efdf120c3b8d3c1ad940de1bac64ab200a0c72effae7eeddff72",
+      "archive": "agent",
+      "member": "product/web/evidence-en-desktop.png"
+    },
+    "agent-evidence-en-mobile": {
+      "width": 780,
+      "height": 421,
+      "sha256": "e982890dee12410bbcd8ab4ed128f88b952a8b49c52f0ba422bb23e5a1ad8ebb",
+      "archive": "agent",
+      "member": "product/web/evidence-en-mobile.png"
+    },
+    "agent-evidence-full-en-desktop": {
+      "width": 2880,
+      "height": 2420,
+      "sha256": "9dfe8b5b7fcfd8321d8ccbc1d950589d9521bc349bb303c9a88234c9c0fdb7cc",
+      "archive": "agent",
+      "member": "product/originals/evidence-en-desktop.png"
+    },
+    "agent-evidence-full-en-mobile": {
+      "width": 780,
+      "height": 3654,
+      "sha256": "25ff870c81fcab539fd98d857f71a60ec30074b411c94960cef36d04b85d2579",
+      "archive": "agent",
+      "member": "product/originals/evidence-en-mobile.png"
+    },
+    "agent-evidence-full-ru-desktop": {
+      "width": 2880,
+      "height": 2420,
+      "sha256": "050b23199ed7d5ec01cabf972897c20a53218c1e6d78334c651345137ea05135",
+      "archive": "agent",
+      "member": "product/originals/evidence-ru-desktop.png"
+    },
+    "agent-evidence-full-ru-mobile": {
+      "width": 780,
+      "height": 3910,
+      "sha256": "d5c32950eeb7d8e8814d936ec8abf22b04e6d59a3468053c0f0b8178f99e4185",
+      "archive": "agent",
+      "member": "product/originals/evidence-ru-mobile.png"
+    },
+    "agent-evidence-ru-desktop": {
+      "width": 2676,
+      "height": 755,
+      "sha256": "661363bc5673df956ff6a927b09504c11afd4e7fd984c80bd6ac0a5c6ae448e8",
+      "archive": "agent",
+      "member": "product/web/evidence-ru-desktop.png"
+    },
+    "agent-evidence-ru-mobile": {
+      "width": 780,
+      "height": 499,
+      "sha256": "c82d0e34b068b358bd59d6f36d8f0a82755ddaae4c1bb3cfb89d3d75cab6b5e2",
+      "archive": "agent",
+      "member": "product/web/evidence-ru-mobile.png"
+    },
+    "agent-queue-en-desktop": {
+      "width": 2880,
+      "height": 960,
+      "sha256": "cd415cfb44c66228bb74452da9ac0e1ee4248dab6aee1303c6b6d0dbab5259d8",
+      "archive": "agent",
+      "member": "product/web/queue-en-desktop.png"
+    },
+    "agent-queue-en-mobile": {
+      "width": 780,
+      "height": 1200,
+      "sha256": "f434eaf8884bfcac8776adf4e39a1ae7e0ce3b4fd7715572f52b931f24bcc728",
+      "archive": "agent",
+      "member": "product/web/queue-en-mobile.png"
+    },
+    "agent-queue-full-en-desktop": {
+      "width": 2880,
+      "height": 1800,
+      "sha256": "1db47a5f8d7a38bf3feab0aa387a65627a1d5ace579ff2c1a5f7d906b9eef36d",
+      "archive": "agent",
+      "member": "product/originals/queue-en-desktop.png"
+    },
+    "agent-queue-full-en-mobile": {
+      "width": 780,
+      "height": 1688,
+      "sha256": "86d40ebc4773d2fdcd935e2d4832a6137daf7403bdca3327fba21ee4f65ca2de",
+      "archive": "agent",
+      "member": "product/originals/queue-en-mobile.png"
+    },
+    "agent-queue-full-ru-desktop": {
+      "width": 2880,
+      "height": 1800,
+      "sha256": "d0cfefe2caefcc404616a1bbef9036c99a5715d49788ce2f9d38a9283e3ee061",
+      "archive": "agent",
+      "member": "product/originals/queue-ru-desktop.png"
+    },
+    "agent-queue-full-ru-mobile": {
+      "width": 780,
+      "height": 1688,
+      "sha256": "8fc73c2d7d7deecb931bf7747b1fdb7fd060a8dc89c45c6c35ac1cda22370311",
+      "archive": "agent",
+      "member": "product/originals/queue-ru-mobile.png"
+    },
+    "agent-queue-ru-desktop": {
+      "width": 2880,
+      "height": 960,
+      "sha256": "057f4308ea19139f5c38e57c9582b9afdf3a139316339a2e51174b901e0eb9f8",
+      "archive": "agent",
+      "member": "product/web/queue-ru-desktop.png"
+    },
+    "agent-queue-ru-mobile": {
+      "width": 780,
+      "height": 1200,
+      "sha256": "9449c44d06db6312f3c6d634818b7b81861cf321cdc0465254e6c61bd97ce927",
+      "archive": "agent",
+      "member": "product/web/queue-ru-mobile.png"
+    },
+    "agent-quote-en-mobile": {
+      "width": 780,
+      "height": 227,
+      "sha256": "0aa42e8a93b57146fc1c544088d4170e4ca2252f8bd654b4a757455e6c59f262",
+      "archive": "agent",
+      "member": "product/web/quote-en-mobile.png"
+    },
+    "agent-quote-ru-mobile": {
+      "width": 780,
+      "height": 268,
+      "sha256": "f5cd48a864f110c1e672546940552c5cbccdd9a9e684d5e0e5c6d97c23bcd7a4",
+      "archive": "agent",
+      "member": "product/web/quote-ru-mobile.png"
+    },
+    "agent-restored-en-desktop": {
+      "width": 2716,
+      "height": 540,
+      "sha256": "289efdff2d5021e6079f622b490f525ce71c2f42b34544df823d0587cc10096f",
+      "archive": "agent",
+      "member": "product/web/restored-en-desktop.png"
+    },
+    "agent-restored-en-mobile": {
+      "width": 780,
+      "height": 840,
+      "sha256": "034da25928560c835269e7057cbaa222e6dded10867a72a9184827cab9cd4b71",
+      "archive": "agent",
+      "member": "product/web/restored-en-mobile.png"
+    },
+    "agent-restored-ru-desktop": {
+      "width": 2716,
+      "height": 540,
+      "sha256": "d8c686183249c4c287b44938e596e2b4064565b4a8443f9b761f360e92663003",
+      "archive": "agent",
+      "member": "product/web/restored-ru-desktop.png"
+    },
+    "agent-restored-ru-mobile": {
+      "width": 780,
+      "height": 894,
+      "sha256": "b5cbbf932b1cbc816e8cb097433c9901a55db03994ea900cbc71dc7d3f2fc8be",
+      "archive": "agent",
+      "member": "product/web/restored-ru-mobile.png"
+    },
+    "catalog": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "0616311d02559b7daa7ff5558c1d285e518863674af8011ed3f6d329bc8eaf57",
+      "archive": "portal",
+      "member": "source/review-media/catalog.png"
+    },
+    "catalog-action-detail": {
+      "width": 251,
+      "height": 68,
+      "sha256": "08c9843c5c93bf74fadd998f59ff72d756ddc2e153501fc9d830d5a2458ef08c",
+      "archive": "portal",
+      "member": "source/review-media/catalog-action-detail.png"
+    },
+    "catalog-action-detail-ru": {
+      "width": 251,
+      "height": 67,
+      "sha256": "191e16b14ffe38947de8ed8e2b0ed6ee3f82ba1276999d38097b771fd0f8effc",
+      "archive": "portal",
+      "member": "source/review-media/catalog-action-detail-ru.png"
+    },
+    "catalog-filter-poster": {
+      "width": 362,
+      "height": 226,
+      "sha256": "18ee464982a4f40e8067d970f16c96dcda8254b4517f2f2fa1f5eb8955ca3072",
+      "archive": "portal",
+      "member": "source/review-media/catalog-filter-poster.png"
+    },
+    "catalog-filter-poster-ru": {
+      "width": 362,
+      "height": 226,
+      "sha256": "67b9f7b5ec1855323460468ca8392b818fcec1b317dd16f0ccbd56f27f0612e1",
+      "archive": "portal",
+      "member": "source/review-media/catalog-filter-poster-ru.png"
+    },
+    "catalog-mobile": {
+      "width": 390,
+      "height": 780,
+      "sha256": "76b50bfc81f1dce5c79357850986cab1d605ab89c522de9affc96160c060f489",
+      "archive": "portal",
+      "member": "source/review-media/catalog-mobile.png"
+    },
+    "catalog-mobile-ru": {
+      "width": 390,
+      "height": 780,
+      "sha256": "b746ea7fd8f417d33ece91218960309a21f0ab480236ce11fc3be255bbae65ca",
+      "archive": "portal",
+      "member": "source/review-media/catalog-mobile-ru.png"
+    },
+    "catalog-row-decoded": {
+      "width": 362,
+      "height": 216,
+      "sha256": "239ab560b238c8c27769825906acab8682277470bfa359bcb0d380bdfc8f4915",
+      "archive": "portal",
+      "member": "source/review-media/catalog-row-decoded.png"
+    },
+    "catalog-row-narrow-ru": {
+      "width": 362,
+      "height": 216,
+      "sha256": "91164ff6652f34e29abe7b9850dd21bbb9c638668ad2e6a1c8f8fb826fa8222b",
+      "archive": "portal",
+      "member": "source/review-media/catalog-row-narrow-ru.png"
+    },
+    "catalog-row-wide": {
+      "width": 1156,
+      "height": 104,
+      "sha256": "a90131c34daa4dd1a00af0a9ecf6575a9ee680dd37e85198bb1ee4b5654c1562",
+      "archive": "portal",
+      "member": "source/review-media/catalog-row-wide.png"
+    },
+    "catalog-row-wide-ru": {
+      "width": 1156,
+      "height": 125,
+      "sha256": "9e6662d958e0242c39968f13f2d8925b54a5d98dbc40edb4782a505303e1b60e",
+      "archive": "portal",
+      "member": "source/review-media/catalog-row-wide-ru.png"
+    },
+    "catalog-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "64956d5284d3352a3779fa021d1d4bec3129a2763a904d8c4b2752dc9d11e27d",
+      "archive": "portal",
+      "member": "source/review-media/catalog-ru.png"
+    },
+    "catalog-video": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "6cafe7aafa77a7a97f6f8609acb2b7937c367b3855e06977a40bb038a36f2061",
+      "archive": "portal",
+      "member": "motion/v01-en.mp4"
+    },
+    "catalog-video-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "5b656673b295134074fcd06caeeca70ddfa2850cfa1fcf864b4e434dfb6ad5a4",
+      "archive": "portal",
+      "member": "motion/v01-ru.mp4"
+    },
+    "learn-home-en": {
+      "width": 2848,
+      "height": 966,
+      "sha256": "a8af6fc1ecec029f5829f7cb61e76806a380d425db9d20c68310e3d23baa8b95",
+      "archive": "portal",
+      "member": "source/review-media/learn-home-en.webp"
+    },
+    "learn-home-mobile-en": {
+      "width": 780,
+      "height": 614,
+      "sha256": "413d5c7db7b85a56a3e33d7f87a6e4940f92c7009cd8526f2e2fc4b5b684f5ad",
+      "archive": "portal",
+      "member": "source/review-media/learn-home-mobile-en.webp"
+    },
+    "learn-home-mobile-ru": {
+      "width": 780,
+      "height": 576,
+      "sha256": "c8fdf7140c4d9c14c0d7c538abf4fe784dea7506857deb80a047bdefe878d9ed",
+      "archive": "portal",
+      "member": "source/review-media/learn-home-mobile-ru.webp"
+    },
+    "learn-home-ru": {
+      "width": 2848,
+      "height": 966,
+      "sha256": "960b8fec8253f1d47be4ee4baa21cc700f69e857f84013c693cca73589442e7e",
+      "archive": "portal",
+      "member": "source/review-media/learn-home-ru.webp"
+    },
+    "portal-catalog-mobile": {
+      "width": 390,
+      "height": 780,
+      "sha256": "c9ac6bed5cc3940d67b33f58354b48afd90651def34fab66885c333121d0fca6",
+      "archive": "portal",
+      "member": "source/review-media/portal-catalog-mobile.png"
+    },
+    "portal-shipped-stock": {
+      "width": 286,
+      "height": 155,
+      "sha256": "72f294130828255cf3f291c8bd49426effe007874866db74465f0cd1bda8e7b1",
+      "archive": "portal",
+      "member": "source/review-media/portal-shipped-stock.png"
+    },
+    "purchase-cart-poster": {
+      "width": 362,
+      "height": 226,
+      "sha256": "f4aafe47e90ffcb3b1b8cb77209608188e446f60d1814c6e2cacbb9700194991",
+      "archive": "portal",
+      "member": "source/review-media/purchase-cart-poster.png"
+    },
+    "purchase-cart-poster-ru": {
+      "width": 362,
+      "height": 226,
+      "sha256": "c8f7a4e2bfd1f35575430c7ff42be3c81bc47b6ebfd4a9eed61a5904f455ed49",
+      "archive": "portal",
+      "member": "source/review-media/purchase-cart-poster-ru.png"
+    },
+    "purchase-detail": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "616d9ae1f41c263eb68d2eff67c09b80fb79ad626b6b6f876d81ff0a2e53f3c1",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail.png"
+    },
+    "purchase-detail-inline": {
+      "width": 364,
+      "height": 508,
+      "sha256": "d9a4c625e75b1a9e8a364b9b79a131632949ad97107b90da5dbca264d4bb3bae",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail-inline.png"
+    },
+    "purchase-detail-inline-ru": {
+      "width": 364,
+      "height": 538,
+      "sha256": "25584f8ba33cd5c17f7ea42c124ea1e38ee8c6b50ad349f0efc0e25a3b8be1d2",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail-inline-ru.png"
+    },
+    "purchase-detail-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "440e392776ec3fb2ed775981c5d2c1da4715fc2884f6395983f02e357410a166",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail-ru.png"
+    },
+    "purchase-detail-wide": {
+      "width": 1440,
+      "height": 779,
+      "sha256": "c0bb2fa4c1704f4261dae39c766267f7c7841091342ea1127ec012e2ad3b9fd5",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail-wide.png"
+    },
+    "purchase-detail-wide-ru": {
+      "width": 1440,
+      "height": 823,
+      "sha256": "067359bcd5f4636c79c9264bbe119f0cf445cf210cb9ac9a23d1794e1c5af4ce",
+      "archive": "portal",
+      "member": "source/review-media/purchase-detail-wide-ru.png"
+    },
+    "purchase-video": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "4f0b4a3352f47705c35ed39ac6708143caa84c67d93f23bc9d1a730d43d030ec",
+      "archive": "portal",
+      "member": "motion/v03-en.mp4"
+    },
+    "purchase-video-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "79a8243bfde5dcaf7c1cb47706f1ac8d0cffcaf3751e758cebf216956c00f55d",
+      "archive": "portal",
+      "member": "motion/v03-ru.mp4"
+    },
+    "resolution-parse-poster": {
+      "width": 576,
+      "height": 360,
+      "sha256": "2c433283db347b8029b30f89a138d262ade383e90af8c698a935e5ae5e2280b0",
+      "archive": "portal",
+      "member": "source/review-media/resolution-parse-poster.png"
+    },
+    "resolution-parse-poster-ru": {
+      "width": 576,
+      "height": 360,
+      "sha256": "0dd3060cb0956c03b578f31b240d5553bda9f0f6699cede62f2633bc4125a6e9",
+      "archive": "portal",
+      "member": "source/review-media/resolution-parse-poster-ru.png"
+    },
+    "resolution-receipt": {
+      "width": 396,
+      "height": 71,
+      "sha256": "5297f99a5ac1635b9e1c227c3e4b83df276feaf28551553bf0d6d134e6a07449",
+      "archive": "portal",
+      "member": "source/review-media/resolution-receipt.png"
+    },
+    "resolution-receipt-full": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "c01887472015ea5e82126fc95b7ac6fcfe13a30d8852da5d09c19aff94acac6b",
+      "archive": "portal",
+      "member": "source/review-media/resolution-receipt-full.png"
+    },
+    "resolution-receipt-full-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "711b7786c4065760fb1b2f891b29e6d675ecbae2f19d38534aec52e316fdd44c",
+      "archive": "portal",
+      "member": "source/review-media/resolution-receipt-full-ru.png"
+    },
+    "resolution-receipt-ru": {
+      "width": 396,
+      "height": 71,
+      "sha256": "6aea3b357463ae1b62685912dc16f0a3e51c2937f53013202420f647bb84983f",
+      "archive": "portal",
+      "member": "source/review-media/resolution-receipt-ru.png"
+    },
+    "resolution-selection": {
+      "width": 1367,
+      "height": 317,
+      "sha256": "63cc820040e1e2614b29f9e03008198dc813523f2dc2e71b79196f83042b3949",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection.png"
+    },
+    "resolution-selection-full": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "7611e24ebc1b35d1757be9d93a99d243fdd8021075d77a202656fd1d3f016cf4",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection-full.png"
+    },
+    "resolution-selection-full-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "0bd67a64912797ef4b93c30bed1fbfc8abe22b1474b9cb3b1882e4284278a0a9",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection-full-ru.png"
+    },
+    "resolution-selection-narrow": {
+      "width": 348,
+      "height": 465,
+      "sha256": "8bf5e71521bd663c309282a715393bd75e29bccd91a3b5f40685c416c6e0d313",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection-narrow.png"
+    },
+    "resolution-selection-narrow-ru": {
+      "width": 348,
+      "height": 505,
+      "sha256": "bc9e4575f9936c3fb1db162102e80e0f25a530a022fbded7f631a6cacd10dc12",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection-narrow-ru.png"
+    },
+    "resolution-selection-ru": {
+      "width": 1367,
+      "height": 317,
+      "sha256": "44021f1f316688f9e64c0292a41c59b512685d5e261ee0e211e1af3c04ee83b0",
+      "archive": "portal",
+      "member": "source/review-media/resolution-selection-ru.png"
+    },
+    "resolution-video": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "92d0b9e39a11087de123c05299724aa3ea5755cfe5b369f76c606064089300f9",
+      "archive": "portal",
+      "member": "motion/v02-en.mp4"
+    },
+    "resolution-video-ru": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "b9d68a77e34c3f6f4222ce8ba6f3a29dd94247b1dc5ac5f932463832f152c061",
+      "archive": "portal",
+      "member": "motion/v02-ru.mp4"
+    }
+  }
+}

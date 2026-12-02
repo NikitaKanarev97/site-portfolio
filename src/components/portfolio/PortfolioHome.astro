@@ -5,7 +5,7 @@ import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
-import { portfolioReview, portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
+import { portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -17,7 +17,7 @@ const learnHome = reviewAsset(`learn-home-${locale}`);
 const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
 const cv = site.contact.links.find(link => !link.external);
 ---
-<PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'} localOnly={portfolioReview}>
+<PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'}>
   <section class="portfolio-width portfolio-intro" aria-labelledby="portfolio-intro-title">
     <p class="portfolio-intro__author">{copy.author}</p>
     <h1 class="ds-display-portfolio" id="portfolio-intro-title" data-verbatim>{copy.headline}</h1>
@@ -38,22 +38,18 @@ const cv = site.contact.links.find(link => !link.external);
       </div>
       <a class="portfolio-link portfolio-link--accent" data-flagship-link href={portal.href}>{portal.cta}<IconArrow /></a>
     </div>
-    {portfolioReview && (
-      <PortfolioMedia {copy} asset={catalog} narrow={catalogMobile} label={portal.catalog} alt={portal.catalogAlt}
-        sourceLabel={portal.source} unavailable={portal.localeUnavailable} eager />
-    )}
+    <PortfolioMedia {copy} asset={catalog} narrow={catalogMobile} label={portal.catalog} alt={portal.catalogAlt}
+      sourceLabel={portal.source} unavailable={portal.localeUnavailable} eager />
   </section>
   <section class="portfolio-width portfolio-support" aria-labelledby="portfolio-support-heading">
     <h2 id="portfolio-support-heading" class="ds-heading-2xl">{copy.more}</h2>
     <ul role="list">
-      {portfolioReview && (
-        <li class="portfolio-support__row">
-          <div>
-            <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>{agentCaseCopy[locale].title}<IconArrow size="small" /></a></h3>
-            <p class="portfolio-prose portfolio-muted">{agentCaseCopy[locale].supporting}</p>
-          </div>
-        </li>
-      )}
+      <li class="portfolio-support__row">
+        <div>
+          <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>{agentCaseCopy[locale].title}<IconArrow size="small" /></a></h3>
+          <p class="portfolio-prose portfolio-muted">{agentCaseCopy[locale].supporting}</p>
+        </div>
+      </li>
       <li class="portfolio-support__row">
         <div>
           <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={learn.href}>{learn.title}<IconArrow size="small" /></a></h3>

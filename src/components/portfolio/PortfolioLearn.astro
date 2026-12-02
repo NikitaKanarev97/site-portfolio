@@ -6,7 +6,6 @@ import PortfolioPlayer from './PortfolioPlayer.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { learnCaseCopy } from '../../copy/cases/learn-8b';
-import { portfolioReview } from '../../lib/portfolio-review';
 import media from '../../data/learn-8b-media.json';
 import type { Locale } from '../../copy/routes';
 
@@ -19,7 +18,7 @@ const narrow = `${locale}-390` as const;
 ---
 
 <PortfolioLayout {copy} title={`${c.title} · ${c.question}`} description={c.description}
-  ogCard={locale === 'ru' ? 'work-learn-ru' : 'work-learn'} localOnly={portfolioReview}>
+  ogCard={locale === 'ru' ? 'work-learn-ru' : 'work-learn'}>
   <article class="portfolio-width learning" data-composition="learning" data-h="case">
     <div class="learning__opening">
       <div class="learning__intro">
@@ -75,9 +74,15 @@ const narrow = `${locale}-390` as const;
       <p class="portfolio-prose portfolio-muted learning__outcome">{c.outcome}</p>
     </section>
   </article>
+  <nav class="portfolio-width learning__next" aria-label={copy.more}>
+    <a class="portfolio-link portfolio-link--accent" href={copy.portal.href}>
+      {copy.portal.cta}<IconArrow size="small" />
+    </a>
+  </nav>
 </PortfolioLayout>
 
 <style>
+  .learning__next { margin-block-start: var(--portfolio-rhythm); }
   .learning__opening {
     display: grid;
     gap: var(--space-4) var(--portfolio-lane);

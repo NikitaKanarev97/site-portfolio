@@ -16,6 +16,7 @@
  * og:image не разворачивают. 1200×630 — размер, который все три сети
  * (LinkedIn, X, Telegram) кропают одинаково.
  */
+import { agentCaseCopy } from './agent-ops-case';
 import { site, NAME } from './site.ts';
 import { home } from './home.ts';
 import { about } from './about.ts';
@@ -53,6 +54,8 @@ const BYLINE = `${NAME} — Product Designer`;
 const BYLINE_RU = `${NAME_RU} — продуктовый дизайнер`;
 
 export const OG_CARDS: readonly OgCard[] = [
+  { id: 'work-agent-ops', eyebrow: 'Case', title: agentCaseCopy.en.title, footnote: BYLINE },
+  { id: 'work-agent-ops-ru', eyebrow: 'Кейс', title: agentCaseCopy.ru.title, footnote: BYLINE_RU },
   { id: 'work-vet-clinic-v2', eyebrow: vetCaseEn.eyebrow, title: vetCaseEn.title, footnote: BYLINE },
   { id: 'work-vet-clinic-v2-ru', eyebrow: vetCaseRu.eyebrow, title: vetCaseRu.title, footnote: BYLINE_RU },
   {

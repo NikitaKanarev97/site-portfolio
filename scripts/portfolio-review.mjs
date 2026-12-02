@@ -1,42 +1,42 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync, realpathSync, statSync } from 'node:fs';
-import { extname, isAbsolute, relative, sep } from 'node:path';
+import { createReadStream, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { extname } from 'node:path';
 
 const prefix = '/__portfolio-media/';
 const types = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 
-/**
- * The operator supplies an asset-level allowlist with hashes outside the
- * checkout. Build and preview never read it. The dev server sends files by
- * approved ID, without a static directory mount or asset imports.
- */
-export function readReviewMedia(manifestPath) {
-  const assets = new Map();
-  if (!manifestPath) return assets;
+const lock = JSON.parse(readFileSync(new URL('../src/data/portfolio-media.json', import.meta.url), 'utf8'));
+const learn = JSON.parse(readFileSync(new URL('../audit/stage-8b-learn-case-closure/MEDIA-MANIFEST.json', import.meta.url), 'utf8'));
 
-  const outsideCheckout = (path) => {
-    if (typeof path !== 'string' || !isAbsolute(path)) throw new Error('Review paths must be absolute.');
-    const resolved = realpathSync(path);
-    const fromCheckout = relative(realpathSync(process.cwd()), resolved);
-    if (!isAbsolute(fromCheckout) && fromCheckout !== '..' && !fromCheckout.startsWith('..' + sep)) {
-      throw new Error('Keep the local media allowlist and assets outside this checkout.');
-    }
-    return resolved;
-  };
-
-  for (const [id, item] of Object.entries(JSON.parse(readFileSync(outsideCheckout(manifestPath), 'utf8')))) {
-    if (!/^[a-z][a-z0-9-]*$/.test(id) || !Number.isSafeInteger(item?.width) || item.width < 1
-      || !Number.isSafeInteger(item?.height) || item.height < 1 || !/^[a-f0-9]{64}$/.test(item.sha256)) {
-      throw new Error('Invalid review media entry.');
-    }
-    const path = outsideCheckout(item.path);
-    const ext = extname(path).toLowerCase();
-    const stat = statSync(path);
-    const hash = createHash('sha256').update(readFileSync(path)).digest('hex');
-    if (!types[ext] || !stat.isFile() || hash !== item.sha256) throw new Error('Review media integrity check failed for ' + id);
-    assets.set(id + ext, { path, type: types[ext], size: stat.size, mtimeMs: stat.mtimeMs, id, width: item.width, height: item.height });
+function verifiedFile(path, sha256) {
+  const stat = statSync(path, { throwIfNoEntry: false });
+  if (!stat?.isFile() || createHash('sha256').update(readFileSync(path)).digest('hex') !== sha256) {
+    throw new Error(`Missing or changed portfolio original ${path}. Run python scripts/bootstrap-portfolio-media.py --portal <Stage 6.2 ZIP> --agent <Stage 7B.1 ZIP>. See audit/stage-9-final-portfolio-integration/FINAL-CANDIDATE.md.`);
   }
-  return assets;
+  return stat;
+}
+
+export function readCandidateMedia() {
+  for (const asset of learn.assets) verifiedFile(asset.destinationPath, asset.sha256);
+  return new Map(Object.entries(lock.assets).map(([id, asset]) => {
+    const ext = extname(asset.member);
+    const name = id + ext;
+    const path = `.tmp/portfolio-media/${name}`;
+    const { size, mtimeMs } = verifiedFile(path, asset.sha256);
+    return [name, { path, sha256: asset.sha256, type: types[ext], size, mtimeMs, id, width: asset.width, height: asset.height }];
+  }));
+}
+
+export function writeCandidateMedia(assets, dir) {
+  const target = new URL(`.${prefix}`, dir);
+  mkdirSync(target, { recursive: true });
+  for (const [name, asset] of assets) {
+    const bytes = readFileSync(asset.path);
+    if (createHash('sha256').update(bytes).digest('hex') !== asset.sha256) {
+      throw new Error(`Portfolio original changed during build: ${asset.path}`);
+    }
+    writeFileSync(new URL(name, target), bytes);
+  }
 }
 
 export function reviewMediaMetadata(assets) {

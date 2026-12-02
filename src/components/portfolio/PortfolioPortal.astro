@@ -5,6 +5,7 @@ import PortfolioContext from './PortfolioContext.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
 import IconArrow from '../IconArrow.astro';
+import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
 import { portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
@@ -25,7 +26,7 @@ const history = [
 ];
 const [onSelect, onConfirm] = story.decision.options;
 ---
-<PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'} localOnly>
+<PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
   <article class="portfolio-width procurement" data-composition="procurement">
     <section class="procurement__opening" aria-labelledby="portal-cover">
       <PortfolioCaseHeader {copy} title={p.title} lead={story.premise} id="portal-cover" />
@@ -71,7 +72,7 @@ const [onSelect, onConfirm] = story.decision.options;
           <h3 class="ds-title-portfolio" id="portal-decision-title">{story.decision.title}</h3>
           <p class="portfolio-prose">{story.decision.text}</p>
         </div>
-        <dl class="procurement__options portfolio-context--comparison">
+        <dl class="procurement__options">
           <div>
             <dt>{onSelect.term}</dt>
             <dd>{onSelect.value}</dd>
@@ -136,8 +137,8 @@ const [onSelect, onConfirm] = story.decision.options;
     <nav class="procurement__closing" aria-label={copy.more}>
       <div>
         <p class="portfolio-muted ds-body-sm">{story.next}</p>
-        <a class="portfolio-link portfolio-link--accent" href={copy.learn.href}>
-          {copy.learn.title}<IconArrow direction="right" size="small" />
+        <a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>
+          {agentCaseCopy[locale].title}<IconArrow direction="right" size="small" />
         </a>
       </div>
       <a class="portfolio-link" href="#contact">{story.contact}</a>

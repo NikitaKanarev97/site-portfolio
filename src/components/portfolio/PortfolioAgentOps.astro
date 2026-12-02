@@ -1,14 +1,17 @@
 ---
-import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import PortfolioCaseHeader from '../components/portfolio/PortfolioCaseHeader.astro';
-import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
-import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
-import IconArrow from '../components/IconArrow.astro';
-import { portfolioCopy } from '../copy/portfolio';
-import { agentCaseCopy, agentCasePath } from '../copy/agent-ops-case';
-import { reviewAsset } from '../lib/portfolio-review';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
+import PortfolioPlayer from './PortfolioPlayer.astro';
+import PortfolioMedia from './PortfolioMedia.astro';
+import IconArrow from '../IconArrow.astro';
+import { portfolioCopy } from '../../copy/portfolio';
+import { agentCaseCopy } from '../../copy/agent-ops-case';
+import { reviewAsset } from '../../lib/portfolio-review';
 
-const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
+import type { Locale } from '../../copy/routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const c = agentCaseCopy[locale];
 const deviceModes = ['desktop', 'mobile'] as const;
@@ -27,7 +30,7 @@ const ratio = ({ movie, poster }: (typeof queue)[number]) => movie
   ? `--portfolio-media-ratio:${movie.width}/${movie.height};--agent-poster-ratio:${poster.width}/${poster.height}`
   : undefined;
 ---
-<PortfolioLayout {copy} title={c.title} description={c.meta} ogCard={locale === 'ru' ? 'default-ru' : 'default'} specimen localePaths={agentCasePath}>
+<PortfolioLayout {copy} title={c.title} description={c.meta} ogCard={locale === 'ru' ? 'work-agent-ops-ru' : 'work-agent-ops'}>
   <article class="portfolio-width agent-case" data-composition="agent-ops" data-h="case"
     style={phoneWidth ? `--agent-phone-width:${phoneWidth}px` : undefined}>
     <PortfolioCaseHeader {copy} title={c.title} label={c.role} lead={c.lead} id="agent-ops-cover" />
@@ -101,6 +104,7 @@ const ratio = ({ movie, poster }: (typeof queue)[number]) => movie
   }
   .agent-case__heading { margin-block-end: var(--space-4); }
   .agent-case__queue-note { margin-block: var(--space-4) 0; }
+  .agent-case__heading h2 { overflow-wrap: anywhere; }
   .agent-case__heading p { margin-block-start: var(--space-2); }
   .agent-case__mobile, .agent-case__player { min-inline-size: 0; }
   .agent-case__details { display: grid; gap: var(--space-4); }

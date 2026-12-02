@@ -3,16 +3,12 @@ import PageShell from '../../layouts/PageShell.astro';
 import CaseStory from '../../components/CaseStory.astro';
 import PortfolioPortal from '../../components/portfolio/PortfolioPortal.astro';
 import PortfolioLearn from '../../components/portfolio/PortfolioLearn.astro';
-import { portfolioReview } from '../../lib/portfolio-review';
-import PortalCase from '../../components/portal/PortalCase.astro';
 import PawlyCase from '../../components/pawly/PawlyCase.astro';
 import { pawlyCaseEn } from '../../copy/cases/pawly-v2';
 import { pawlyCaseRu } from '../../copy/ru/cases/pawly-v2';
 import VetCase from '../../components/vet/VetCase.astro';
 import { vetPremiumEn, assertVetPremiumPair } from '../../copy/cases/vet-v3';
 import { vetPremiumRu } from '../../copy/ru/cases/vet-v3';
-import { portalCaseEn } from '../../copy/cases/partner-portal-v2.ts';
-import { portalCaseRu } from '../../copy/ru/cases/partner-portal-v2.ts';
 import { cases, type Case } from '../../copy/cases/index.ts';
 import { casesRu } from '../../copy/ru/cases/index.ts';
 import { site as siteEn } from '../../copy/site.ts';
@@ -27,20 +23,16 @@ const registry = locale === 'ru' ? casesRu : cases;
 const next = registry[(registry.findIndex(item => item.slug === entry.slug) + 1) % registry.length];
 const nextHref = (locale === 'ru' ? '/ru' : '') + '/work/' + next.slug;
 const site = locale === 'ru' ? siteRu : siteEn;
-// Partner Portal V2 has its own case-scoped renderer; the other cases keep CaseStory.
-const portal = entry.slug === 'partner-portal' ? (locale === 'ru' ? portalCaseRu : portalCaseEn) : undefined;
 const pawly = entry.slug === 'pawly' ? (locale === 'ru' ? pawlyCaseRu : pawlyCaseEn) : undefined;
 assertVetPremiumPair(vetPremiumEn, vetPremiumRu);
 const vet = entry.slug === 'vet-clinic' ? (locale === 'ru' ? vetPremiumRu : vetPremiumEn) : undefined;
 const nextLink = { label: locale === 'ru' ? 'Следующий кейс' : 'Next case', title: next.story.cover.title, href: nextHref, theme: next.theme };
 ---
-{portfolioReview && portal ? <PortfolioPortal {locale} title={entry.meta.title} description={entry.meta.description} />
+{entry.slug === 'partner-portal' ? <PortfolioPortal {locale} title={entry.meta.title} description={entry.meta.description} />
 : entry.slug === 'learn' ? <PortfolioLearn {locale} />
 : <PageShell title={pawly?.meta.title ?? vet?.meta.title ?? entry.meta.title} description={pawly?.meta.description ?? vet?.meta.description ?? entry.meta.description} lang={locale}
   current={(locale === 'ru' ? '/ru' : '') + '/work/' + entry.slug}
   ogCard={'work-' + entry.slug + (vet ? '-v2' : '') + (locale === 'ru' ? '-ru' : '')} siteCopy={site}>
-  {vet ? <VetCase copy={vet} locale={locale} next={nextLink} /> : portal
-    ? <PortalCase copy={portal} locale={locale} next={nextLink} />
-    : pawly ? <PawlyCase copy={pawly} locale={locale} next={nextLink} />
+  {vet ? <VetCase copy={vet} locale={locale} next={nextLink} /> : pawly ? <PawlyCase copy={pawly} locale={locale} next={nextLink} />
     : <CaseStory story={entry.story} id={'case-' + entry.slug} lang={locale} next={nextLink} />}
 </PageShell>}

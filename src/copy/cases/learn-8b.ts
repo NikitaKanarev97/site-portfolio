@@ -35,8 +35,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     programTitle: t('Pick up at the next step', 'Продолжить со следующего шага'),
     programBody: t(
-      'In a separate training session, the engineer has completed two of six units. The Program overview puts progress and Continue beside the curriculum. Opening a guide records a read. Completing it in the Player advances the program.',
-      'В отдельной учебной сессии инженер уже завершил две единицы из шести. На странице программы видны прогресс, кнопка «Продолжить» и состав. При открытии инструкции сохраняется факт просмотра. Прогресс программы меняется после завершения шага в плеере.',
+      'In a separate demo training session, the engineer has completed two of six units. The Program overview puts progress and Continue beside the curriculum. Opening a guide records a read. Completing it in the Player advances the program.',
+      'В отдельной демонстрационной сессии инженер уже завершил две единицы из шести. На странице программы видны прогресс, кнопка «Продолжить» и состав. При открытии инструкции сохраняется факт просмотра. Прогресс программы меняется после завершения шага в плеере.',
     ),
     programLabel: t('Program · in progress', 'Начатая программа'),
     programAlt: t(

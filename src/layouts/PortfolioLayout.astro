@@ -12,12 +12,12 @@ interface Props {
   title: string;
   description: string;
   ogCard: string;
+  contactLead?: string;
   specimen?: boolean;
-  localOnly?: boolean;
   localePaths?: Record<Locale, string>;
 }
 
-const { copy, title, description, ogCard, specimen = false, localOnly = false, localePaths } = Astro.props;
+const { copy, title, description, ogCard, contactLead, specimen = false, localePaths } = Astro.props;
 ---
 <BaseLayout
   {title}
@@ -27,7 +27,7 @@ const { copy, title, description, ogCard, specimen = false, localOnly = false, l
   nav={false}
   nativeShell
   siteCopy={copy.site}
-  noindex={specimen || localOnly}
+  noindex={specimen}
   canonical={!specimen}
 >
   <PortfolioNav slot="navigation" {copy} {localePaths} />
@@ -36,6 +36,7 @@ const { copy, title, description, ogCard, specimen = false, localOnly = false, l
     <section class="portfolio-width portfolio-contact" id="contact" tabindex="-1" data-portfolio-anchor aria-labelledby="portfolio-contact-title">
       <div>
         <h2 id="portfolio-contact-title" class="ds-section-portfolio">{copy.contact}</h2>
+        {contactLead && <p class="portfolio-prose">{contactLead}</p>}
         <a class="portfolio-link portfolio-link--accent" href={`mailto:${copy.site.contact.email}`}>{copy.site.contact.email}</a>
       </div>
       <ul class="portfolio-contact__links" role="list">
@@ -59,6 +60,7 @@ const { copy, title, description, ogCard, specimen = false, localOnly = false, l
     border-block-start: var(--border-width) solid var(--border-default);
   }
   .portfolio-contact h2 { margin-block-end: var(--space-2); }
+  .portfolio-contact p { margin-block-end: var(--space-2); }
   .portfolio-contact a { overflow-wrap: anywhere; }
   .portfolio-contact__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
   @media (--bp-md) {

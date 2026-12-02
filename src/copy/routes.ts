@@ -17,6 +17,7 @@
  * Маршрут `/kit` — витрина компонентов, не страница продукта: в sitemap
  * не входит и отдаёт noindex собственным пропом, независимо от превью-режима.
  */
+import { agentCasePath } from './agent-ops-case';
 import { cases } from './cases/index.ts';
 
 /** Локали продукта. Порядок значим: первая — основная. */
@@ -71,9 +72,10 @@ export const ROUTES: readonly RouteDef[] = [
   ...cases.map((entry) => ({
     path: `/work/${entry.slug}`,
     locales: ['en', 'ru'] as const,
-    sitemap: true,
+    sitemap: ['partner-portal', 'learn'].includes(entry.slug),
     priority: 0.9,
   })),
+  { path: agentCasePath.en.slice(0, -1), locales: LOCALES, sitemap: true, priority: 0.9 },
 ];
 
 /**
