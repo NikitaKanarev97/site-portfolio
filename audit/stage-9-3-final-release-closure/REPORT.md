@@ -1,6 +1,6 @@
 # Stage 9.3 · Закрытие блокеров выпуска
 
-**02.12.2026 · OWNER ACTION REQUIRED.** Проверен локальный вариант выпуска без исторического кадра Partner Portal. Для Preview нужны согласованный публичный состав, рабочий закрытый HTTPS-источник и разрешение на облачную сборку. Вердикт Claude Stage 9.2.1 остаётся **PENDING / UNVERIFIED**. [Решение и квитанция](RELEASE-RECEIPT.md)
+**02.12.2026 · OWNER AUTHORIZATION CLOSED.** Владелец утвердил публичный комплект без исторического кадра Partner Portal, сохранил тексты о релизе 2025 года и переработке 2026 года, разрешил закрытый origin и защищённый Git Preview указанной ветки. Статус облачного кандидата ведётся в [Stage 9.3.1](../stage-9-3-1-protected-cloud-preview/REPORT.md).
 
 ## Git и область изменений
 
@@ -36,7 +36,7 @@
 
 ## Независимое ревью и бэклог
 
-Отчёт Claude Stage 9.2 от 02.12.2026 относится к `4a0d036466d2af70aecb7e52c3cedef270c9a921` (runtime `1925886319a535eb2b41a9481f6b96c03b3302aa`). В нём один P1 для каталога Home EN ниже 768 px. GPT принял исправление по ранее предоставленным материалам замороженного кандидата. Фактический отчёт Claude Stage 9.2.1 пока не получен. Непрерывный независимый просмотр при 1× и финальная приёмка точного кандидата относятся к Stage 9.4. [Закрытый архив Stage 9](https://drive.google.com/file/d/10xW-VPnBIn0LvNxNMTS9ji4PIw0EXHGH/view?usp=drivesdk) · [Закрытые исправленные кадры Stage 9.1.1](https://drive.google.com/file/d/1IefTAo1Qcv_2jGzUOpCh1MwIzk-1zIhj/view?usp=drivesdk)
+Отчёт Claude Stage 9.2 от 02.12.2026 относится к `4a0d036466d2af70aecb7e52c3cedef270c9a921` (runtime `1925886319a535eb2b41a9481f6b96c03b3302aa`). В нём один P1 для каталога Home EN ниже 768 px. GPT принял исправление по ранее предоставленным материалам замороженного кандидата. Вердикт Claude Stage 9.2.1 — **ACCEPTED WITH BACKLOG** по замороженному SHA `f2c28bdcf3c3cc0b32205891005417876571fc38`. Источник — результат Claude, переданный владельцем в постановке Stage 9.3.1 от 02.12.2026. Вердикт относится только к замороженному кандидату. Непрерывный независимый просмотр при 1× и финальная приёмка точного кандидата относятся к Stage 9.4. [Закрытый архив Stage 9](https://drive.google.com/file/d/10xW-VPnBIn0LvNxNMTS9ji4PIw0EXHGH/view?usp=drivesdk) · [Закрытые исправленные кадры Stage 9.1.1](https://drive.google.com/file/d/1IefTAo1Qcv_2jGzUOpCh1MwIzk-1zIhj/view?usp=drivesdk)
 
 - **P2** — визуальный вес Agent Ops на Home, небольшой inline-размер desktop-видео Portal и скачок масштаба от постера, контекст роли и синтетических данных Agent Ops, исходная проблема Learn, разные окончания кейсов.
 - **P3** — опыт и работодатель на Home, формат длительности в плеерах, мелкий текст в Product Details и Parse result, мобильный crop Desktop row в Portal, начало Agent Ops clip 5 со статичной очередью.

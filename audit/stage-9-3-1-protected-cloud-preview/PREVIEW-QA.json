@@ -1,0 +1,497 @@
+{
+  "stage": "9.3.1",
+  "status": "OWNER ACTION REQUIRED",
+  "cloudStatus": "NOT_RUN",
+  "blocker": "Cloudflare Wrangler OAuth is required for the authorized account",
+  "deployment": {
+    "id": null,
+    "url": null,
+    "sha": null,
+    "state": null
+  },
+  "runtimeSha": "f943f090311a49627d7c8052e518099ad958127f",
+  "baselineEvidenceHead": "4797df9b1c81038c219510ed630c980e378085ab",
+  "protection": {
+    "configured": "Vercel Authentication, all_except_custom_domains",
+    "anonymousAccess": "NOT_RUN",
+    "authenticatedAccess": "NOT_RUN"
+  },
+  "matrix": [
+    {
+      "route": "home",
+      "path": "/",
+      "locale": "en",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "locale": "en",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "locale": "en",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "locale": "en",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/ru/",
+      "locale": "ru",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/ru/",
+      "locale": "ru",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/ru/",
+      "locale": "ru",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "home",
+      "path": "/ru/",
+      "locale": "ru",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/work/partner-portal/",
+      "locale": "en",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/work/partner-portal/",
+      "locale": "en",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/work/partner-portal/",
+      "locale": "en",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/work/partner-portal/",
+      "locale": "en",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/ru/work/partner-portal/",
+      "locale": "ru",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/ru/work/partner-portal/",
+      "locale": "ru",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/ru/work/partner-portal/",
+      "locale": "ru",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "partnerPortal",
+      "path": "/ru/work/partner-portal/",
+      "locale": "ru",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/work/agent-ops/",
+      "locale": "en",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/work/agent-ops/",
+      "locale": "en",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/work/agent-ops/",
+      "locale": "en",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/work/agent-ops/",
+      "locale": "en",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/ru/work/agent-ops/",
+      "locale": "ru",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/ru/work/agent-ops/",
+      "locale": "ru",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/ru/work/agent-ops/",
+      "locale": "ru",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "agentOps",
+      "path": "/ru/work/agent-ops/",
+      "locale": "ru",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/work/learn/",
+      "locale": "en",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/work/learn/",
+      "locale": "en",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/work/learn/",
+      "locale": "en",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/work/learn/",
+      "locale": "en",
+      "width": 360,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/ru/work/learn/",
+      "locale": "ru",
+      "width": 1440,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/ru/work/learn/",
+      "locale": "ru",
+      "width": 768,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/ru/work/learn/",
+      "locale": "ru",
+      "width": 390,
+      "status": "NOT_RUN"
+    },
+    {
+      "route": "trassirLearn",
+      "path": "/ru/work/learn/",
+      "locale": "ru",
+      "width": 360,
+      "status": "NOT_RUN"
+    }
+  ],
+  "checks": [
+    {
+      "check": "hero and first screen",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "significant image requests and decode",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Home EN catalog on mobile",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Partner Portal 2025 and 2026 copy",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "case navigation and language switch",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "horizontal overflow",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "browser console and failed requests",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "media hash parity with Stage 9.3",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "absence of closed originals, archives and credentials",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "Agent Ops NDA scope",
+      "status": "NOT_RUN"
+    }
+  ],
+  "historicalUrls": [
+    {
+      "path": "/__portfolio-media/portal-shipped-stock.png",
+      "expected": 404,
+      "status": "NOT_RUN"
+    },
+    {
+      "path": "/source/review-media/portal-shipped-stock.png",
+      "expected": 404,
+      "status": "NOT_RUN"
+    },
+    {
+      "path": "/history/05-catalog.png",
+      "expected": 404,
+      "status": "NOT_RUN"
+    },
+    {
+      "path": "/portal-shipped-stock.png",
+      "expected": 404,
+      "status": "NOT_RUN"
+    },
+    {
+      "path": "/ru/__portfolio-media/portal-shipped-stock.png",
+      "expected": 404,
+      "status": "NOT_RUN"
+    }
+  ],
+  "videos": [
+    {
+      "project": "Partner Portal",
+      "locale": "EN",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/catalog-video.mp4",
+      "seconds": 13.04,
+      "sha256": "6cafe7aafa77a7a97f6f8609acb2b7937c367b3855e06977a40bb038a36f2061",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Partner Portal",
+      "locale": "RU",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/catalog-video-ru.mp4",
+      "seconds": 10.96,
+      "sha256": "5b656673b295134074fcd06caeeca70ddfa2850cfa1fcf864b4e434dfb6ad5a4",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Partner Portal",
+      "locale": "EN",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/purchase-video.mp4",
+      "seconds": 13.32,
+      "sha256": "4f0b4a3352f47705c35ed39ac6708143caa84c67d93f23bc9d1a730d43d030ec",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Partner Portal",
+      "locale": "RU",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/purchase-video-ru.mp4",
+      "seconds": 12.28,
+      "sha256": "79a8243bfde5dcaf7c1cb47706f1ac8d0cffcaf3751e758cebf216956c00f55d",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Partner Portal",
+      "locale": "EN",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/resolution-video.mp4",
+      "seconds": 24.04,
+      "sha256": "92d0b9e39a11087de123c05299724aa3ea5755cfe5b369f76c606064089300f9",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Partner Portal",
+      "locale": "RU",
+      "viewport": "1440×900, общий файл для 1440 и 390",
+      "path": "/__portfolio-media/resolution-video-ru.mp4",
+      "seconds": 21.76,
+      "sha256": "b9d68a77e34c3f6f4222ce8ba6f3a29dd94247b1dc5ac5f932463832f152c061",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "EN",
+      "viewport": "1440×640",
+      "path": "/__portfolio-media/agent-clip-5-en-desktop.mp4",
+      "seconds": 14.633,
+      "sha256": "9811b8ab03d5265fd41f8df49850fe6b473c4931e151d66c5d3e84bb5abd1ec9",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "EN",
+      "viewport": "390×844",
+      "path": "/__portfolio-media/agent-clip-5-en-mobile.mp4",
+      "seconds": 14.667,
+      "sha256": "bae7956b1e05b9f4ba73edee762f1b80acffd4800ca492c8be5075ce87e322f3",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "RU",
+      "viewport": "1440×640",
+      "path": "/__portfolio-media/agent-clip-5-ru-desktop.mp4",
+      "seconds": 14.7,
+      "sha256": "8034abef8acd2bf089a7f08a2cb6e2609cda4725b89fef41fd05ef16ad8645d3",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "RU",
+      "viewport": "390×844",
+      "path": "/__portfolio-media/agent-clip-5-ru-mobile.mp4",
+      "seconds": 14.667,
+      "sha256": "b4ace68ae8374aa39c9d3594cc2fde4684c24c681a41c50e7746764a73b880a3",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "EN",
+      "viewport": "1440×640",
+      "path": "/__portfolio-media/agent-clip-6-en-desktop.mp4",
+      "seconds": 15.333,
+      "sha256": "c56ab7869461e6ac00bef66730b8e5a5fdc13c9e9570daa983a1316ad2c320bc",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "EN",
+      "viewport": "390×844",
+      "path": "/__portfolio-media/agent-clip-6-en-mobile.mp4",
+      "seconds": 15.2,
+      "sha256": "7e7630616af4444f6857b98f5a92a46d584217eff88e4924587a977232f36cf4",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "RU",
+      "viewport": "1440×640",
+      "path": "/__portfolio-media/agent-clip-6-ru-desktop.mp4",
+      "seconds": 15.033,
+      "sha256": "a60f188dee81fc93d68db21221e5e08cb329959c51296a40ac4fc631f1f399a9",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "Agent Ops",
+      "locale": "RU",
+      "viewport": "390×844",
+      "path": "/__portfolio-media/agent-clip-6-ru-mobile.mp4",
+      "seconds": 15.2,
+      "sha256": "23d04f6738d57f14b6a8e7351fee802681fbb50c4358b6c402a28f735a12425f",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "TRASSIR Learn",
+      "locale": "EN",
+      "viewport": "1440×900",
+      "path": "/media/case-learn-8b/clip-4-en-1440.mp4",
+      "seconds": 12.12,
+      "sha256": "7b8e6454ec9502c70e220dd23f74ea8ac0011f260228619e10249633f4f7ec43",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "TRASSIR Learn",
+      "locale": "EN",
+      "viewport": "390×844",
+      "path": "/media/case-learn-8b/clip-4-en-390.mp4",
+      "seconds": 12.12,
+      "sha256": "1b9947d768aedb98129d3ca25261e81723605eb0c46e5a8b0d25bfcfa8ee405b",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "TRASSIR Learn",
+      "locale": "RU",
+      "viewport": "1440×900",
+      "path": "/media/case-learn-8b/clip-4-ru-1440.mp4",
+      "seconds": 12.12,
+      "sha256": "3784b5bcc3d5e8c804e9bf0f2632dd620bdfe6d595e2c653d315b9add9772f9d",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    },
+    {
+      "project": "TRASSIR Learn",
+      "locale": "RU",
+      "viewport": "390×844",
+      "path": "/media/case-learn-8b/clip-4-ru-390.mp4",
+      "seconds": 12.12,
+      "sha256": "75da3057f87b9b33bebfa0c07a7ed9eee1e987be664efb677cddc5326f25e637",
+      "status": "NOT_RUN",
+      "humanReview": "PENDING"
+    }
+  ],
+  "screenshots": []
+}
