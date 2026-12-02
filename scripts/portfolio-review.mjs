@@ -7,11 +7,13 @@ const types = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg'
 
 const lock = JSON.parse(readFileSync(new URL('../src/data/portfolio-media.json', import.meta.url), 'utf8'));
 const learn = JSON.parse(readFileSync(new URL('../audit/stage-8b-learn-case-closure/MEDIA-MANIFEST.json', import.meta.url), 'utf8'));
+export const portfolioMediaLock = lock;
+export const portfolioMediaDir = '.tmp/portfolio-media';
 
 function verifiedFile(path, sha256) {
   const stat = statSync(path, { throwIfNoEntry: false });
   if (!stat?.isFile() || createHash('sha256').update(readFileSync(path)).digest('hex') !== sha256) {
-    throw new Error(`Missing or changed portfolio original ${path}. Run python scripts/bootstrap-portfolio-media.py --portal <Stage 6.2 ZIP> --agent <Stage 7B.1 ZIP>. See audit/stage-9-final-portfolio-integration/FINAL-CANDIDATE.md.`);
+    throw new Error(`Missing or changed portfolio original ${path}. See audit/stage-9-1-release-readiness/RELEASE-CHECKLIST.md for build inputs.`);
   }
   return stat;
 }
@@ -21,7 +23,7 @@ export function readCandidateMedia() {
   return new Map(Object.entries(lock.assets).map(([id, asset]) => {
     const ext = extname(asset.member);
     const name = id + ext;
-    const path = `.tmp/portfolio-media/${name}`;
+    const path = `${portfolioMediaDir}/${name}`;
     const { size, mtimeMs } = verifiedFile(path, asset.sha256);
     return [name, { path, sha256: asset.sha256, type: types[ext], size, mtimeMs, id, width: asset.width, height: asset.height }];
   }));
