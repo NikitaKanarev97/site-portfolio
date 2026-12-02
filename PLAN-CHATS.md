@@ -24,12 +24,12 @@
 | 6.1 | Технический кандидат | Site-portfolio | локальный Stage 6 | совместимые обновления, регрессия и Learn verifier | Технические результаты `9a5acd58` сохранены. Миграция Astro в бэклоге. [Исторический отчёт](audit/stage-6-1-technical-readiness/REPORT.md) |
 | 6.2 | Evidence Handoff | Site-portfolio | локальный HEAD `cae5b97e`, проверенный runtime `9a5acd58` | архив исходников, браузерных PNG, видео и логов | **ACCEPTED WITH BACKLOG**, независимая проверка 02.12. Stage 6.3 не требуется. [Карта прогресса](audit/stage-6-2-evidence-handoff/PROGRESS.md) |
 | 7A | Agent Ops: Final Design Refinement — Review Queue, Run Detail, Action Approvals | Agent-ops-console | отдельный implementation brief ChatGPT (G3) | BEFORE/AFTER, QA, приёмка ChatGPT | G7.1.1 `1f18f04a` — актуальный продуктовый кандидат. Независимый финальный вердикт G5 PENDING; Q2 Approvals PARTIAL, O4 открыт. |
-| 7B.0 | Agent Ops: входы и архитектура кейса | Site-portfolio | 6.2 и доступные входы 7A | двуязычная история, реестр, шоты и приватный ZIP | **PREPARATION COMPLETE — WAITING FOR 7A INPUTS**. [Пакет подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md) |
-| 7B.1 | Agent Ops: реализация кейса | Site-portfolio | принятый 7A, V3, решение о P1/O4, независимый бриф | ветка кейса | Ожидает принятые входы и независимый бриф. |
+| 7B.0 | Agent Ops: входы и архитектура кейса | Site-portfolio | 6.2 и доступные входы 7A | двуязычная история, реестр, шоты и приватный ZIP | **ACCEPTED**, 02.12.2026. [Пакет подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md) |
+| 7B.1 | Agent Ops: реализация кейса | Site-portfolio | независимый бриф, 7B.0 и зафиксированный кандидат 7A | рабочая ветка и ZIP с доказательствами | **IMPLEMENTED — FINAL MEDIA/7A ACCEPTANCE PENDING**. [Отчёт](audit/stage-7b-1-agent-ops-case/REPORT.md) |
 | 8A / 8B | TRASSIR Learn: Program и кейс | learn, Site-portfolio | 8A — B8/G6, 8B — 6.2, принятый Program, V2, бриф с референсами | экран Program и ветка кейса | 8A может идти параллельно. Для 8B нужны приёмка Program по SHA и клип 4. |
 | 9 | Интеграция, сборка и выкладка | Site-portfolio, `cv/`, `upwork/` | этапы 7B и 8B | интеграционная ветка с тремя продуктами | Ожидает два кейса, техническую готовность и финальный QA. Для операций выкладки нужна отдельная команда владельца. |
 
-**Переход после Stage 6.2.** Архив принят 02.12. Stage 7B.0 подготовил входы для второго кейса параллельно с финальным 7A и 8A Learn. Независимый ревьюер готовит бриф реализации по принятому продуктовому источнику. Hiring Review идёт отдельно, поступившие отзывы учитываются в брифе или приёмке.
+**Переход после Stage 6.2.** Архив принят 02.12. Stage 7B.0 подготовил входы для второго кейса параллельно с финальным 7A и 8A Learn. По независимому брифу 7B.1 реализован на зафиксированном кандидате 7A и ждёт финальной продуктовой приёмки. Hiring Review идёт отдельно, поступившие отзывы учитываются в брифе или приёмке.
 
 **Порядок внутри Stage 2:** сперва полностью исследовать, реализовать варианты и получить решение владельца по Partner Portal (2.0–2.5); лишь затем Agent Ops (2.6), после его решения — TRASSIR Learn (2.7); в конце общий тест подмены (2.8). Переход к Stage 3 — только после завершения Stage 2. Исследования нельзя считать выполненными без реально просмотренных визуальных доказательств.**
 
@@ -355,11 +355,11 @@ Git: ветка claude/agent-ops-final-refinement от головы codex/stage-
 
 ### 7B.0 · Подготовка
 
-**02.12.2026 — PREPARATION COMPLETE — WAITING FOR 7A INPUTS.** Собраны сценарии, двуязычный outline, claim ledger, shot list и имеющийся reference pack. Входы 7A и V3, расхождения по сценарию и O4 перечислены в [отчёте подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md). Реализация сайта остаётся в 7B.1.
+**02.12.2026 — ACCEPTED.** Собраны сценарии, двуязычный outline, claim ledger, shot list и имеющийся reference pack. Входы 7A и V3, расхождения по сценарию и O4 перечислены в [отчёте подготовки](audit/stage-7b-0-agent-ops-case-preparation/REPORT.md). Реализация сайта остаётся в 7B.1.
 
 ### 7B.1 · Реализация по независимому брифу
 
-Входы — независимая приёмка 7A по точному SHA, соответствующие кадры и V3, подтверждённый scope P1/O4 и независимый бриф композиции, читаемости доказательств и motion. Бюджет текста 200–300 слов на EN/RU. Не более трёх основных продуктовых экранов, здоровый сценарий первым. Home остаётся flagship-first, Agent Ops идёт в supporting work перед Learn. Владение по таблице выше; общие изменения через shared requests.
+Реализован короткий кейс EN/RU по независимому брифу 02.12.2026. Показаны Review Queue, Run Detail, KB-118 и восстановление черновика после Undo. Сценарий снят на кандидате `1f18f04a` со статусом PROVISIONAL. Home сохраняет Partner Portal первым, Agent Ops идёт в supporting work перед Learn. После вердикта 7A сверяются затронутые медиа. [Карта прогресса](audit/stage-7b-1-agent-ops-case/PROGRESS.md)
 
 Проверки 7B.1 — EN/RU 1440/390/360, 768 по необходимости, нативные и полноразмерные кадры, плеер, keyboard/focus, Escape, reduced motion, overflow и ссылки; typecheck/build/content/CSS/harmony; независимая Q1/Q2 и Cross-product Visual Review трёх кейсов. Публикуемые материалы — по действующим правилам прав и отдельному решению о выкладке.
 

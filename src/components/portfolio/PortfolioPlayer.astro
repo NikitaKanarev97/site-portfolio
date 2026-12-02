@@ -9,9 +9,10 @@ interface Props {
   descriptionId?: string;
   label: string;
   caption: string;
-  duration: string;
+  duration?: string;
 }
 const { copy, clip, poster, sourceLabel, descriptionId, label, caption, duration } = Astro.props;
+const playText = duration ? `${copy.play} · ${duration}` : copy.play;
 ---
 {clip && poster ? (
   <portfolio-player class="portfolio-player" data-src={clip.src} data-loading={copy.loading}>
@@ -23,8 +24,8 @@ const { copy, clip, poster, sourceLabel, descriptionId, label, caption, duration
       <figcaption class="portfolio-player__caption ds-body-sm"><strong>{label}.</strong>{[' ', caption]}</figcaption>
     </figure>
     <button class="portfolio-link portfolio-link--accent portfolio-player__play" type="button" data-video-play hidden
-      aria-label={`${copy.play}: ${label} · ${duration}`}>
-      <span aria-hidden="true">▶</span> {copy.play} · {duration}
+      aria-label={`${copy.play}: ${label}${duration ? ` · ${duration}` : ''}`}>
+      <span aria-hidden="true">▶</span> {playText}
     </button>
     <button class="portfolio-link portfolio-link--accent portfolio-player__fullscreen" type="button" data-video-fullscreen hidden>
       {copy.fullscreen}

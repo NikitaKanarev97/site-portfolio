@@ -60,10 +60,6 @@ export function portfolioCopy(locale: Locale) {
       program: t('Continue with a program', 'Продолжить в программе'),
       programIntro: t('The same material can be part of a program. Reading gives the installer a reference. Progress is recorded when a program step is completed.', 'Тот же материал может входить в программу. Его можно открыть как справку. Прогресс засчитывается после завершения шага программы.'),
     },
-    agent: {
-      title: 'Agent Ops Console',
-      intro: t('Review an automated run and decide when an action needs human approval.', 'Разобрать автоматический прогон и решить, когда действие требует подтверждения человеком.'),
-    },
   };
 }
 export type PortfolioCopy = ReturnType<typeof portfolioCopy>;

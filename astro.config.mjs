@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import customMedia from 'postcss-custom-media';
 import breakpoints from './scripts/postcss-breakpoints.mjs';
+import { agentCasePath } from './src/copy/agent-ops-case';
 import { readReviewMedia, reviewMediaMetadata, serveReviewMedia } from './scripts/portfolio-review.mjs';
 
 // Статическая сборка под Vercel. Адаптер не нужен: маршрутов SSR нет,
@@ -31,6 +32,9 @@ export default defineConfig({
           const entrypoint = './src/review/Specimen.astro';
           injectRoute({ pattern: '/_review/', entrypoint });
           injectRoute({ pattern: '/ru/_review/', entrypoint });
+          for (const pattern of Object.values(agentCasePath)) {
+            injectRoute({ pattern, entrypoint: './src/review/AgentOps.astro' });
+          }
         }
       },
     },

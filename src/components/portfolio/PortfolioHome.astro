@@ -2,6 +2,7 @@
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import IconArrow from '../IconArrow.astro';
+import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
 import { portfolioReview, portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
@@ -9,7 +10,7 @@ import { portfolioReview, portalReviewAsset, reviewAsset } from '../../lib/portf
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
-const { site, portal, learn, agent } = copy;
+const { site, portal, learn } = copy;
 const catalog = portalReviewAsset('catalog', locale);
 const catalogMobile = portalReviewAsset('catalog-mobile', locale);
 const learnHome = reviewAsset(`learn-home-${locale}`);
@@ -48,8 +49,8 @@ const cv = site.contact.links.find(link => !link.external);
       {portfolioReview && (
         <li class="portfolio-support__row">
           <div>
-            <h3 class="ds-heading-2xl">{agent.title}</h3>
-            <p class="portfolio-prose portfolio-muted">{agent.intro}</p>
+            <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>{agentCaseCopy[locale].title}<IconArrow size="small" /></a></h3>
+            <p class="portfolio-prose portfolio-muted">{agentCaseCopy[locale].supporting}</p>
           </div>
         </li>
       )}

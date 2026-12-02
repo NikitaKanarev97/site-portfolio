@@ -1,0 +1,1012 @@
+[
+  {
+    "file": "product/originals/queue-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, default fixture",
+    "width": 2880,
+    "height": 1800,
+    "fullPage": false,
+    "assetId": "agent-queue-full-en-desktop",
+    "bytes": 134050,
+    "sha256": "1db47a5f8d7a38bf3feab0aa387a65627a1d5ace579ff2c1a5f7d906b9eef36d"
+  },
+  {
+    "file": "product/web/queue-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, crop only",
+    "width": 2880,
+    "height": 960,
+    "source": "product/originals/queue-en-desktop.png",
+    "cropPx": [
+      0,
+      0,
+      2880,
+      960
+    ],
+    "assetId": "agent-queue-en-desktop",
+    "bytes": 103574,
+    "sha256": "cd415cfb44c66228bb74452da9ac0e1ee4248dab6aee1303c6b6d0dbab5259d8"
+  },
+  {
+    "file": "product/originals/evidence-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Run Detail, highlighted 09:20 turn and expanded KB-118",
+    "width": 2880,
+    "height": 2420,
+    "fullPage": true,
+    "assetId": "agent-evidence-full-en-desktop",
+    "bytes": 344651,
+    "sha256": "9dfe8b5b7fcfd8321d8ccbc1d950589d9521bc349bb303c9a88234c9c0fdb7cc"
+  },
+  {
+    "file": "product/web/evidence-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Conversation and Trace lanes, same Run Detail state",
+    "width": 2676,
+    "height": 741,
+    "source": "product/originals/evidence-en-desktop.png",
+    "cropPx": [
+      102,
+      888,
+      2676,
+      741
+    ],
+    "assetId": "agent-evidence-en-desktop",
+    "bytes": 122923,
+    "sha256": "57d0897350c3efdf120c3b8d3c1ad940de1bac64ab200a0c72effae7eeddff72"
+  },
+  {
+    "file": "product/originals/pending-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Submitted Risky, rationale read-only and explicit Undo",
+    "width": 2880,
+    "height": 2518,
+    "fullPage": true,
+    "bytes": 368613,
+    "sha256": "62c5e05e98bfd07902f69b71a0b0f75161868fa1b423e109d75500dfb5645f18"
+  },
+  {
+    "file": "product/originals/restored-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Undo restores selected Risky and editable rationale",
+    "width": 2880,
+    "height": 2518,
+    "fullPage": true,
+    "assetId": "agent-restored-full-en-desktop",
+    "bytes": 368668,
+    "sha256": "e788c690b704e147f00aae3ba4ca1ae659f31902716727fbf399cc1caa617216"
+  },
+  {
+    "file": "product/web/restored-en-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Restored verdict form",
+    "width": 2716,
+    "height": 540,
+    "source": "product/originals/restored-en-desktop.png",
+    "cropPx": [
+      82,
+      1776,
+      2716,
+      540
+    ],
+    "assetId": "agent-restored-en-desktop",
+    "bytes": 50372,
+    "sha256": "289efdff2d5021e6079f622b490f525ce71c2f42b34544df823d0587cc10096f"
+  },
+  {
+    "file": "product/web/clip-5-en-desktop.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 640,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue → Run Detail → 09:20 turn → KB-118",
+    "width": 1440,
+    "height": 640,
+    "actionLog": "product/actions/clip-5-en-desktop.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Queue at rest"
+      },
+      {
+        "t": 3.455,
+        "kind": "observed",
+        "name": "Run Detail visible"
+      },
+      {
+        "t": 6.103,
+        "kind": "observed",
+        "name": "09:20 turn highlighted"
+      },
+      {
+        "t": 8.928,
+        "kind": "observed",
+        "name": "KB-118 expanded"
+      }
+    ],
+    "durationSeconds": 14.633333,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-5-en-desktop",
+    "bytes": 485738,
+    "sha256": "9811b8ab03d5265fd41f8df49850fe6b473c4931e151d66c5d3e84bb5abd1ec9"
+  },
+  {
+    "file": "product/web/clip-6-en-desktop.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 1440,
+      "height": 640,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Risky → rationale → Submit → explicit Undo → restored draft",
+    "width": 1440,
+    "height": 640,
+    "actionLog": "product/actions/clip-6-en-desktop.json",
+    "timeline": [
+      {
+        "t": 0.001,
+        "kind": "observed",
+        "name": "Verdict ready"
+      },
+      {
+        "t": 5.125,
+        "kind": "observed",
+        "name": "Rationale visible"
+      },
+      {
+        "t": 7.186,
+        "kind": "observed",
+        "name": "Pending decision with explicit Undo"
+      },
+      {
+        "t": 9.637,
+        "kind": "observed",
+        "name": "Restored and editable draft, original rationale retained"
+      }
+    ],
+    "durationSeconds": 15.333333,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-6-en-desktop",
+    "bytes": 200064,
+    "sha256": "c56ab7869461e6ac00bef66730b8e5a5fdc13c9e9570daa983a1316ad2c320bc"
+  },
+  {
+    "file": "product/originals/queue-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, default fixture",
+    "width": 780,
+    "height": 1688,
+    "fullPage": false,
+    "assetId": "agent-queue-full-en-mobile",
+    "bytes": 107753,
+    "sha256": "86d40ebc4773d2fdcd935e2d4832a6137daf7403bdca3327fba21ee4f65ca2de"
+  },
+  {
+    "file": "product/web/queue-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, crop only",
+    "width": 780,
+    "height": 1200,
+    "source": "product/originals/queue-en-mobile.png",
+    "cropPx": [
+      0,
+      0,
+      780,
+      1200
+    ],
+    "assetId": "agent-queue-en-mobile",
+    "bytes": 68378,
+    "sha256": "f434eaf8884bfcac8776adf4e39a1ae7e0ce3b4fd7715572f52b931f24bcc728"
+  },
+  {
+    "file": "product/originals/evidence-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Run Detail, highlighted 09:20 turn and expanded KB-118",
+    "width": 780,
+    "height": 3654,
+    "fullPage": true,
+    "assetId": "agent-evidence-full-en-mobile",
+    "bytes": 285853,
+    "sha256": "25ff870c81fcab539fd98d857f71a60ec30074b411c94960cef36d04b85d2579"
+  },
+  {
+    "file": "product/web/quote-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Highlighted 09:20 turn",
+    "width": 780,
+    "height": 227,
+    "source": "product/originals/evidence-en-mobile.png",
+    "cropPx": [
+      0,
+      1463,
+      780,
+      227
+    ],
+    "assetId": "agent-quote-en-mobile",
+    "bytes": 14740,
+    "sha256": "0aa42e8a93b57146fc1c544088d4170e4ca2252f8bd654b4a757455e6c59f262"
+  },
+  {
+    "file": "product/web/evidence-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Expanded KB-118 in trace",
+    "width": 780,
+    "height": 421,
+    "source": "product/originals/evidence-en-mobile.png",
+    "cropPx": [
+      0,
+      2194,
+      780,
+      421
+    ],
+    "assetId": "agent-evidence-en-mobile",
+    "bytes": 25258,
+    "sha256": "e982890dee12410bbcd8ab4ed128f88b952a8b49c52f0ba422bb23e5a1ad8ebb"
+  },
+  {
+    "file": "product/originals/pending-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Submitted Risky, rationale read-only and explicit Undo",
+    "width": 780,
+    "height": 3920,
+    "fullPage": true,
+    "bytes": 303571,
+    "sha256": "e9d28f02c5e1dbcbd2a92643d44fb02ec5521f97c78c2440fd7ce6e0e8fdc69b"
+  },
+  {
+    "file": "product/originals/restored-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Undo restores selected Risky and editable rationale",
+    "width": 780,
+    "height": 3920,
+    "fullPage": true,
+    "assetId": "agent-restored-full-en-mobile",
+    "bytes": 308660,
+    "sha256": "fee6851d2e63360c6ee1dc4567874d82c12edebd21d2d370683f04ea09ab0693"
+  },
+  {
+    "file": "product/web/restored-en-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Restored verdict form",
+    "width": 780,
+    "height": 840,
+    "source": "product/originals/restored-en-mobile.png",
+    "cropPx": [
+      0,
+      2867,
+      780,
+      840
+    ],
+    "assetId": "agent-restored-en-mobile",
+    "bytes": 40848,
+    "sha256": "034da25928560c835269e7057cbaa222e6dded10867a72a9184827cab9cd4b71"
+  },
+  {
+    "file": "product/web/clip-5-en-mobile.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue → Run Detail → 09:20 turn → KB-118",
+    "width": 390,
+    "height": 844,
+    "actionLog": "product/actions/clip-5-en-mobile.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Queue at rest"
+      },
+      {
+        "t": 3.48,
+        "kind": "observed",
+        "name": "Run Detail visible"
+      },
+      {
+        "t": 6.127,
+        "kind": "observed",
+        "name": "09:20 turn highlighted"
+      },
+      {
+        "t": 8.967,
+        "kind": "observed",
+        "name": "KB-118 expanded"
+      }
+    ],
+    "durationSeconds": 14.666667,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-5-en-mobile",
+    "bytes": 312154,
+    "sha256": "bae7956b1e05b9f4ba73edee762f1b80acffd4800ca492c8be5075ce87e322f3"
+  },
+  {
+    "file": "product/web/clip-6-en-mobile.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "en",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Risky → rationale → Submit → explicit Undo → restored draft",
+    "width": 390,
+    "height": 844,
+    "actionLog": "product/actions/clip-6-en-mobile.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Verdict ready"
+      },
+      {
+        "t": 4.981,
+        "kind": "observed",
+        "name": "Rationale visible"
+      },
+      {
+        "t": 7.042,
+        "kind": "observed",
+        "name": "Pending decision with explicit Undo"
+      },
+      {
+        "t": 9.49,
+        "kind": "observed",
+        "name": "Restored and editable draft, original rationale retained"
+      }
+    ],
+    "durationSeconds": 15.2,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-6-en-mobile",
+    "bytes": 147362,
+    "sha256": "7e7630616af4444f6857b98f5a92a46d584217eff88e4924587a977232f36cf4"
+  },
+  {
+    "file": "product/originals/queue-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, default fixture",
+    "width": 2880,
+    "height": 1800,
+    "fullPage": false,
+    "assetId": "agent-queue-full-ru-desktop",
+    "bytes": 144269,
+    "sha256": "d0cfefe2caefcc404616a1bbef9036c99a5715d49788ce2f9d38a9283e3ee061"
+  },
+  {
+    "file": "product/web/queue-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, crop only",
+    "width": 2880,
+    "height": 960,
+    "source": "product/originals/queue-ru-desktop.png",
+    "cropPx": [
+      0,
+      0,
+      2880,
+      960
+    ],
+    "assetId": "agent-queue-ru-desktop",
+    "bytes": 111883,
+    "sha256": "057f4308ea19139f5c38e57c9582b9afdf3a139316339a2e51174b901e0eb9f8"
+  },
+  {
+    "file": "product/originals/evidence-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Run Detail, highlighted 09:20 turn and expanded KB-118",
+    "width": 2880,
+    "height": 2420,
+    "fullPage": true,
+    "assetId": "agent-evidence-full-ru-desktop",
+    "bytes": 374053,
+    "sha256": "050b23199ed7d5ec01cabf972897c20a53218c1e6d78334c651345137ea05135"
+  },
+  {
+    "file": "product/web/evidence-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Conversation and Trace lanes, same Run Detail state",
+    "width": 2676,
+    "height": 755,
+    "source": "product/originals/evidence-ru-desktop.png",
+    "cropPx": [
+      102,
+      888,
+      2676,
+      755
+    ],
+    "assetId": "agent-evidence-ru-desktop",
+    "bytes": 129255,
+    "sha256": "661363bc5673df956ff6a927b09504c11afd4e7fd984c80bd6ac0a5c6ae448e8"
+  },
+  {
+    "file": "product/originals/pending-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Submitted Risky, rationale read-only and explicit Undo",
+    "width": 2880,
+    "height": 2518,
+    "fullPage": true,
+    "bytes": 400521,
+    "sha256": "108fe2d480ba1ca15d7cb38b924dac9cb2d569eaf343c2d7d600a48d5a27aa85"
+  },
+  {
+    "file": "product/originals/restored-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Undo restores selected Risky and editable rationale",
+    "width": 2880,
+    "height": 2518,
+    "fullPage": true,
+    "assetId": "agent-restored-full-ru-desktop",
+    "bytes": 399770,
+    "sha256": "4a352a408261f26cc97869314d50360806936d5c24feb2bc5c2477f3dd54434e"
+  },
+  {
+    "file": "product/web/restored-ru-desktop.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Restored verdict form",
+    "width": 2716,
+    "height": 540,
+    "source": "product/originals/restored-ru-desktop.png",
+    "cropPx": [
+      82,
+      1776,
+      2716,
+      540
+    ],
+    "assetId": "agent-restored-ru-desktop",
+    "bytes": 52943,
+    "sha256": "d8c686183249c4c287b44938e596e2b4064565b4a8443f9b761f360e92663003"
+  },
+  {
+    "file": "product/web/clip-5-ru-desktop.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 640,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue → Run Detail → 09:20 turn → KB-118",
+    "width": 1440,
+    "height": 640,
+    "actionLog": "product/actions/clip-5-ru-desktop.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Queue at rest"
+      },
+      {
+        "t": 3.476,
+        "kind": "observed",
+        "name": "Run Detail visible"
+      },
+      {
+        "t": 6.126,
+        "kind": "observed",
+        "name": "09:20 turn highlighted"
+      },
+      {
+        "t": 8.975,
+        "kind": "observed",
+        "name": "KB-118 expanded"
+      }
+    ],
+    "durationSeconds": 14.7,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-5-ru-desktop",
+    "bytes": 549045,
+    "sha256": "8034abef8acd2bf089a7f08a2cb6e2609cda4725b89fef41fd05ef16ad8645d3"
+  },
+  {
+    "file": "product/web/clip-6-ru-desktop.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 1440,
+      "height": 640,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Risky → rationale → Submit → explicit Undo → restored draft",
+    "width": 1440,
+    "height": 640,
+    "actionLog": "product/actions/clip-6-ru-desktop.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Verdict ready"
+      },
+      {
+        "t": 4.837,
+        "kind": "observed",
+        "name": "Rationale visible"
+      },
+      {
+        "t": 6.892,
+        "kind": "observed",
+        "name": "Pending decision with explicit Undo"
+      },
+      {
+        "t": 9.34,
+        "kind": "observed",
+        "name": "Restored and editable draft, original rationale retained"
+      }
+    ],
+    "durationSeconds": 15.033333,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-6-ru-desktop",
+    "bytes": 226603,
+    "sha256": "a60f188dee81fc93d68db21221e5e08cb329959c51296a40ac4fc631f1f399a9"
+  },
+  {
+    "file": "product/originals/queue-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, default fixture",
+    "width": 780,
+    "height": 1688,
+    "fullPage": false,
+    "assetId": "agent-queue-full-ru-mobile",
+    "bytes": 120161,
+    "sha256": "8fc73c2d7d7deecb931bf7747b1fdb7fd060a8dc89c45c6c35ac1cda22370311"
+  },
+  {
+    "file": "product/web/queue-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue at rest, crop only",
+    "width": 780,
+    "height": 1200,
+    "source": "product/originals/queue-ru-mobile.png",
+    "cropPx": [
+      0,
+      0,
+      780,
+      1200
+    ],
+    "assetId": "agent-queue-ru-mobile",
+    "bytes": 75551,
+    "sha256": "9449c44d06db6312f3c6d634818b7b81861cf321cdc0465254e6c61bd97ce927"
+  },
+  {
+    "file": "product/originals/evidence-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Run Detail, highlighted 09:20 turn and expanded KB-118",
+    "width": 780,
+    "height": 3910,
+    "fullPage": true,
+    "assetId": "agent-evidence-full-ru-mobile",
+    "bytes": 313584,
+    "sha256": "d5c32950eeb7d8e8814d936ec8abf22b04e6d59a3468053c0f0b8178f99e4185"
+  },
+  {
+    "file": "product/web/quote-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Highlighted 09:20 turn",
+    "width": 780,
+    "height": 268,
+    "source": "product/originals/evidence-ru-mobile.png",
+    "cropPx": [
+      0,
+      1544,
+      780,
+      268
+    ],
+    "assetId": "agent-quote-ru-mobile",
+    "bytes": 15386,
+    "sha256": "f5cd48a864f110c1e672546940552c5cbccdd9a9e684d5e0e5c6d97c23bcd7a4"
+  },
+  {
+    "file": "product/web/evidence-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Expanded KB-118 in trace",
+    "width": 780,
+    "height": 499,
+    "source": "product/originals/evidence-ru-mobile.png",
+    "cropPx": [
+      0,
+      2317,
+      780,
+      499
+    ],
+    "assetId": "agent-evidence-ru-mobile",
+    "bytes": 27951,
+    "sha256": "c82d0e34b068b358bd59d6f36d8f0a82755ddaae4c1bb3cfb89d3d75cab6b5e2"
+  },
+  {
+    "file": "product/originals/pending-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Submitted Risky, rationale read-only and explicit Undo",
+    "width": 780,
+    "height": 4176,
+    "fullPage": true,
+    "bytes": 335032,
+    "sha256": "122f32117e52a96935fefc486bbddd1b0a00575dbfa2465ecd23b89c7ffaa9c6"
+  },
+  {
+    "file": "product/originals/restored-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Undo restores selected Risky and editable rationale",
+    "width": 780,
+    "height": 4176,
+    "fullPage": true,
+    "assetId": "agent-restored-full-ru-mobile",
+    "bytes": 338226,
+    "sha256": "d04bb98b8d009fdbb9c9e8cd2385c5f27c420fade2b0c09cd87b99cd4f8e6c4c"
+  },
+  {
+    "file": "product/web/restored-ru-mobile.png",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Restored verdict form",
+    "width": 780,
+    "height": 894,
+    "source": "product/originals/restored-ru-mobile.png",
+    "cropPx": [
+      0,
+      3068,
+      780,
+      894
+    ],
+    "assetId": "agent-restored-ru-mobile",
+    "bytes": 44533,
+    "sha256": "b5cbbf932b1cbc816e8cb097433c9901a55db03994ea900cbc71dc7d3f2fc8be"
+  },
+  {
+    "file": "product/web/clip-5-ru-mobile.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Queue → Run Detail → 09:20 turn → KB-118",
+    "width": 390,
+    "height": 844,
+    "actionLog": "product/actions/clip-5-ru-mobile.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Queue at rest"
+      },
+      {
+        "t": 3.47,
+        "kind": "observed",
+        "name": "Run Detail visible"
+      },
+      {
+        "t": 6.117,
+        "kind": "observed",
+        "name": "09:20 turn highlighted"
+      },
+      {
+        "t": 8.964,
+        "kind": "observed",
+        "name": "KB-118 expanded"
+      }
+    ],
+    "durationSeconds": 14.666667,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-5-ru-mobile",
+    "bytes": 401051,
+    "sha256": "b4ace68ae8374aa39c9d3594cc2fde4684c24c681a41c50e7746764a73b880a3"
+  },
+  {
+    "file": "product/web/clip-6-ru-mobile.mp4",
+    "runtimeSHA": "1f18f04a479355d12124ddff6af67a2b3107a139",
+    "status": "PROVISIONAL",
+    "locale": "ru",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "fixture": "default Review Queue, fresh isolated browser session",
+    "state": "Risky → rationale → Submit → explicit Undo → restored draft",
+    "width": 390,
+    "height": 844,
+    "actionLog": "product/actions/clip-6-ru-mobile.json",
+    "timeline": [
+      {
+        "t": 0,
+        "kind": "observed",
+        "name": "Verdict ready"
+      },
+      {
+        "t": 4.975,
+        "kind": "observed",
+        "name": "Rationale visible"
+      },
+      {
+        "t": 7.047,
+        "kind": "observed",
+        "name": "Pending decision with explicit Undo"
+      },
+      {
+        "t": 9.497,
+        "kind": "observed",
+        "name": "Restored and editable draft, original rationale retained"
+      }
+    ],
+    "durationSeconds": 15.2,
+    "fps": 30,
+    "codec": "h264",
+    "audioTracks": 0,
+    "assetId": "agent-clip-6-ru-mobile",
+    "bytes": 163942,
+    "sha256": "23d04f6738d57f14b6a8e7351fee802681fbb50c4358b6c402a28f735a12425f"
+  }
+]
