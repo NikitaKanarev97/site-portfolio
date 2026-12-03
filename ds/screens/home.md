@@ -440,3 +440,7 @@ only the outer canvas corners use the existing radius-media mask at every width.
 No hero, other cover, global token, case page or product-repository changes.
 Variant evidence, measurements and acceptance limits live in
 audit/agent-ops-home-cover-v1/v1/REPORT.md. Independent acceptance is pending.
+
+## Stage 11.3 · Home
+
+После Partner Portal, Agent Ops и TRASSIR Learn идёт `#creative-work`, затем существующие контакты. Synk, Common и Scrib3 показаны в этом порядке. Начиная с 1024 px каждый занимает свою колонку, с 768 px две работы помещаются в строку, ниже — одна. Текст, превью и два действия читаются отдельно. Home A собирается без портрета. Локальная сборка B использует портрет About рядом с именем, сохраняя тот же текст и старт флагмана в первом экране.

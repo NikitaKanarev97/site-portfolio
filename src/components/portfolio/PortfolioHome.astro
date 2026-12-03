@@ -1,7 +1,9 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioCreativeWork from './PortfolioCreativeWork.astro';
 import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
+import { about } from '../../copy/about';
 import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
 import { stage10Asset } from '../../lib/portfolio-review';
@@ -12,6 +14,7 @@ const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const { site, portal, learn } = copy;
 const cv = site.contact.links.find(link => !link.external);
+const portraitReview = process.env.PORTFOLIO_REVIEW_HOME_PORTRAIT === '1';
 const agent = agentCaseCopy[locale];
 // Stage 10 (H01/H02): three covers from one system. Each cover sits on the product's own background colour,
 // so `contain` never shows a seam; the flagship is wider, the other two share one ratio.
@@ -35,8 +38,16 @@ const cases = [
 const [flagship, ...more] = cases;
 ---
 <PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'}>
-  <section class="portfolio-width portfolio-intro" aria-labelledby="portfolio-intro-title">
-    <p class="portfolio-intro__author">{copy.author}</p>
+  <section class:list={['portfolio-width portfolio-intro', portraitReview && 'portfolio-intro--with-portrait']} aria-labelledby="portfolio-intro-title">
+    {portraitReview ? (
+      <div class="portfolio-intro__identity">
+        <picture>
+          <source media={'(width < ' + token('bp-md') + ')'} srcset={about.portrait.srcMobile} />
+          <img class="portfolio-intro__portrait" src={about.portrait.src} width="768" height="1024" alt="" decoding="async" />
+        </picture>
+        <p class="portfolio-intro__author">{copy.author}</p>
+      </div>
+    ) : <p class="portfolio-intro__author">{copy.author}</p>}
     <h1 class="ds-display-portfolio" id="portfolio-intro-title" data-verbatim>{copy.headline}</h1>
     <div class="portfolio-intro__details">
       <p class="portfolio-prose portfolio-muted">{copy.lead}</p>
@@ -72,6 +83,7 @@ const [flagship, ...more] = cases;
       ))}
     </ul>
   </section>
+  <PortfolioCreativeWork {copy} />
 </PortfolioLayout>
 
 <script>
@@ -97,6 +109,18 @@ const [flagship, ...more] = cases;
 <style>
   .portfolio-intro { padding-block-start: var(--portfolio-lane); }
   .portfolio-intro__author { font-weight: var(--weight-semibold); }
+  .portfolio-intro--with-portrait { padding-block-start: var(--space-2); }
+  .portfolio-intro__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .portfolio-intro__portrait {
+    display: block;
+    inline-size: calc(var(--space-8) + var(--space-1));
+    block-size: auto;
+    border-radius: var(--portfolio-media-radius);
+  }
   .portfolio-intro h1 {
     margin-block-start: var(--space-3);
     text-wrap: balance;
@@ -173,6 +197,8 @@ const [flagship, ...more] = cases;
     .case-card__cover img { block-size: auto; }
   }
   @media (--bp-md) {
+    .portfolio-intro--with-portrait { padding-block-start: var(--space-4); }
+    .portfolio-intro__portrait { inline-size: calc(var(--space-12) + var(--space-3)); }
     .portfolio-intro__details { grid-template-columns: 1fr auto; }
     .portfolio-work { padding-block-start: var(--space-6); }
     .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); row-gap: var(--space-8); }

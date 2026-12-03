@@ -47,6 +47,7 @@ const chapters = [
     </div>
     <ProseBlock motion="cascade" class="chapter__body">
       {chapter.body.map(paragraph => <p>{paragraph}</p>)}
+      {chapter.id === 'approach' && <p><TextLink href={copy.portal.href + '#catalog'} type="arrow">{about.catalogLink}</TextLink></p>}
     </ProseBlock>
   </section>)}
 </PortfolioLayout>

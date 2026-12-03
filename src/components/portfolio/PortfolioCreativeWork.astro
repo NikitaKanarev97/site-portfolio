@@ -1,0 +1,111 @@
+---
+import IconArrow from '../IconArrow.astro';
+import PortfolioPlayer from './PortfolioPlayer.astro';
+import { creativeWork } from '../../copy/creative-work';
+import type { PortfolioCopy } from '../../copy/portfolio';
+import media from '../../data/creative-work-media.json';
+
+interface Props { copy: PortfolioCopy }
+const { copy } = Astro.props;
+const work = creativeWork(copy.locale);
+---
+<section class="portfolio-width creative-work" id="creative-work" tabindex="-1" data-portfolio-anchor
+  aria-labelledby="creative-work-heading">
+  <h2 class="ds-section-portfolio" id="creative-work-heading">{work.title}</h2>
+  <ul class="creative-work__grid" role="list">
+    {work.projects.map(project => (
+      <li class="creative-work__item">
+        <header class="creative-work__credit">
+          <h3 class="ds-heading-2xl">{project.title}</h3>
+          <p class="ds-body-sm portfolio-muted">{work.role}</p>
+        </header>
+        <PortfolioPlayer copy={{ ...copy, play: work.play }} {...media[project.id]} presentation="creative"
+          label={project.title} caption={project.description} descriptionId={project.id + '-demo-description'}>
+          {/* Explicit tab order includes these links in WebKit's default controls-only keyboard navigation. */}
+          <a slot="action" href={project.href} class="portfolio-link" data-astro-prefetch="false" tabindex="0"
+            aria-label={work.live + ' · ' + project.title}>
+            {work.live}<IconArrow size="small" direction="up-right" />
+          </a>
+        </PortfolioPlayer>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .creative-work {
+    scroll-margin-block-start: var(--portfolio-lane);
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--portfolio-rhythm);
+  }
+  .creative-work__grid {
+    display: grid;
+    gap: var(--portfolio-rhythm) var(--space-6);
+    margin-block-start: var(--portfolio-lane);
+  }
+  .creative-work__item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+  .creative-work__credit {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .creative-work :global(.portfolio-player--creative) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0 var(--space-2);
+  }
+  .creative-work :global(.portfolio-player__frame) { display: contents; }
+  .creative-work :global(.portfolio-player__visual) {
+    grid-column: 1 / -1;
+    position: relative;
+    border-radius: var(--portfolio-media-radius);
+    overflow: hidden;
+    background: var(--portfolio-field);
+    box-shadow: 0 0 0 var(--border-width) var(--border-default);
+  }
+  .creative-work :global(.portfolio-player__visual :is(picture, img)) { display: block; inline-size: 100%; }
+  .creative-work :global(.portfolio-player__visual img) { block-size: auto; }
+  .creative-work :global(.portfolio-player__visual video) {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    background: var(--portfolio-field);
+    visibility: hidden;
+  }
+  .creative-work :global([data-playing] video) { visibility: visible; }
+  .creative-work :global(.portfolio-player__bar) {
+    grid-area: 2 / 1;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .creative-work :global(.portfolio-player__action) { grid-area: 2 / 2; }
+  .creative-work :global(:is(.portfolio-player__status, .portfolio-player__error, noscript)) { grid-column: 1 / -1; }
+  .creative-work :global(.portfolio-player__play) {
+    font: inherit;
+    min-block-size: var(--portfolio-touch);
+    padding-inline: 0 var(--space-1);
+    text-align: start;
+    border-radius: var(--portfolio-media-radius);
+  }
+  .creative-work :global(.portfolio-player__play::after) { content: none; }
+  .creative-work :global(.portfolio-player__play:focus-visible) { outline-offset: var(--space-1); }
+  .creative-work :global(.portfolio-player__glyph) {
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    transition: none;
+    transform: none;
+  }
+  .creative-work :global(.portfolio-player__caption) { padding-block-start: var(--space-1); }
+  @media (--bp-md) {
+    .creative-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (--bp-lg) {
+    .creative-work__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
