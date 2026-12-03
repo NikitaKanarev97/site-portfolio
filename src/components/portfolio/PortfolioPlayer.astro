@@ -137,7 +137,18 @@ const split = variants.length > 1;
         if (group) this.dataset.playing = '';
         video.controls = true;
         video.tabIndex = 0;
-        if (document.activeElement === status) video.focus({ preventScroll: true });
+        if (document.activeElement === status) {
+          if (group) {
+            // The creative frame starts hidden. Let the browser render it before moving focus.
+            requestAnimationFrame(() => {
+              if (attempt === current && document.activeElement === status && getComputedStyle(video).visibility === 'visible') {
+                video.focus({ preventScroll: true });
+              }
+            });
+          } else {
+            video.focus({ preventScroll: true });
+          }
+        }
         status.textContent = '';
         error.textContent = '';
       }, { signal });
