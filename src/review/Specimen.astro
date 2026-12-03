@@ -6,8 +6,7 @@ import PortfolioMedia from '../components/portfolio/PortfolioMedia.astro';
 import PortfolioPlayer from '../components/portfolio/PortfolioPlayer.astro';
 import { partnerPortalFlagship } from '../copy/partner-portal-flagship';
 import { portfolioCopy } from '../copy/portfolio';
-import { portalReviewAsset } from '../lib/portfolio-review';
-import media from '../data/learn-8b-media.json';
+import { stage10Asset } from '../lib/portfolio-review';
 
 const locale = Astro.url.pathname.startsWith('/ru/') ? 'ru' : 'en';
 const copy = portfolioCopy(locale);
@@ -15,8 +14,8 @@ const { portal, learn } = copy;
 const { facts, decision } = partnerPortalFlagship(locale);
 const title = locale === 'ru' ? 'Компоненты портфолио' : 'Portfolio components';
 const isRu = locale === 'ru';
-const catalog = portalReviewAsset('catalog', locale);
-const reader = media.reader[`${locale}-1440`];
+const catalog = stage10Asset(`pp-cover-${locale}-desktop`);
+const reader = stage10Asset(`learn-reader-${locale}-desktop`);
 const wideLabel = isRu ? 'Широкое поле' : 'Wide evidence';
 const readingLabel = isRu ? 'Раздел для чтения' : 'Reading chapter';
 const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
@@ -48,8 +47,8 @@ const swapped = !isRu && Astro.url.searchParams.get('composition') === 'swap';
           alt={swapped ? portal.catalogAlt : learn.readerAlt} />
       </div>
     </section>
-    <PortfolioPlayer {copy} clip={portalReviewAsset('resolution-video', locale)} poster={portalReviewAsset('resolution-parse-poster', locale)}
-      label={portal.video} caption={decision.caption} duration={decision.duration} />
+    <PortfolioPlayer {copy} clip={stage10Asset(`pp-resolution-${locale}-desktop`)} poster={stage10Asset(`pp-resolution-${locale}-desktop-poster`)}
+      label={decision.label} caption={decision.caption} />
     <PortfolioMedia {copy} label={portal.catalog} alt="" />
     <PortfolioMedia {copy} label={isRu ? 'Ошибка загрузки кадра' : 'Image error'} alt="" asset={{ src: '/__portfolio-media/unavailable.png', width: 1440, height: 900 }} />
   </article>

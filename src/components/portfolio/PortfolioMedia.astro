@@ -4,6 +4,8 @@ import IconArrow from '../IconArrow.astro';
 import type { PortfolioCopy } from '../../copy/portfolio';
 import type { ReviewAsset } from '../../lib/portfolio-review';
 
+// Stage 10: one media frame for every case (one hairline, one radius, product pixels to the edge).
+// The viewer exists only where a dense interface is easier to read larger (viewer={true}); covers never open it.
 interface Props {
   copy: PortfolioCopy;
   asset?: ReviewAsset;
@@ -21,16 +23,19 @@ interface Props {
 }
 
 const {
-  copy, asset, narrow, narrowUntil = 'bp-md', original, viewer = true, nativeSize = false,
+  copy, asset, narrow, narrowUntil = 'bp-md', original, viewer = false, nativeSize = false,
   label, alt, caption, sourceLabel, unavailable, eager = false,
 } = Astro.props;
 const fullAsset = viewer ? original ?? asset : undefined;
+// Stage 10 stills are 2× captures: nativeSize caps the frame at the CSS size so nothing is upscaled.
+const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / 2);
 ---
 {asset ? (
   <portfolio-image class="portfolio-image">
     <figure>
       {sourceLabel && <p class="portfolio-image__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
-      <div class="portfolio-image__frame" style={nativeSize ? 'inline-size: fit-content; max-inline-size: 100%' : undefined}>
+      <div class="portfolio-image__frame" data-native={nativeSize ? '' : undefined}
+        style={nativeSize ? `--media-native:${cssWidth(asset)}px;--media-native-narrow:${cssWidth(narrow) ?? cssWidth(asset)}px` : undefined}>
         <picture>
           {narrow && <source media={'(width < ' + token(narrowUntil) + ')'} srcset={narrow.src} width={narrow.width} height={narrow.height} />}
           <img
@@ -48,19 +53,21 @@ const fullAsset = viewer ? original ?? asset : undefined;
       </div>
       <figcaption class="portfolio-image__caption ds-body-sm">
         <span><strong>{label}.</strong>{caption && [' ', caption]}</span>
-        {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent" data-image-open aria-haspopup="dialog" aria-label={copy.open + ": " + label}>
+        {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent portfolio-image__zoom" data-image-open aria-haspopup="dialog" aria-label={`${copy.open}: ${label}`}>
           {copy.open}<IconArrow direction="up-right" size="small" />
         </a>}
       </figcaption>
     </figure>
     {fullAsset && <dialog aria-label={label} class="portfolio-image__dialog">
-      <div class="portfolio-image__toolbar">
-        <button class="portfolio-link portfolio-image__size" type="button" data-image-size aria-pressed="false">{copy.actual}</button>
-        <form method="dialog"><button class="portfolio-link" type="submit" autofocus>{copy.close}</button></form>
-      </div>
-      <div class="portfolio-image__viewport" data-image-viewport tabindex="0" role="region" aria-label={alt}>
-        <img alt="" data-image-full width={fullAsset.width} height={fullAsset.height} />
-      </div>
+      <form method="dialog" class="portfolio-image__close-form">
+        <button class="portfolio-image__close" type="submit" aria-label={copy.close} autofocus>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+      <figure class="portfolio-image__full">
+        <img alt={alt} data-image-full width={fullAsset.width} height={fullAsset.height} />
+        <figcaption class="ds-body-sm"><strong>{label}.</strong>{caption && [' ', caption]}</figcaption>
+      </figure>
     </dialog>}
   </portfolio-image>
 ) : (
@@ -86,27 +93,25 @@ const fullAsset = viewer ? original ?? asset : undefined;
       if (!open) return;
       const full = this.querySelector<HTMLImageElement>('[data-image-full]')!;
       const dialog = this.querySelector('dialog')!;
-      const viewport = this.querySelector<HTMLElement>('[data-image-viewport]')!;
-      const size = this.querySelector<HTMLButtonElement>('[data-image-size]')!;
-      open.addEventListener('click', event => {
+      const show = (event: MouseEvent) => {
+        // Modified clicks keep the browser's own behaviour (new tab, download).
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
         event.preventDefault();
         full.src = open.href;
         dialog.showModal();
+      };
+      open.addEventListener('click', show);
+      // The whole frame opens the viewer too; the caption link stays the single focus stop.
+      source.closest('.portfolio-image__frame')!.addEventListener('click', event => show(event as MouseEvent));
+      // A click on the dimmed area (outside the image and its caption) closes.
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog || (event.target as HTMLElement).classList.contains('portfolio-image__full')) dialog.close();
       });
       full.addEventListener('error', () => {
         if (dialog.open) dialog.close();
         revealError();
       });
-      size.addEventListener('click', () => {
-        const atFullSize = viewport.toggleAttribute('data-full-size');
-        size.setAttribute('aria-pressed', String(atFullSize));
-        if (!atFullSize) viewport.scrollTo(0, 0);
-      });
       dialog.addEventListener('close', () => {
-        viewport.removeAttribute('data-full-size');
-        viewport.scrollTo(0, 0);
-        size.setAttribute('aria-pressed', 'false');
         if (!open.hidden) open.focus({ preventScroll: true });
       });
     }
@@ -122,19 +127,25 @@ const fullAsset = viewer ? original ?? asset : undefined;
     overflow: hidden;
     border-radius: var(--portfolio-media-radius);
     box-shadow: 0 0 0 var(--border-width) var(--border-default);
-    background: var(--portfolio-field);
+    background: var(--media-field, var(--portfolio-field));
   }
-  .portfolio-image__frame img { inline-size: 100%; block-size: auto; }
+  .portfolio-image__frame[data-native] { inline-size: min(100%, var(--media-native)); }
+  @media (--below-bp-md) {
+    .portfolio-image__frame[data-native] { inline-size: min(100%, var(--media-native-narrow)); }
+  }
+  .portfolio-image__frame:has([data-image-open]) { cursor: zoom-in; }
+  .portfolio-image__frame img { display: block; inline-size: 100%; block-size: auto; }
+  .portfolio-image__zoom { flex: none; text-decoration: underline; }
   .portfolio-image__caption {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    flex-wrap: wrap;
     column-gap: var(--space-6);
     padding-block-start: var(--space-3);
     color: var(--text-subtle);
   }
-  .portfolio-image__caption > span { max-inline-size: var(--portfolio-prose); }
+  .portfolio-image__caption > span { display: block; max-inline-size: var(--portfolio-prose); }
   .portfolio-image__caption strong { color: var(--text-default); font-weight: var(--weight-semibold); }
   .portfolio-image [hidden] { display: none; }
   .portfolio-image__error {
@@ -145,35 +156,45 @@ const fullAsset = viewer ? original ?? asset : undefined;
     padding: var(--space-4);
     text-align: center;
   }
+  /* Viewer: the whole viewport, image contained, a single compact close control. */
   .portfolio-image__dialog {
-    inline-size: min(var(--portfolio-max), calc(100% - var(--space-4)));
+    inline-size: 100vw;
+    block-size: 100dvh;
     max-inline-size: none;
-    max-block-size: calc(100dvh - var(--space-4));
-    padding: var(--space-3);
+    max-block-size: none;
+    margin: 0;
+    padding: var(--space-12) var(--space-4) var(--space-4);
+    border: 0;
+    color: var(--text-default);
+    background: transparent;
+    overflow: hidden;
+  }
+  .portfolio-image__dialog[open] { display: grid; place-items: center; }
+  .portfolio-image__dialog::backdrop { background: var(--surface-inverse); opacity: 0.86; }
+  .portfolio-image__close-form { position: fixed; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); }
+  .portfolio-image__close {
+    display: grid;
+    place-items: center;
+    inline-size: var(--portfolio-touch);
+    block-size: var(--portfolio-touch);
+    border-radius: 50%;
     color: var(--text-default);
     background: var(--surface-default);
-    border: var(--border-width) solid var(--border-default);
+    cursor: pointer;
+  }
+  .portfolio-image__close:hover { color: var(--text-link); }
+  .portfolio-image__full { display: grid; justify-items: center; align-content: center; gap: var(--space-2); inline-size: 100%; block-size: 100%; min-block-size: 0; }
+  .portfolio-image__full img {
+    max-inline-size: 100%;
+    max-block-size: calc(100dvh - var(--space-12) - var(--space-4) - 3rem);
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
     border-radius: var(--portfolio-media-radius);
-    overflow: auto;
+    background: var(--surface-default);
   }
-  .portfolio-image__dialog::backdrop { background: var(--surface-inverse); opacity: var(--scrim-opacity); }
-  .portfolio-image__toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-4);
-    justify-content: space-between;
-  }
-  .portfolio-image__toolbar button { text-decoration: underline; padding-inline: var(--space-2); }
-  .portfolio-image__size[aria-pressed="true"] { background: var(--portfolio-field); color: var(--text-link); }
-  .portfolio-image__viewport {
-    display: grid;
-    overflow: auto;
-    max-block-size: min(75dvh, calc(100dvh - var(--space-32)));
-    min-block-size: var(--portfolio-touch);
-    overscroll-behavior: contain;
-  }
-  .portfolio-image__viewport img { margin: auto; block-size: auto; inline-size: auto; max-block-size: inherit; object-fit: contain; }
-  .portfolio-image__viewport[data-full-size] img { margin: 0; max-inline-size: none; max-block-size: none; }
+  .portfolio-image__full figcaption { color: var(--surface-default); max-inline-size: var(--portfolio-prose); text-align: center; }
+  .portfolio-image__full figcaption strong { font-weight: var(--weight-semibold); }
   .portfolio-media-unavailable {
     padding: var(--space-4);
     background: var(--portfolio-field);

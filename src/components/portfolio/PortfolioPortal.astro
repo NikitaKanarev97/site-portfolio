@@ -8,7 +8,7 @@ import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
-import { portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
+import { reviewAsset, stage10Asset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 
 interface Props { locale: Locale; title: string; description: string }
@@ -16,14 +16,14 @@ const { locale, title, description } = Astro.props;
 const copy = portfolioCopy(locale);
 const p = copy.portal;
 const story = partnerPortalFlagship(locale);
-const portalAsset = (id: string) => portalReviewAsset(id, locale);
-const catalogNarrow = portalAsset(locale === 'ru' ? 'catalog-mobile' : 'portal-catalog-mobile');
-const shippedStock = reviewAsset('portal-shipped-stock');
-const history = [
-  { id: 'diagnosis', ...story.broken },
-  { id: 'process', ...story.process },
-  { id: 'shipped', ...story.shipped },
-];
+// Stage 10 media: real recordings and 2× stills of the accepted G7.2 runtime (b2b-dssl 9d031b4).
+const s10 = (id: string) => stage10Asset(id);
+const clip = (scene: string) => ({
+  clip: s10(`pp-${scene}-${locale}-desktop`), poster: s10(`pp-${scene}-${locale}-desktop-poster`),
+  narrowClip: s10(`pp-${scene}-${locale}-mobile`), narrowPoster: s10(`pp-${scene}-${locale}-mobile-poster`),
+});
+// B02: historical frames exist only in a local owner-review build (STAGE10_OWNER_REVIEW=1); the public build has none.
+const history = story.stages.map(stage => ({ ...stage, asset: reviewAsset(stage.image) }));
 const [onSelect, onConfirm] = story.decision.options;
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
@@ -31,21 +31,23 @@ const [onSelect, onConfirm] = story.decision.options;
     <section class="procurement__opening" aria-labelledby="portal-cover">
       <PortfolioCaseHeader {copy} title={p.title} lead={story.premise} id="portal-cover" />
       <PortfolioContext items={story.facts} compact />
-      <a class="portfolio-link portfolio-link--accent procurement__jump" href="#decision">
-        {story.jump}<IconArrow direction="down" size="small" />
-      </a>
-      <PortfolioMedia {copy} asset={portalAsset('catalog')} narrow={catalogNarrow}
+      <PortfolioMedia {copy} asset={s10(`pp-cover-${locale}-desktop`)} narrow={s10(`pp-cover-${locale}-mobile`)}
         label={p.catalog} alt={p.catalogAlt} sourceLabel={story.source} unavailable={p.localeUnavailable} eager />
     </section>
 
     <div class="procurement__history">
-      {history.map(({ id, title, text }) => (
-        <section id={id} tabindex="-1" data-portfolio-anchor aria-labelledby={id + '-title'}>
-          <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
-          <p class="portfolio-prose">{text}</p>
-          {id === 'shipped' && shippedStock && (
-            <PortfolioMedia {copy} asset={shippedStock} viewer={false} nativeSize label={story.shipped.imageLabel}
-              alt={story.shipped.imageAlt} caption={story.shipped.imageCaption} />
+      {history.map(({ id, step, title, text, asset, imageLabel, imageCaption, imageAlt }) => (
+        <section id={id} tabindex="-1" data-portfolio-anchor aria-labelledby={id + '-title'} class="procurement__stage">
+          <div class="procurement__stage-copy">
+            <p class="procurement__step ds-body-sm">{step}</p>
+            <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
+            <p class="portfolio-prose">{text}</p>
+          </div>
+          {asset && (
+            <div class="procurement__owner-review">
+              <p class="procurement__owner-flag ds-body-sm">{story.ownerReview}</p>
+              <PortfolioMedia {copy} {asset} viewer label={imageLabel} caption={imageCaption} alt={imageAlt} />
+            </div>
           )}
         </section>
       ))}
@@ -53,23 +55,22 @@ const [onSelect, onConfirm] = story.decision.options;
 
     <section class="procurement__rework" id="rework" tabindex="-1" data-portfolio-anchor aria-labelledby="rework-title">
       <header class="procurement__period">
-        <p class="ds-body-sm portfolio-muted">{story.source}</p>
+        <p class="procurement__step ds-body-sm">{story.reworkStep}</p>
         <h2 class="ds-section-portfolio" id="rework-title">{story.rework}</h2>
       </header>
 
-      <section class="procurement__chapter procurement__split" id="catalog" tabindex="-1" data-portfolio-anchor aria-labelledby="catalog-title">
+      <section class="procurement__chapter" id="catalog" tabindex="-1" data-portfolio-anchor aria-labelledby="catalog-title">
         <div class="procurement__chapter-copy">
           <h3 class="ds-heading-3xl" id="catalog-title">{story.catalog.title}</h3>
           <p class="portfolio-prose" id="catalog-description">{story.catalog.text}</p>
         </div>
-        <PortfolioPlayer {copy} clip={portalAsset('catalog-video')} poster={portalAsset('catalog-filter-poster')}
-          descriptionId="catalog-description" label={story.catalog.label} caption={story.catalog.caption}
-          duration={story.catalog.duration} />
+        <PortfolioPlayer {copy} {...clip('catalog')} descriptionId="catalog-description"
+          label={story.catalog.label} caption={story.catalog.caption} />
       </section>
 
       <section class="procurement__chapter procurement__decision" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-decision-title">
         <div class="procurement__chapter-copy">
-          <h3 class="ds-title-portfolio" id="portal-decision-title">{story.decision.title}</h3>
+          <h3 class="ds-heading-3xl" id="portal-decision-title">{story.decision.title}</h3>
           <p class="portfolio-prose">{story.decision.text}</p>
         </div>
         <dl class="procurement__options">
@@ -82,38 +83,25 @@ const [onSelect, onConfirm] = story.decision.options;
             <dd>{onConfirm.value}</dd>
           </div>
         </dl>
-        <PortfolioMedia {copy} asset={portalAsset('resolution-selection')} narrow={portalAsset('resolution-selection-narrow')}
-          original={portalAsset('resolution-selection-full')} label={story.decision.proof} alt={story.decision.proofAlt}
-          caption={story.decision.proofCaption} sourceLabel={story.source} unavailable={p.detailUnavailable} />
-        <div class="procurement__player procurement__split">
-          <div class="procurement__resolution-support">
-            <dl class="procurement__sequence" id="specification-sequence">
-              {story.decision.sequence.map(({ term, value }) => (
-                <div><dt>{term}</dt><dd class="portfolio-prose">{value}</dd></div>
-              ))}
-            </dl>
-            <PortfolioMedia {copy} asset={portalAsset('resolution-receipt')} original={portalAsset('resolution-receipt-full')}
-              label={story.decision.receipt} alt={story.decision.receiptAlt} caption={story.decision.receiptCaption} />
-          </div>
-          <PortfolioPlayer {copy} clip={portalAsset('resolution-video')} poster={portalAsset('resolution-parse-poster')}
-            descriptionId="specification-sequence" label={p.video} caption={story.decision.caption}
-            duration={story.decision.duration} />
-        </div>
+        <PortfolioMedia {copy} asset={s10(`pp-line19-${locale}-desktop`)} narrow={s10(`pp-line19-${locale}-mobile`)} viewer
+          label={story.decision.proof} alt={story.decision.proofAlt} caption={story.decision.proofCaption}
+          unavailable={p.detailUnavailable} />
+        <dl class="procurement__sequence" id="specification-sequence">
+          {story.decision.sequence.map(({ term, value }) => (
+            <div><dt>{term}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <PortfolioPlayer {copy} {...clip('resolution')} descriptionId="specification-sequence"
+          label={story.decision.label} caption={story.decision.caption} />
       </section>
 
-      <section class="procurement__chapter procurement__purchase" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">
+      <section class="procurement__chapter" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">
         <div class="procurement__chapter-copy">
-          <h3 class="ds-section-portfolio" id="portal-purchase-title">{story.purchase.title}</h3>
+          <h3 class="ds-heading-3xl" id="portal-purchase-title">{story.purchase.title}</h3>
           <p class="portfolio-prose" id="purchase-description">{story.purchase.text}</p>
         </div>
-        <div class="procurement__split procurement__quote">
-          <PortfolioMedia {copy} asset={portalAsset('purchase-detail-wide') ?? portalAsset('purchase-detail')}
-            narrow={portalAsset('purchase-detail-inline')} narrowUntil="bp-lg" original={portalAsset('purchase-detail')}
-            label={story.purchase.still} alt={story.purchase.alt} caption={story.purchase.stillCaption} />
-          <PortfolioPlayer {copy} clip={portalAsset('purchase-video')} poster={portalAsset('purchase-cart-poster')}
-            descriptionId="purchase-description" label={story.purchase.label} caption={story.purchase.caption}
-            duration={story.purchase.duration} />
-        </div>
+        <PortfolioPlayer {copy} {...clip('purchase')} descriptionId="purchase-description"
+          label={story.purchase.label} caption={story.purchase.caption} />
       </section>
     </section>
 
@@ -122,11 +110,11 @@ const [onSelect, onConfirm] = story.decision.options;
         <h2 class="ds-section-portfolio" id="design-system-title">{story.system.title}</h2>
         <p class="portfolio-prose">{story.system.text}</p>
       </div>
-      <div class="procurement__split procurement__specimens">
-        <PortfolioMedia {copy} asset={portalAsset('catalog-row-wide')} narrow={portalAsset('catalog-action-detail')} narrowUntil="bp-lg" nativeSize
-          original={portalAsset('catalog')} label={story.system.wide} alt={story.system.wideAlt} caption={story.system.wideCaption} />
-        <PortfolioMedia {copy} asset={portalAsset(locale === 'ru' ? 'catalog-row-narrow' : 'catalog-row-decoded')} nativeSize
-          original={catalogNarrow} label={story.system.narrow} alt={story.system.narrowAlt} />
+      <div class="procurement__specimens">
+        <PortfolioMedia {copy} asset={s10(`pp-row-${locale}-wide`)} nativeSize viewer
+          label={story.system.wide} alt={story.system.wideAlt} caption={story.system.wideCaption} />
+        <PortfolioMedia {copy} asset={s10(`pp-row-${locale}-narrow`)} nativeSize
+          label={story.system.narrow} alt={story.system.narrowAlt} />
       </div>
     </section>
     <section class="procurement__outcome procurement__chapter-copy" id="outcome" tabindex="-1" data-portfolio-anchor aria-labelledby="outcome-title">
@@ -148,26 +136,32 @@ const [onSelect, onConfirm] = story.decision.options;
 
 <style>
   .procurement > * + * { margin-block-start: var(--portfolio-section); }
-  .procurement__opening, .procurement__chapter, .procurement__split, .procurement__history {
-    display: grid;
-    gap: var(--space-6) var(--portfolio-lane);
-  }
+  .procurement__opening, .procurement__chapter { display: grid; gap: var(--space-6); }
   .procurement__opening { gap: var(--space-4); }
-  .procurement__jump { justify-self: start; text-decoration: underline; }
-  .procurement__history, .procurement__rework, .procurement__decision, .procurement__purchase,
-  .procurement__system, .procurement__closing {
+  .procurement__history { display: grid; gap: var(--portfolio-rhythm); }
+  .procurement__stage {
+    display: grid;
+    gap: var(--space-4) var(--portfolio-lane);
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);
   }
-  .procurement__chapter-copy > * + *, .procurement__history h2 + p {
-    margin-block-start: var(--space-2);
+  .procurement__stage-copy > * + * { margin-block-start: var(--space-2); }
+  .procurement__step { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+  .procurement__owner-review { display: grid; gap: var(--space-2); }
+  .procurement__owner-flag {
+    justify-self: start;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--portfolio-media-radius);
+    color: var(--text-default);
+    background: var(--portfolio-field);
+    box-shadow: inset 0 0 0 var(--border-width) var(--border-default);
   }
-  .procurement__history section > :global(portfolio-image) { margin-block-start: var(--space-4); }
-  .procurement__period {
-    display: grid;
-    gap: var(--space-2);
-    margin-block-end: var(--space-4);
+  .procurement__rework, .procurement__system, .procurement__closing {
+    border-block-start: var(--border-width) solid var(--border-default);
+    padding-block-start: var(--space-4);
   }
+  .procurement__chapter-copy > * + * { margin-block-start: var(--space-2); }
+  .procurement__period { display: grid; gap: var(--space-2); margin-block-end: var(--space-6); }
   .procurement__chapter + .procurement__chapter { margin-block-start: var(--portfolio-section); }
   .procurement__options {
     display: grid;
@@ -188,16 +182,8 @@ const [onSelect, onConfirm] = story.decision.options;
     margin-block-start: var(--space-1);
     color: var(--text-subtle);
   }
-  .procurement__sequence > div + div { margin-block-start: var(--space-3); }
-  .procurement__resolution-support {
-    display: grid;
-    gap: var(--space-4);
-  }
-  .procurement__resolution-support > :global(portfolio-image),
-  .procurement__quote > :global(portfolio-player),
-  .procurement__specimens > :global(portfolio-image:last-child) {
-    max-inline-size: calc(var(--portfolio-reader) / 2);
-  }
+  .procurement__sequence { display: grid; gap: var(--space-3) var(--portfolio-lane); }
+  .procurement__specimens { display: grid; gap: var(--space-6) var(--portfolio-lane); align-items: start; }
   .procurement__closing {
     display: flex;
     flex-wrap: wrap;
@@ -207,16 +193,16 @@ const [onSelect, onConfirm] = story.decision.options;
   }
   @media (--bp-md) {
     .procurement__opening { gap: var(--space-6); }
-    .procurement__history { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .procurement__history h2 { font-size: var(--size-2xl); }
-    .procurement__split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-    .procurement__split > :global(portfolio-player) { max-inline-size: var(--measure-case); }
-    .procurement__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .procurement__quote, .procurement__specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .procurement__options, .procurement__sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .procurement__sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (--bp-lg) {
-    .procurement__quote, .procurement__specimens {
-      grid-template-columns: minmax(0, var(--portfolio-reader)) minmax(calc(var(--portfolio-reader) / 3), 1fr);
-    }
+    .procurement__stage:has(.procurement__owner-review) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+    /* Public build: the two earlier stages are text only, so they read side by side as one before/after. */
+    .procurement__history:not(:has(.procurement__owner-review)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); }
+    .procurement__chapter-copy { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--portfolio-lane); align-items: baseline; }
+    .procurement__chapter-copy > * + * { margin-block-start: 0; }
+    /* B06: the accepted composition — wide row at reading width, the narrow row beside it. */
+    .procurement__specimens { grid-template-columns: minmax(0, var(--portfolio-reader)) minmax(calc(var(--portfolio-reader) / 3), 1fr); }
   }
 </style>

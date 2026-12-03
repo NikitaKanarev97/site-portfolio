@@ -7,14 +7,21 @@ import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { learnCaseCopy } from '../../copy/cases/learn-8b';
 import media from '../../data/learn-8b-media.json';
+import { stage10Asset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const c = learnCaseCopy(locale);
-const wide = `${locale}-1440` as const;
 const narrow = `${locale}-390` as const;
+// Stage 10: stills and the recording come from one product commit (learn e31fb26), captured at 2×.
+const s10 = (id: string) => stage10Asset(id);
+const still = (scene: string) => ({ asset: s10(`learn-${scene}-${locale}-desktop`), narrow: s10(`learn-${scene}-${locale}-mobile`) });
+const clip = {
+  clip: s10(`learn-complete-${locale}-desktop`), poster: s10(`learn-complete-${locale}-desktop-poster`),
+  narrowClip: s10(`learn-complete-${locale}-mobile`), narrowPoster: s10(`learn-complete-${locale}-mobile-poster`),
+};
 ---
 
 <PortfolioLayout {copy} title={`${c.title} · ${c.question}`} description={c.description}
@@ -26,8 +33,8 @@ const narrow = `${locale}-390` as const;
         <a class="portfolio-link portfolio-link--accent" href="#material">{c.readerLink}<IconArrow direction="down" size="small" /></a>
       </div>
       <div class="learning__first-media">
-        <PortfolioMedia {copy} asset={media.home[wide]} narrow={media.home[narrow]} narrowUntil="bp-lg"
-          label={c.homeLabel} caption={c.homeCaption} alt={c.homeAlt} eager />
+        <div class="learning__cover"><PortfolioMedia {copy} {...still('home')}
+          label={c.homeLabel} caption={c.homeCaption} alt={c.homeAlt} eager /></div>
       </div>
     </div>
 
@@ -37,8 +44,7 @@ const narrow = `${locale}-390` as const;
         <p class="portfolio-prose">{c.readerBody}</p>
       </header>
       <div>
-        <PortfolioMedia {copy} asset={media.reader[wide]} narrow={media.reader[narrow]} narrowUntil="bp-lg"
-          label={c.readerLabel} alt={c.readerAlt} />
+        <PortfolioMedia {copy} {...still('reader')} viewer label={c.readerLabel} alt={c.readerAlt} />
       </div>
     </section>
 
@@ -48,20 +54,10 @@ const narrow = `${locale}-390` as const;
         <p class="portfolio-prose">{c.programBody}</p>
       </header>
       <div>
-        <PortfolioMedia {copy} asset={media.program[wide]} narrow={media.program[narrow]} narrowUntil="bp-lg"
-          label={c.programLabel} alt={c.programAlt} />
+        <PortfolioMedia {copy} {...still('program')} viewer label={c.programLabel} alt={c.programAlt} />
       </div>
       <div class="learning__motion" id="completion">
-        {[wide, narrow].map((key) => {
-          const clip = media.video[key];
-          return (
-            <div class:list={['learning__player', key === narrow ? 'learning__player--narrow' : 'learning__player--wide']}
-              style={`--portfolio-media-ratio:${clip.width}/${clip.height};--learn-clip-width:${clip.width}px`}>
-              <PortfolioPlayer {copy} {clip} poster={media.poster[key]} label={c.clipLabel}
-                caption={c.clipCaption} duration="0:12" />
-            </div>
-          );
-        })}
+        <PortfolioPlayer {copy} {...clip} label={c.clipLabel} caption={c.clipCaption} />
       </div>
       <details class="learning__comparison">
         <summary class="portfolio-link portfolio-link--accent">{c.comparison}</summary>
@@ -100,8 +96,7 @@ const narrow = `${locale}-390` as const;
   .learning__chapter + .learning__chapter { margin-block-start: var(--portfolio-rhythm); border-block-start: var(--border-width) solid var(--border-default); }
   .learning__text > * + * { margin-block-start: var(--space-3); }
   .learning__motion { inline-size: min(100%, var(--portfolio-reader)); margin-inline: auto; }
-  .learning__player--wide { display: none; }
-  .learning__player--narrow { max-inline-size: var(--learn-clip-width); margin-inline: auto; }
+  .learning__cover :global(.portfolio-image__frame) { background: #172c4b; }
   .learning__comparison { border-block: var(--border-width) solid var(--border-default); }
   .learning__comparison summary { display: list-item; inline-size: fit-content; padding-block: var(--space-3); cursor: pointer; }
   .learning__comparison summary::marker { color: currentColor; }
@@ -120,7 +115,5 @@ const narrow = `${locale}-390` as const;
     .learning__intro { grid-column: span 5; padding-inline-end: var(--space-4); }
     .learning__intro > :global(header) { padding-block-start: 0; }
     .learning__first-media { grid-column: span 7; margin-block-start: var(--space-12); min-inline-size: 0; }
-    .learning__player--wide { display: block; }
-    .learning__player--narrow { display: none; }
   }
 </style>

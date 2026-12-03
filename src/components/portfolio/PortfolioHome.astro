@@ -1,21 +1,38 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
-import PortfolioMedia from './PortfolioMedia.astro';
 import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
-import { portalReviewAsset, reviewAsset } from '../../lib/portfolio-review';
+import { stage10Asset } from '../../lib/portfolio-review';
+import { token } from '../../lib/tokens';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const { site, portal, learn } = copy;
-const catalog = portalReviewAsset('catalog', locale);
-const catalogMobile = portalReviewAsset(locale === 'ru' ? 'catalog-mobile' : 'portal-catalog-mobile', locale);
-const learnHome = reviewAsset(`learn-home-${locale}`);
-const learnMobile = reviewAsset(`learn-home-mobile-${locale}`);
 const cv = site.contact.links.find(link => !link.external);
+const agent = agentCaseCopy[locale];
+// Stage 10 (H01/H02): three covers from one system. Each cover sits on the product's own background colour,
+// so `contain` never shows a seam; the flagship is wider, the other two share one ratio.
+const cases = [
+  {
+    id: 'portal', flagship: true, href: portal.href, title: portal.title, meta: portal.meta, text: portal.intro,
+    cover: stage10Asset(`pp-cover-${locale}-desktop`), narrow: stage10Asset(`pp-cover-${locale}-mobile`),
+    alt: portal.catalogAlt, field: '#f6f5f1',
+  },
+  {
+    id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, text: agent.supporting,
+    cover: stage10Asset(`ao-cover-${locale}`), narrow: stage10Asset(`ao-cover-${locale}-mobile`),
+    alt: agent.queueAlt, field: '#f5f6f8',
+  },
+  {
+    id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, text: learn.intro,
+    cover: stage10Asset(`learn-home-${locale}-desktop`), narrow: stage10Asset(`learn-home-${locale}-mobile`),
+    alt: learn.homeAlt, field: '#172c4b',
+  },
+];
+const [flagship, ...more] = cases;
 ---
 <PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'}>
   <section class="portfolio-width portfolio-intro" aria-labelledby="portfolio-intro-title">
@@ -30,36 +47,52 @@ const cv = site.contact.links.find(link => !link.external);
     </div>
   </section>
   <section class="portfolio-width portfolio-work" id="work" tabindex="-1" data-portfolio-anchor aria-labelledby="portfolio-work-heading">
-    <div class="portfolio-work__heading">
-      <div>
-        <p class="portfolio-work__label ds-body-sm">{copy.work}</p>
-        <h2 class="ds-section-portfolio" id="portfolio-work-heading">{portal.title}</h2>
-        <p class="portfolio-prose portfolio-muted">{portal.intro}</p>
-      </div>
-      <a class="portfolio-link portfolio-link--accent" data-flagship-link href={portal.href}>{portal.cta}<IconArrow /></a>
-    </div>
-    <PortfolioMedia {copy} asset={catalog} narrow={catalogMobile} label={portal.catalog} alt={portal.catalogAlt}
-      sourceLabel={portal.source} unavailable={portal.localeUnavailable} eager />
-  </section>
-  <section class="portfolio-width portfolio-support" aria-labelledby="portfolio-support-heading">
-    <h2 id="portfolio-support-heading" class="ds-heading-2xl">{copy.more}</h2>
-    <ul role="list">
-      <li class="portfolio-support__row">
-        <div>
-          <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>{agentCaseCopy[locale].title}<IconArrow size="small" /></a></h3>
-          <p class="portfolio-prose portfolio-muted">{agentCaseCopy[locale].supporting}</p>
-        </div>
-      </li>
-      <li class="portfolio-support__row">
-        <div>
-          <h3 class="ds-heading-2xl"><a class="portfolio-link portfolio-link--accent" href={learn.href}>{learn.title}<IconArrow size="small" /></a></h3>
-          <p class="portfolio-prose portfolio-muted">{learn.intro}</p>
-        </div>
-        {learnHome && <PortfolioMedia {copy} asset={learnHome} narrow={learnMobile} label={learn.homeLabel} alt={learn.homeAlt} />}
-      </li>
+    <h2 class="portfolio-work__label ds-body-sm" id="portfolio-work-heading">{copy.work}</h2>
+    <ul class="case-grid" role="list">
+      {[flagship, ...more].map(item => (
+        <li class:list={['case-card', item.flagship && 'case-card--flagship']} data-case-card style={`--case-field:${item.field}`}>
+          <div class="case-card__text">
+            <p class="case-card__meta ds-body-sm">{item.meta}</p>
+            <h3 class:list={[item.flagship ? 'ds-section-portfolio' : 'ds-heading-2xl', 'case-card__title']}>
+              <a class="case-card__link" href={item.href} data-case-link>{item.title}</a>
+            </h3>
+            <p class="portfolio-prose portfolio-muted case-card__lead">{item.text}</p>
+            <span class="case-card__cue" aria-hidden="true">{copy.readCase}<IconArrow size="small" /></span>
+          </div>
+          {item.cover && (
+            <div class="case-card__cover">
+              <picture>
+                {item.narrow && <source media={'(width < ' + token('bp-md') + ')'} srcset={item.narrow.src} width={item.narrow.width} height={item.narrow.height} />}
+                <img src={item.cover.src} width={item.cover.width} height={item.cover.height} alt={item.alt}
+                  loading={item.flagship ? 'eager' : 'lazy'} fetchpriority={item.flagship ? 'high' : 'auto'} decoding="async" />
+              </picture>
+            </div>
+          )}
+        </li>
+      ))}
     </ul>
   </section>
 </PortfolioLayout>
+
+<script>
+  // The heading link is the one real link of a card. A click anywhere else on the card follows it,
+  // unless the reader is selecting text or used another control. Modified and middle clicks open a new tab.
+  const cards = document.querySelectorAll<HTMLElement>('[data-case-card]');
+  for (const card of cards) {
+    const link = card.querySelector<HTMLAnchorElement>('[data-case-link]')!;
+    let down = 0;
+    card.addEventListener('pointerdown', () => { down = Date.now(); });
+    const follow = (event: MouseEvent, newTab: boolean) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a, button, input, select, textarea')) return;
+      if (String(getSelection()) && Date.now() - down > 200) return;
+      if (newTab) window.open(link.href, '_blank', 'noopener');
+      else link.click();
+    };
+    card.addEventListener('click', event => follow(event, event.ctrlKey || event.metaKey || event.shiftKey));
+    card.addEventListener('auxclick', event => { if (event.button === 1) follow(event, true); });
+  }
+</script>
 
 <style>
   .portfolio-intro { padding-block-start: var(--portfolio-lane); }
@@ -81,28 +114,73 @@ const cv = site.contact.links.find(link => !link.external);
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);
   }
-  .portfolio-work__heading {
+  .portfolio-work__label { color: var(--text-subtle); font-weight: var(--weight-regular); }
+  .case-grid {
     display: grid;
-    align-items: end;
-    gap: var(--space-2) var(--portfolio-lane);
+    gap: var(--space-4);
+    margin-block-start: var(--space-3);
   }
-  .portfolio-work__label { color: var(--text-subtle); margin-block-end: var(--space-2); }
-  .portfolio-work__heading p:last-child { margin-block-start: var(--space-2); }
-  .portfolio-work__heading > a { justify-self: start; }
-  .portfolio-work__heading + :global(*) { margin-block-start: var(--space-3); }
-  .portfolio-support ul { margin-block-start: var(--space-3); }
-  .portfolio-support__row {
+  .case-card {
+    position: relative;
     display: grid;
-    align-items: start;
-    gap: var(--space-4) var(--portfolio-lane);
-    padding-block: var(--space-4);
-    border-block-start: var(--border-width) solid var(--border-default);
+    gap: var(--space-4);
+    padding: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    border-radius: var(--portfolio-media-radius);
+    cursor: pointer;
+    transition: background-color var(--duration-instant) ease-out;
   }
-  .portfolio-support__row p { margin-block-start: var(--space-1); }
+  .case-card__text { display: grid; align-content: start; gap: var(--space-2); }
+  .case-card__meta { color: var(--text-subtle); }
+  .case-card__link { color: inherit; text-decoration: none; }
+  .case-card__link:focus-visible { outline: none; }
+  .case-card:has(.case-card__link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring, var(--text-link)); outline-offset: 2px; }
+  .case-card__cue {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    min-block-size: var(--portfolio-touch);
+    color: var(--text-link);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+    text-decoration-thickness: var(--rule-width);
+  }
+  .case-card__cue :global(svg) { transition: transform var(--duration-instant) ease-out; }
+  .case-card__cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: var(--portfolio-media-radius);
+    box-shadow: 0 0 0 var(--border-width) var(--border-default);
+    background: var(--case-field);
+  }
+  .case-card__cover picture, .case-card__cover img { display: block; inline-size: 100%; block-size: 100%; }
+  .case-card__cover img { object-fit: contain; transition: transform var(--duration-fast) ease-out; }
+  .case-card--flagship .case-card__cover { aspect-ratio: auto; }
+  .case-card--flagship .case-card__cover img { block-size: auto; }
+  @media (--can-hover) {
+    .case-card:hover { background: var(--portfolio-field); }
+    .case-card:hover .case-card__title { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: var(--rule-width); }
+    .case-card:hover .case-card__cue :global(svg) { transform: translateX(3px); }
+  }
+  .case-card:active { background: var(--portfolio-field); }
+  .case-card:active .case-card__cover img { transform: scale(0.995); }
+  @media (--below-bp-md) {
+    .case-card__cover { aspect-ratio: auto; }
+    .case-card__cover img { block-size: auto; }
+  }
   @media (--bp-md) {
-    .portfolio-intro__details, .portfolio-work__heading { grid-template-columns: 1fr auto; }
+    .portfolio-intro__details { grid-template-columns: 1fr auto; }
     .portfolio-work { padding-block-start: var(--space-6); }
-    .portfolio-work__heading + :global(*) { margin-block-start: var(--space-6); }
-    .portfolio-support__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); row-gap: var(--space-8); }
+    .case-card--flagship { grid-column: 1 / -1; }
+    /* Cards in one row share a height: text on top, covers aligned on one line at the bottom. */
+    .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-card, .case-card__cover img, .case-card__cue :global(svg) { transition: none; }
   }
 </style>
