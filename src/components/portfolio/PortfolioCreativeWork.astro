@@ -75,9 +75,13 @@ const work = creativeWork(copy.locale);
     inset: 0;
     block-size: 100%;
     background: var(--portfolio-field);
-    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
-  .creative-work :global([data-playing] video) { visibility: visible; }
+  .creative-work :global([data-playing] video) {
+    opacity: 1;
+    pointer-events: auto;
+  }
   .creative-work :global(.portfolio-player__bar) {
     grid-area: 2 / 1;
     padding: 0;

@@ -44,7 +44,7 @@ const split = variants.length > 1;
                   {narrowPoster && <source media={narrowMedia} srcset={narrowPoster.src} width={narrowPoster.width} height={narrowPoster.height} />}
                   <img src={poster.src} alt="" width={poster.width} height={poster.height} loading="lazy" decoding="async" />
                 </picture>
-                <video aria-label={label} aria-describedby={descriptionId} muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>
+                <video aria-label={label} aria-describedby={descriptionId} aria-hidden="true" muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>
               </div>
             ) : <video aria-label={label} aria-describedby={descriptionId} poster={poster.src} muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>}
             {/* C01: the launch control is its own row under the picture, so it never covers product data at any width. */}
@@ -105,7 +105,10 @@ const split = variants.length > 1;
           video.removeAttribute('src');
           video.load();
         }
-        delete this.dataset.playing;
+        if (group) {
+          delete this.dataset.playing;
+          video.setAttribute('aria-hidden', 'true');
+        }
         video.controls = false;
         video.tabIndex = -1;
         if (announceError) error.textContent = this.dataset.error!;
@@ -134,21 +137,13 @@ const split = variants.length > 1;
           return;
         }
         if (attempt !== current) return;
-        if (group) this.dataset.playing = '';
+        if (group) {
+          this.dataset.playing = '';
+          video.removeAttribute('aria-hidden');
+        }
         video.controls = true;
         video.tabIndex = 0;
-        if (document.activeElement === status) {
-          if (group) {
-            // The creative frame starts hidden. Let the browser render it before moving focus.
-            requestAnimationFrame(() => {
-              if (attempt === current && document.activeElement === status && getComputedStyle(video).visibility === 'visible') {
-                video.focus({ preventScroll: true });
-              }
-            });
-          } else {
-            video.focus({ preventScroll: true });
-          }
-        }
+        if (document.activeElement === status) video.focus({ preventScroll: true });
         status.textContent = '';
         error.textContent = '';
       }, { signal });
