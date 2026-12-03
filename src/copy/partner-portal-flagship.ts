@@ -23,36 +23,90 @@ export function partnerPortalFlagship(locale: Locale) {
           'In my 2024 review, I found that buyers had to identify equipment by text and scan a separate column for each warehouse. The product names and warehouse columns gave buyers separate places to look for one purchasing decision.',
           'В разборе 2024 года я заметил, что товары приходилось различать по тексту, а остатки искать в отдельных колонках складов. Информация о товаре и его наличии была разбросана по таблице.',
         ),
-        image: 'history-l1-catalog',
-        imageLabel: t('Catalog before the redesign', 'Каталог до редизайна'),
-        imageCaption: t('Original Russian interface · captured Nov 1, 2024.', 'Кадр от 01.11.2024.'),
-        imageAlt: t('The earlier catalog: a dense table with a quantity stepper first and a column for every warehouse.', 'Прежний каталог: плотная таблица, счётчик количества в начале строки и отдельная колонка для каждого склада.'),
       },
       {
         id: 'process',
         step: t('2 · Commercial redesign · in production since 2025', '2 · Коммерческий редизайн · в проде с 2025'),
         title: t('How I redesigned it', 'Как я делал редизайн'),
         text: t(
-          'I designed most of the dealer portal. I worked through wireframes and alternatives with the frontend and backend developers. We had to preserve existing functions and justify and agree on changes. I explored five stock layouts, including warehouse columns and a single column with details in a side panel or popover. In the shipped version, catalog rows gained a thumbnail and a clear action: add to cart or request a stock alert. Stock moved to one availability column with a separate warehouse setting, and order tracking gained named steps. Comparing technical characteristics still meant opening individual product pages.',
-          'Я спроектировал большую часть дилерского кабинета. С фронтенд- и бэкенд-разработчиками мы обсуждали черновые схемы и варианты интерфейса. Действующие функции нужно было сохранить, а изменения обосновать и согласовать. Я рассмотрел пять способов показать остатки, включая колонки по складам, боковую панель и всплывающее окно. В вышедшей версии у товаров в каталоге появились фото и явное действие: добавить в корзину или подписаться на уведомление. Остатки свели в одну колонку, настройку складов вынесли отдельно, а у этапов заказа появились названия. Для сравнения характеристик всё ещё приходилось открывать карточки.',
+          'I designed most of the dealer portal. I worked through wireframes and alternatives with the frontend and backend developers. Existing functions had to stay, and every change had to be argued and agreed. Order tracking gained named steps. Comparing technical characteristics still meant opening individual product pages.',
+          'Я спроектировал большую часть дилерского кабинета. С фронтенд- и бэкенд-разработчиками мы обсуждали черновые схемы и варианты интерфейса. Действующие функции нужно было сохранить, а каждое изменение обосновать и согласовать. У этапов заказа появились названия. Для сравнения характеристик всё ещё приходилось открывать карточки.',
         ),
-        image: 'history-l2-catalog',
-        imageLabel: t('Catalog in production', 'Каталог в проде'),
-        imageCaption: t('Original Russian interface · captured Nov 18, 2026 · account data hidden.', 'Кадр от 18.11.2026 · данные учётной записи скрыты.'),
-        imageAlt: t('The shipped catalog: product rows with a thumbnail, one availability column and a warehouse setting above it.', 'Вышедший каталог: строки товаров с фото, одна колонка «Доступно» и настройка складов над ней.'),
+        // C04: two documented decisions. Sources: Figma СХЕМЫ 9390:32888 (F-S1, purchase rules are DSSL business rules),
+        // АРХИВ 9716:55239 (F-C3, five stock layouts). Why one stock column shipped is not documented, so it is not claimed.
+        decisions: [
+          {
+            term: t('The row action follows the purchase rule', 'Действие в строке следует правилу покупки'),
+            value: t(
+              'Before, every row started with the same quantity stepper. Contract-only, project and out-of-stock items looked alike. I made the row action follow DSSL’s purchase rules: Add to cart, Request, Contract or Notify me. A buyer sees what can be done with an item from the catalog.',
+              'Раньше каждая строка начиналась с одинакового счётчика количества, и товары по договору, проектные и закончившиеся выглядели одинаково. Я связал кнопку строки с правилами покупки DSSL: «В корзину», «Запрос», «Договор» или «Уведомить». Закупщик видит, что можно сделать с товаром, ещё в каталоге.',
+            ),
+          },
+          {
+            term: t('Five ways to show stock', 'Пять способов показать остатки'),
+            value: t(
+              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version has one Available column and a separate warehouse setting. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
+              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: колонки складов с прокруткой, основной склад и региональные, одну колонку с деталями в боковой панели или всплывающем окне. В прод ушли одна колонка «Доступно» и отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
+            ),
+          },
+        ],
       },
     ],
+    // Stage 10.4.1 (B02 addendum): three generations side by side. Rendered only when the owner-review frames
+    // exist (STAGE10_OWNER_REVIEW=1); the public build keeps stages 1–2 as text. Sources: pages-default (2024 originals),
+    // Figma DSSL-b2b-V2 production pages (owner confirmed 03.12.2026 that this design shipped), 2026 rework 9d031b4e.
+    generations: {
+      title: t('Three generations of the same task', 'Три поколения одной задачи'),
+      text: t(
+        'The same two buying tasks in the original portal, in my shipped redesign and in the 2026 rework.',
+        'Две одинаковые задачи закупщика: в исходном кабинете, в моём редизайне, который ушёл в прод, и в переработке 2026 года.',
+      ),
+      eras: [t('2024 · before me', '2024 · до меня'), t('2025 · my redesign, shipped', '2025 · мой редизайн, в проде'), t('2026 · rework, synthetic data', '2026 · переработка, синтетика')],
+      rows: [
+        {
+          id: 'row',
+          title: t('A catalog row: from warehouse columns to a buying decision', 'Строка каталога: от колонок складов к решению о покупке'),
+          images: ['history-l1-catalog', 'history-l2-catalog', 'cover'],
+          notes: [
+            t('Every row starts with a quantity stepper. No photos. Stock is spread over five warehouse columns.', 'Каждая строка начинается со счётчика количества. Фото нет. Остатки разнесены по пяти колонкам складов.'),
+            t('The row action follows the purchase rule: Add to cart, Request, Contract or Notify me. One Available column with a warehouse setting. Tags mark project, promo and new items; a sold-out item offers alternatives.', 'Действие строки следует правилу покупки: «В корзину», «Запрос», «Договор» или «Уведомить». Одна колонка «Доступно» и настройка складов. Теги отмечают проектные, акционные и новые товары, у закончившегося есть аналоги.'),
+            t('The specs that differ sit in the row, the warehouse sits next to the stock, and quantity stays next to Add to cart.', 'Отличающиеся характеристики стоят в строке, склад — рядом с остатком, количество — рядом с «В корзину».'),
+          ],
+          alts: [
+            t('Original catalog list: a quantity stepper first, section, name, prices and five warehouse stock columns, no product photos.', 'Исходный каталог списком: счётчик количества первым, раздел, название, цены и пять колонок остатков по складам, без фото.'),
+            t('Shipped catalog design: row buttons Add to cart, Request, Contract and Notify me, product photos, status tags, one Available column, and alternatives under a sold-out item.', 'Вышедший дизайн каталога: кнопки строк «В корзину», «Запрос», «Договор», «Уведомить», фото, теги статуса, одна колонка «Доступно» и аналоги под закончившимся товаром.'),
+            t('2026 catalog: camera rows with resolution, lens and protection class, stock with its warehouse, and a quantity stepper next to Add to cart.', 'Каталог 2026 года: строки камер с разрешением, объективом и классом защиты, остаток со складом и счётчик рядом с «В корзину».'),
+          ],
+        },
+        {
+          id: 'replace',
+          title: t('Replacing an item: from one AI hint to the buyer’s choice', 'Замена позиции: от одной подсказки ИИ к выбору закупщика'),
+          images: ['history-l1-cart', 'history-l2-cart', 'resolution'],
+          notes: [
+            t('The cart offers one “best alternative” from an AI assistant that “is still learning and may make mistakes”, with a Replace button.', 'Корзина предлагает одну «лучшую альтернативу» от ИИ-помощника, который «пока только учится и может допускать ошибки», и кнопку «Заменить».'),
+            t('Several alternatives, each with its reason (better resolution, better sensitivity). A compatibility warning about the cabinet. Equipment and software are split into separate tabs, and a removed line can be restored.', 'Несколько аналогов, у каждого своя причина: «Лучше разрешение», «Лучше чувствительность». Предупреждение о совместимости со шкафом. Оборудование и ПО разнесены по вкладкам, удалённую строку можно восстановить.'),
+            t('Candidates for a specification line are compared on the attribute that differs. The buyer selects one and confirms with Apply.', 'Кандидаты для строки спецификации сравниваются по отличающемуся признаку. Закупщик выбирает модель и подтверждает «Применить».'),
+          ],
+          alts: [
+            t('Original cart: items with a “best alternative” hint, an AI assistant disclaimer and a Replace button.', 'Исходная корзина: позиции с подсказкой «Лучшая альтернатива», оговоркой ИИ-помощника и кнопкой «Заменить».'),
+            t('Shipped cart design: Equipment and software tabs, a restorable removed line, alternatives with reasons and Replace buttons, and a cabinet compatibility warning.', 'Вышедший дизайн корзины: вкладки оборудования и ПО, удалённая строка с «Восстановить», аналоги с причиной и кнопкой «Заменить», предупреждение о совместимости со шкафом.'),
+            t('2026 specification review: two recorders for line 19, KX-7608NXI-K2 with object detection selected and Apply to line 19 enabled.', 'Проверка спецификации 2026 года: два регистратора для строки 19, выбран KX-7608NXI-K2 с распознаванием, «Применить к строке 19» активно.'),
+          ],
+        },
+      ],
+      source: t('2024 frames: original Russian interface, captured Nov 1, 2024. 2025: production design in Figma (DSSL-b2b-V2). 2026: the rework on synthetic data.', '2024 — кадры исходного кабинета от 01.11.2024. 2025 — production-дизайн в Figma (DSSL-b2b-V2). 2026 — переработка на синтетических данных.'),
+    },
     ownerReview: t('Local owner review only · not cleared for publication', 'Только локальный просмотр владельца · публикация не разрешена'),
     reworkStep: t('3 · 2026 rework · synthetic data', '3 · Переработка 2026 · синтетические данные'),
     rework: t("How I’d push it today", 'Как я развил бы решение сегодня'),
     catalog: {
       title: t('Compare and buy from the catalog row', 'Сравнить и выбрать товар в строке каталога'),
       text: t(
-        'I put resolution, lens type, stock and quantity in the same row. The 4 MP filter narrows eight cameras to five. The buyer adds two units from the row and sees an immediate confirmation, with the quantity still visible.',
-        'Я собрал разрешение, тип объектива, остаток и количество в одной строке. Фильтр «4 Мп» оставляет пять камер из восьми. Закупщик добавляет две единицы из строки и тут же видит подтверждение и добавленное количество.',
+        'In the 2025 catalog, a row showed the name, code, prices and stock, but no specs. In 2026 I put resolution, lens type, stock and quantity in the same row. The 4 MP filter narrows eight cameras to five. The buyer adds two units from the row and sees an immediate confirmation, with the quantity still visible.',
+        'В каталоге 2025 года строка показывала название, код, цены и остаток, но не характеристики. В 2026 году я собрал разрешение, тип объектива, остаток и количество в одной строке. Фильтр «4 Мп» оставляет пять камер из восьми. Закупщик добавляет две единицы из строки и тут же видит подтверждение и добавленное количество.',
       ),
       label: t('Catalog interaction', 'Работа с каталогом'),
-      caption: t('Filter by 4 MP, set two units and add them from the row.', 'Фильтр «4 Мп», две единицы и добавление прямо из строки.'),
+      caption: t('Starts on all eight cameras: filter by 4 MP, set two units and add them from the row.', 'Начало — все восемь камер. Фильтр «4 Мп», две единицы и добавление прямо из строки.'),
     },
     decision: {
       title: t('Let the buyer confirm the replacement', 'Закупщик подтверждает замену'),
@@ -65,11 +119,8 @@ export function partnerPortalFlagship(locale: Locale) {
         { term: t('Apply on selection', 'Применить при выборе'), value: t('One action. Choosing a model immediately replaces the original line.', 'Одно действие. Выбор модели сразу заменяет исходную позицию.') },
         { term: t('Select, then Apply', 'Выбрать и нажать «Применить»'), value: t('One extra click gives the buyer a chance to check the model before replacing the line.', 'Ещё одно нажатие даёт закупщику время сверить модель перед заменой.') },
       ],
-      proof: t('Line 19 · two units', 'Строка 19 · две единицы'),
-      proofAlt: t('Two recorders side by side. KX-7608NXI-K2, with object detection on every channel, is selected over KX-7608NI-K2 without object detection. Apply to line 19 is enabled.', 'Два регистратора рядом. Выбран KX-7608NXI-K2 с распознаванием на всех каналах. У KX-7608NI-K2 распознавания нет. Кнопка «Применить к строке 19» активна.'),
-      proofCaption: t('KX-7608NXI-K2 selected, Apply is enabled and the line still shows two units.', 'KX-7608NXI-K2 выбран, «Применить» активно, в строке по-прежнему две единицы.'),
       label: t('Specification resolution', 'Замена в спецификации'),
-      caption: t('Review line 19, choose the recorder with object detection, apply it and take all four lines to the cart.', 'Проверка строки 19, выбор регистратора с распознаванием, «Применить» и перенос всех четырёх строк в корзину.'),
+      caption: t('On the poster, KX-7608NXI-K2 is selected and Apply is enabled; line 19 still shows two units. The recording goes from the review table to the cart with all four lines.', 'На постере выбран KX-7608NXI-K2 и активно «Применить», в строке 19 по-прежнему две единицы. Запись идёт от таблицы проверки до корзины со всеми четырьмя строками.'),
       sequence: [
         { term: t('Parse', 'Разбор'), value: t('The file has four lines. Three match exactly and line 19 needs review.', 'В файле четыре строки. Три совпали точно, строку 19 нужно проверить.') },
         { term: t('Confirm', 'Подтверждение'), value: t('The buyer selects the recorder with object detection and clicks Apply. The receipt confirms all four lines.', 'Закупщик выбирает регистратор с распознаванием и нажимает «Применить». Сводка подтверждает все четыре строки.') },

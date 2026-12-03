@@ -731,3 +731,5 @@ Stage 5.1 · PortfolioMedia can separate the inline source crop from the full na
 The existing picture may select its native detail through the medium or large DS breakpoint. The default stays medium. The large breakpoint is used for the procurement Details and desktop row detail at tablet widths. Viewer originals remain separate from inline crops.
 
 Set `viewer={false}` to omit the full-size link and dialog, and `nativeSize` to cap the inline frame at the selected source's pixel width.
+
+Stage 10.4.1 · PortfolioPlayer moves its start action into a bar directly under the poster, inside the frame, so the poster stays fully visible. The action is a 44px-high pill with the play glyph, label and duration, reachable by keyboard. A pointer click on the poster also starts playback. After start the bar hides and native controls take over. Partner Portal can show an owner-only three-generation comparison through PortfolioMedia; the public build omits it. See `../audit/stage-10-4-1-targeted-closure/REPORT.md`.

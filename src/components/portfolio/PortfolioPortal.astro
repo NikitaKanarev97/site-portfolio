@@ -22,8 +22,16 @@ const clip = (scene: string) => ({
   clip: s10(`pp-${scene}-${locale}-desktop`), poster: s10(`pp-${scene}-${locale}-desktop-poster`),
   narrowClip: s10(`pp-${scene}-${locale}-mobile`), narrowPoster: s10(`pp-${scene}-${locale}-mobile-poster`),
 });
-// B02: historical frames exist only in a local owner-review build (STAGE10_OWNER_REVIEW=1); the public build has none.
-const history = story.stages.map(stage => ({ ...stage, asset: reviewAsset(stage.image) }));
+const history = story.stages;
+// B02: historical frames exist only in a local owner-review build (STAGE10_OWNER_REVIEW=1); the public build has none,
+// so the three-generation comparison renders only when every historical frame is present.
+const g = story.generations;
+const era3 = (kind: string) => kind === 'cover' ? s10(`pp-cover-${locale}-desktop`) : s10(`pp-resolution-${locale}-desktop-poster`);
+const generations = g.rows.map(row => ({
+  ...row,
+  assets: row.images.map((id, i) => i < 2 ? reviewAsset(id) : era3(id)),
+}));
+const showGenerations = generations.every(row => row.assets.every(Boolean));
 const [onSelect, onConfirm] = story.decision.options;
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
@@ -36,22 +44,45 @@ const [onSelect, onConfirm] = story.decision.options;
     </section>
 
     <div class="procurement__history">
-      {history.map(({ id, step, title, text, asset, imageLabel, imageCaption, imageAlt }) => (
+      {history.map(({ id, step, title, text, decisions }) => (
         <section id={id} tabindex="-1" data-portfolio-anchor aria-labelledby={id + '-title'} class="procurement__stage">
           <div class="procurement__stage-copy">
             <p class="procurement__step ds-body-sm">{step}</p>
             <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
             <p class="portfolio-prose">{text}</p>
+            {decisions && (
+              <dl class="procurement__why">
+                {decisions.map(({ term, value }) => <div><dt>{term}</dt><dd>{value}</dd></div>)}
+              </dl>
+            )}
           </div>
-          {asset && (
-            <div class="procurement__owner-review">
-              <p class="procurement__owner-flag ds-body-sm">{story.ownerReview}</p>
-              <PortfolioMedia {copy} {asset} viewer label={imageLabel} caption={imageCaption} alt={imageAlt} />
-            </div>
-          )}
         </section>
       ))}
     </div>
+
+    {showGenerations && (
+      <section class="procurement__generations" id="generations" tabindex="-1" data-portfolio-anchor aria-labelledby="generations-title">
+        <p class="procurement__owner-flag ds-body-sm">{story.ownerReview}</p>
+        <div class="procurement__chapter-copy">
+          <h2 class="ds-section-portfolio" id="generations-title">{g.title}</h2>
+          <p class="portfolio-prose">{g.text}</p>
+        </div>
+        {generations.map(row => (
+          <div class="procurement__gen">
+            <h3 class="ds-heading-3xl" id={`gen-${row.id}`}>{row.title}</h3>
+            <ol class="procurement__gen-grid" style={`--gen-cols:${row.assets.map(a => `${(a!.width / a!.height).toFixed(3)}fr`).join(' ')}`}>
+              {row.assets.map((asset, i) => (
+                <li>
+                  <PortfolioMedia {copy} {asset} viewer label={g.eras[i]} caption={row.notes[i]}
+                    alt={row.alts[i]} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        <p class="ds-body-sm portfolio-muted">{g.source}</p>
+      </section>
+    )}
 
     <section class="procurement__rework" id="rework" tabindex="-1" data-portfolio-anchor aria-labelledby="rework-title">
       <header class="procurement__period">
@@ -83,9 +114,6 @@ const [onSelect, onConfirm] = story.decision.options;
             <dd>{onConfirm.value}</dd>
           </div>
         </dl>
-        <PortfolioMedia {copy} asset={s10(`pp-line19-${locale}-desktop`)} narrow={s10(`pp-line19-${locale}-mobile`)} viewer
-          label={story.decision.proof} alt={story.decision.proofAlt} caption={story.decision.proofCaption}
-          unavailable={p.detailUnavailable} />
         <dl class="procurement__sequence" id="specification-sequence">
           {story.decision.sequence.map(({ term, value }) => (
             <div><dt>{term}</dt><dd>{value}</dd></div>
@@ -147,8 +175,11 @@ const [onSelect, onConfirm] = story.decision.options;
   }
   .procurement__stage-copy > * + * { margin-block-start: var(--space-2); }
   .procurement__step { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-  .procurement__owner-review { display: grid; gap: var(--space-2); }
-  .procurement__owner-flag {
+  /* B02 addendum: owner-only comparison. Frames in a row share one height (columns sized by aspect ratio). */
+  .procurement__generations { display: grid; gap: var(--space-6); border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-4); }
+  .procurement__gen { display: grid; gap: var(--space-4); }
+  .procurement__gen-grid { display: grid; gap: var(--space-6) var(--space-4); list-style: none; padding: 0; margin: 0; }
+  .procurement__generations .procurement__owner-flag {
     justify-self: start;
     padding: var(--space-1) var(--space-2);
     border-radius: var(--portfolio-media-radius);
@@ -172,7 +203,11 @@ const [onSelect, onConfirm] = story.decision.options;
     padding-block-start: var(--space-2);
   }
   .procurement__options .procurement__chosen { border-color: var(--text-link); }
-  .procurement__options dt, .procurement__sequence dt { font-weight: var(--weight-semibold); }
+  .procurement__options dt, .procurement__sequence dt, .procurement__why dt { font-weight: var(--weight-semibold); }
+  /* C04: documented decisions of the shipped redesign, one short paragraph each. */
+  .procurement__why { display: grid; gap: var(--space-4) var(--portfolio-lane); margin-block-start: var(--space-4); max-inline-size: var(--portfolio-prose); }
+  .procurement__why > div { border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-2); }
+  .procurement__why dd { margin-block-start: var(--space-1); color: var(--text-subtle); }
   .procurement__options dt span {
     display: block;
     font-weight: var(--weight-medium);
@@ -197,9 +232,9 @@ const [onSelect, onConfirm] = story.decision.options;
     .procurement__sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (--bp-lg) {
-    .procurement__stage:has(.procurement__owner-review) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-    /* Public build: the two earlier stages are text only, so they read side by side as one before/after. */
-    .procurement__history:not(:has(.procurement__owner-review)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); }
+    /* The two earlier stages are text, side by side as one before/after. */
+    .procurement__history { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); }
+    .procurement__gen-grid { grid-template-columns: var(--gen-cols); align-items: start; }
     .procurement__chapter-copy { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--portfolio-lane); align-items: baseline; }
     .procurement__chapter-copy > * + * { margin-block-start: 0; }
     /* B06: the accepted composition — wide row at reading width, the narrow row beside it. */

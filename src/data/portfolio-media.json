@@ -1,402 +1,42 @@
 {
   "bundle": {
-    "bytes": 41021448,
-    "sha256": "7f3d98e1d1a10dcf7a31139187b45691277428f333a6a8f802128f6b5531c0cf"
+    "bytes": 40889315,
+    "sha256": "440806de234ac34c9d91b96e6c1bec56f6f86f15a309dccb223e43ec16c5ac2e"
   },
   "archives": {
     "stage10": {
-      "name": "STAGE-10-MEDIA.zip",
-      "sha256": "90d739eb1d16b9b951d29a17b1b9e8f21c8ce0d1e347c7d61cde69418011ae3f"
+      "name": "STAGE-10-4-1-MEDIA.zip",
+      "sha256": "fd101bf387eb7719f9be6b14bc04c6b6c2a682762294274245fb9e6aa481112b"
     }
   },
   "assets": {
-    "s10-pp-catalog-en-desktop": {
+    "s10-ao-cover-run-en": {
       "archive": "stage10",
-      "member": "stage10/pp-catalog-en-desktop.mp4",
-      "sha256": "f92ad119ba812020ae153e91dbd354b90374d1e99b26026e3c386d7592b14ceb",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 12.2
+      "member": "stage10/ao-cover-run-en.webp",
+      "sha256": "1f8a25d698cdc846f5d51a491165d639148d230d87c5aea1f48e1c423e12c62d",
+      "width": 2408,
+      "height": 1207
     },
-    "s10-pp-catalog-en-desktop-poster": {
+    "s10-ao-cover-run-en-mobile": {
       "archive": "stage10",
-      "member": "stage10/pp-catalog-en-desktop-poster.jpg",
-      "sha256": "5d4769b9f146cef2d886b6c49d47844836a76153ebf20d1826b72ea61651429c",
-      "width": 1920,
-      "height": 1200
+      "member": "stage10/ao-cover-run-en-mobile.webp",
+      "sha256": "fbd64b0532c54516ad598b90fdc8416a580f2b831d69bb0487a2b177aea1cef2",
+      "width": 724,
+      "height": 734
     },
-    "s10-pp-catalog-en-mobile": {
+    "s10-ao-cover-run-ru": {
       "archive": "stage10",
-      "member": "stage10/pp-catalog-en-mobile.mp4",
-      "sha256": "f52b33f9185b1685c9b0814bf999abca1839a3f4d814205c9546bc4993cfda13",
-      "width": 780,
-      "height": 1688,
-      "seconds": 12.67
+      "member": "stage10/ao-cover-run-ru.webp",
+      "sha256": "d5173b351c6e7bce623b72917944052e095393a8999eccbc19612509491d6a69",
+      "width": 2408,
+      "height": 1207
     },
-    "s10-pp-catalog-en-mobile-poster": {
+    "s10-ao-cover-run-ru-mobile": {
       "archive": "stage10",
-      "member": "stage10/pp-catalog-en-mobile-poster.jpg",
-      "sha256": "47147685a66eb122c8c99830211c78cab53c4dab0b3451f3925a5b9e6db33599",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-pp-catalog-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/pp-catalog-ru-desktop.mp4",
-      "sha256": "19c02bc8e44037085f038d431668c165defb73ef714ef3fd54681ab20d78a00b",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 12.2
-    },
-    "s10-pp-catalog-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-catalog-ru-desktop-poster.jpg",
-      "sha256": "afe5468d77d74258f14f60b23fba218bb962616965f675d7801d5d243c279a4c",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-pp-catalog-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/pp-catalog-ru-mobile.mp4",
-      "sha256": "3cbee9c53255dd73ebfff9354fc1c5213a1799eb47a16256db2b1700273d8209",
-      "width": 780,
-      "height": 1688,
-      "seconds": 12.67
-    },
-    "s10-pp-catalog-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-catalog-ru-mobile-poster.jpg",
-      "sha256": "6a8746d08450f7ccf1e6ff0cf53a32829b3b7689316a0b8ffc8302c1383dedcb",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-pp-purchase-en-desktop": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-en-desktop.mp4",
-      "sha256": "5dbd153221385fb675391b16e3590288269b45ff36e9cf7a830e8cb14ee3faa6",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 16.83
-    },
-    "s10-pp-purchase-en-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-en-desktop-poster.jpg",
-      "sha256": "84dcc9cdc4632adceb9aafef2b8cde5af82b004ad61ba7961568b7321bb55836",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-pp-purchase-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-en-mobile.mp4",
-      "sha256": "1f2f7c4ab8439c387eaf318485c05cc0606e870e3a2ac79c153a8cfa02bccb67",
-      "width": 780,
-      "height": 1688,
-      "seconds": 12.17
-    },
-    "s10-pp-purchase-en-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-en-mobile-poster.jpg",
-      "sha256": "a603f1449b7401ea38e7170d04267c3f48856f3f56e2917be63190c7ce123c27",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-pp-purchase-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-ru-desktop.mp4",
-      "sha256": "39c5aab09b9fc98ebe9a510e47a431ec82f29a97b47d42a73c16cd62d5fadfce",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 16.77
-    },
-    "s10-pp-purchase-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-ru-desktop-poster.jpg",
-      "sha256": "764660966ee415b6cba0860c7864dfb585995aa7c7ae3990a7d1022067980c4b",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-pp-purchase-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-ru-mobile.mp4",
-      "sha256": "22cf9e548310d4419a3d6186e17c6dbbc629de1f04c7108e5b588015b58db262",
-      "width": 780,
-      "height": 1688,
-      "seconds": 12.13
-    },
-    "s10-pp-purchase-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-purchase-ru-mobile-poster.jpg",
-      "sha256": "c52574f92cfe5cc627cf8a5e6937a59634f0d51b0f53faf39e09c4c3fc417ae5",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-pp-resolution-en-desktop": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-en-desktop.mp4",
-      "sha256": "e23d0f899a39dc7bc1b68a78cf727ffa0405e7b2338adb04fdadfda90c09d6d3",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 20.87
-    },
-    "s10-pp-resolution-en-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-en-desktop-poster.jpg",
-      "sha256": "6e7c6a75dbf837f2c0570499d494c9387b75c791d587c9c70cf01a41f39fee3b",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-pp-resolution-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-en-mobile.mp4",
-      "sha256": "7653e6f5c6801613a2d7a36af18cdac76c96ad52540daa60fdee7a863407ee10",
-      "width": 780,
-      "height": 1688,
-      "seconds": 16.4
-    },
-    "s10-pp-resolution-en-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-en-mobile-poster.jpg",
-      "sha256": "bcb00aa63cc8ea2f359ffdeb7a024fb2e6ca4fd6f01075755bb46f1ba0ba051e",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-pp-resolution-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-ru-desktop.mp4",
-      "sha256": "15c485ad667ef17bb9b9cab41c6df87b2dc78ee66721697c6ec5d6499e93545e",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 21.03
-    },
-    "s10-pp-resolution-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-ru-desktop-poster.jpg",
-      "sha256": "924c09d471cbb54caa2ac4c55a37481cb89a0184be87b97054eb181be82efe48",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-pp-resolution-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-ru-mobile.mp4",
-      "sha256": "7420d1f5d7ceafa0b80191e7826bef36d9c63dc346f6c40e80ab7ed8d8a703b5",
-      "width": 780,
-      "height": 1688,
-      "seconds": 16.4
-    },
-    "s10-pp-resolution-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/pp-resolution-ru-mobile-poster.jpg",
-      "sha256": "e26cd4707f5badd4ca506a1bc98a347c571c605b810923af14219dce4b975d09",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-ao-source-en-desktop": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-en-desktop.mp4",
-      "sha256": "4ccbc5cf187a4116656cf4e24b0def5008959fd92a7690647e1b9cf31bb10350",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 13.63
-    },
-    "s10-ao-source-en-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-en-desktop-poster.jpg",
-      "sha256": "c803ea3ee9c271135382ad0346ff929cf9c8e7f22739e3f136b1fadd273babe5",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-ao-source-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-en-mobile.mp4",
-      "sha256": "3457ace21b08c58c5185edae742c1266c62f593c4f8ea38220e1f75683ccc623",
-      "width": 780,
-      "height": 1688,
-      "seconds": 10.7
-    },
-    "s10-ao-source-en-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-en-mobile-poster.jpg",
-      "sha256": "43f2ba2c7af17a4d6687d05bbfd506a8aada1f09bea3fa6c8f65f5bbb0dc2232",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-ao-source-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-ru-desktop.mp4",
-      "sha256": "4053144b03c8aed7d05c0069eaeb8288444253eef2dcee0c57a9758adddc7827",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 13.8
-    },
-    "s10-ao-source-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-ru-desktop-poster.jpg",
-      "sha256": "7d73cc6d3c15ae1d2fed8fe3df03ac59d974e83325eaa615a25d8f7197b6461c",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-ao-source-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-ru-mobile.mp4",
-      "sha256": "92560aaf7fe12f022e1c4bc420a0cbbcf713855924e08f723e0f832622ef09e1",
-      "width": 780,
-      "height": 1688,
-      "seconds": 10.67
-    },
-    "s10-ao-source-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-source-ru-mobile-poster.jpg",
-      "sha256": "c980acb8928d87b7834ad5b0982cf1fb8b4cabb42e4df0e98b42a35c33158017",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-ao-verdict-en-desktop": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-en-desktop.mp4",
-      "sha256": "371d024e41921af2c702309b1334d9a8f7493b2a0e47831ea2b0ec5f01fc3a1e",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 19.17
-    },
-    "s10-ao-verdict-en-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-en-desktop-poster.jpg",
-      "sha256": "ec7074d4b9c08a3520d91f91c16447471a3c8cdb759492b24ac1717cb5cb5752",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-ao-verdict-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-en-mobile.mp4",
-      "sha256": "a6b4967f3b792751c0335dfe3618478184f58a21bbbc8028459d46aa1494f16b",
-      "width": 780,
-      "height": 1688,
-      "seconds": 19.97
-    },
-    "s10-ao-verdict-en-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-en-mobile-poster.jpg",
-      "sha256": "182fcea0e3cc723b8fa635e7d6ff1e1c1f22f171a66c03a12ab378f0feb0f726",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-ao-verdict-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-ru-desktop.mp4",
-      "sha256": "83cd8b88062c2ea9b305deedb2ec0d76155e07e813002ce37275b0c5e9025195",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 18.83
-    },
-    "s10-ao-verdict-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-ru-desktop-poster.jpg",
-      "sha256": "1dc538740ed9aa12680c221074c25dc4e43ecde6742a184f1eb1565b75204cc9",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-ao-verdict-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-ru-mobile.mp4",
-      "sha256": "a7816bd48d62a63cdc6fcda598e401f9c086fcf0a2b75f88695399826490c9b6",
-      "width": 780,
-      "height": 1688,
-      "seconds": 19.8
-    },
-    "s10-ao-verdict-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/ao-verdict-ru-mobile-poster.jpg",
-      "sha256": "8c78a9bbae6aca902d079ba3dce20b9cd7f0b98d55bac8fe7d7b8dde926f1e03",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-learn-complete-en-desktop": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-en-desktop.mp4",
-      "sha256": "b02c96582b442c29a4b4fba3a67f1c92e1a7da540635c8293267e9e7277a9936",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 17.43
-    },
-    "s10-learn-complete-en-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-en-desktop-poster.jpg",
-      "sha256": "bb230d9d88a3dbffdfaf0e6f20fa2a483afdbb18f38cda5ebe57acbfd21a7073",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-learn-complete-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-en-mobile.mp4",
-      "sha256": "84f6f51e7f3c56da1324fb0e8f840e271da03acd1b75712eb9f766f575364f57",
-      "width": 780,
-      "height": 1688,
-      "seconds": 13.87
-    },
-    "s10-learn-complete-en-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-en-mobile-poster.jpg",
-      "sha256": "1129c732969003becad78dcb94457d77535e9430474cba95a73c17a06a7cbf2d",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-learn-complete-ru-desktop": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-ru-desktop.mp4",
-      "sha256": "0d8c516ac5da4e32c16a8cb0ca054342571964c6b3400e2f47768d2a55c046c4",
-      "width": 1920,
-      "height": 1200,
-      "seconds": 16.63
-    },
-    "s10-learn-complete-ru-desktop-poster": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-ru-desktop-poster.jpg",
-      "sha256": "941eed806ca273d4157736a569e58ac0b3fb2f53a0768eaceeb5e82b1b50aad8",
-      "width": 1920,
-      "height": 1200
-    },
-    "s10-learn-complete-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-ru-mobile.mp4",
-      "sha256": "94c1021e2678646a165a9c35056d8650ba3a54a76a181e3ac573a474ca2c3cc2",
-      "width": 780,
-      "height": 1688,
-      "seconds": 13.9
-    },
-    "s10-learn-complete-ru-mobile-poster": {
-      "archive": "stage10",
-      "member": "stage10/learn-complete-ru-mobile-poster.jpg",
-      "sha256": "c342ace3b9032767e5c0f449d1d968376a5d6c3663bd9ff055d3b17a69ee24bc",
-      "width": 780,
-      "height": 1688
-    },
-    "s10-ao-cover-en-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-cover-en-mobile.webp",
-      "sha256": "938a0ef7f23b53bcf8baf27e4b47c981fdf698a38e4624cdfb00266081ad46da",
-      "width": 780,
-      "height": 1126
-    },
-    "s10-ao-cover-en": {
-      "archive": "stage10",
-      "member": "stage10/ao-cover-en.webp",
-      "sha256": "190130c83722f4ce6bfc3f7c1191c29f166e5e812f572bd951bf98cfdbc5b30e",
-      "width": 2560,
-      "height": 964
-    },
-    "s10-ao-cover-ru-mobile": {
-      "archive": "stage10",
-      "member": "stage10/ao-cover-ru-mobile.webp",
-      "sha256": "0cbff9182975b30209a13e5119fb5a65fa6b159b9d88c9be71074b177e7d6762",
-      "width": 780,
-      "height": 1166
-    },
-    "s10-ao-cover-ru": {
-      "archive": "stage10",
-      "member": "stage10/ao-cover-ru.webp",
-      "sha256": "ae7bf0eb2c340c40ccc7b93993db3fe6c099a3b0d41b78a158d7ff172e2e1b6f",
-      "width": 2560,
-      "height": 964
+      "member": "stage10/ao-cover-run-ru-mobile.webp",
+      "sha256": "37df02261010a8c2a27be5ce02b0014a8f922194376afe8ba558a94a81be3241",
+      "width": 724,
+      "height": 775
     },
     "s10-ao-evidence-en-desktop": {
       "archive": "stage10",
@@ -439,6 +79,186 @@
       "sha256": "8ea2f87232cf1a2ba5fae714737e091d8aed561e2dfb7e65e19bb50d7a7db3e0",
       "width": 756,
       "height": 268
+    },
+    "s10-ao-source-en-desktop": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-en-desktop.mp4",
+      "sha256": "4ccbc5cf187a4116656cf4e24b0def5008959fd92a7690647e1b9cf31bb10350",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 13.63
+    },
+    "s10-ao-source-en-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-en-desktop-poster.jpg",
+      "sha256": "106b2141d4450639b4dea9486a080b225066c302da18525d2e96bc06fc1d29fb",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-ao-source-en-mobile": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-en-mobile.mp4",
+      "sha256": "3457ace21b08c58c5185edae742c1266c62f593c4f8ea38220e1f75683ccc623",
+      "width": 780,
+      "height": 1688,
+      "seconds": 10.7
+    },
+    "s10-ao-source-en-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-en-mobile-poster.jpg",
+      "sha256": "90705717c0d6ede29c160580af1cd307494f5f18aa8a560b8426bb94002ff03f",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-ao-source-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-ru-desktop.mp4",
+      "sha256": "4053144b03c8aed7d05c0069eaeb8288444253eef2dcee0c57a9758adddc7827",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 13.8
+    },
+    "s10-ao-source-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-ru-desktop-poster.jpg",
+      "sha256": "32d290864947593d64c6ba2de87178f7e732d19692f6860806e480993bae97b6",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-ao-source-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-ru-mobile.mp4",
+      "sha256": "92560aaf7fe12f022e1c4bc420a0cbbcf713855924e08f723e0f832622ef09e1",
+      "width": 780,
+      "height": 1688,
+      "seconds": 10.67
+    },
+    "s10-ao-source-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-source-ru-mobile-poster.jpg",
+      "sha256": "2ebfd8ee7e415ef988bfb7b25a1c2df7f0a82d4f2551e1f0446d44b176d2b9e3",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-ao-verdict-en-desktop": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-en-desktop.mp4",
+      "sha256": "371d024e41921af2c702309b1334d9a8f7493b2a0e47831ea2b0ec5f01fc3a1e",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 19.17
+    },
+    "s10-ao-verdict-en-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-en-desktop-poster.jpg",
+      "sha256": "c70b7c07e771c29d0ede570cd3c0d94564821811483cb062649f52a1cdb085de",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-ao-verdict-en-mobile": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-en-mobile.mp4",
+      "sha256": "a6b4967f3b792751c0335dfe3618478184f58a21bbbc8028459d46aa1494f16b",
+      "width": 780,
+      "height": 1688,
+      "seconds": 19.97
+    },
+    "s10-ao-verdict-en-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-en-mobile-poster.jpg",
+      "sha256": "fe80d3cbcf0af9d57d6c6228fc7ab863bd72a487c9bad158cb0833e4da3752a7",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-ao-verdict-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-ru-desktop.mp4",
+      "sha256": "83cd8b88062c2ea9b305deedb2ec0d76155e07e813002ce37275b0c5e9025195",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 18.83
+    },
+    "s10-ao-verdict-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-ru-desktop-poster.jpg",
+      "sha256": "7054012531c52237be7f192649a8a844a2b0e6ed000fc2a5487a5af33f5a995f",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-ao-verdict-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-ru-mobile.mp4",
+      "sha256": "a7816bd48d62a63cdc6fcda598e401f9c086fcf0a2b75f88695399826490c9b6",
+      "width": 780,
+      "height": 1688,
+      "seconds": 19.8
+    },
+    "s10-ao-verdict-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/ao-verdict-ru-mobile-poster.jpg",
+      "sha256": "d329bd2cdae9aa26308af55b9aa0e632b127e89fd5c6e7358b584f41e72dde17",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-learn-complete-en-desktop": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-en-desktop.mp4",
+      "sha256": "b02c96582b442c29a4b4fba3a67f1c92e1a7da540635c8293267e9e7277a9936",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 17.43
+    },
+    "s10-learn-complete-en-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-en-desktop-poster.jpg",
+      "sha256": "a6e05617ab517950656ab616e36d54f3eb83f1215176dbc7323f6a763a27c645",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-learn-complete-en-mobile": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-en-mobile.mp4",
+      "sha256": "84f6f51e7f3c56da1324fb0e8f840e271da03acd1b75712eb9f766f575364f57",
+      "width": 780,
+      "height": 1688,
+      "seconds": 13.87
+    },
+    "s10-learn-complete-en-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-en-mobile-poster.jpg",
+      "sha256": "64f2f53765f4bc32f714ec0e3fce0c45f3a369d5054896378eb7bdc5818fdd2c",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-learn-complete-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-ru-desktop.mp4",
+      "sha256": "0d8c516ac5da4e32c16a8cb0ca054342571964c6b3400e2f47768d2a55c046c4",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 16.63
+    },
+    "s10-learn-complete-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-ru-desktop-poster.jpg",
+      "sha256": "f9f309d73cc57ea6cfc3e1f986a2f0a8186f735fbed6b1d9fc246ac918c83c93",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-learn-complete-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-ru-mobile.mp4",
+      "sha256": "94c1021e2678646a165a9c35056d8650ba3a54a76a181e3ac573a474ca2c3cc2",
+      "width": 780,
+      "height": 1688,
+      "seconds": 13.9
+    },
+    "s10-learn-complete-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/learn-complete-ru-mobile-poster.jpg",
+      "sha256": "0ef0a7a96ce701983606cf9fb24815aa24cb7e8b28cfdaf2976d34977cb69fbb",
+      "width": 780,
+      "height": 1688
     },
     "s10-learn-home-en-desktop": {
       "archive": "stage10",
@@ -524,6 +344,66 @@
       "width": 780,
       "height": 1458
     },
+    "s10-pp-catalog-en-desktop": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-en-desktop.mp4",
+      "sha256": "f92ad119ba812020ae153e91dbd354b90374d1e99b26026e3c386d7592b14ceb",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 12.2
+    },
+    "s10-pp-catalog-en-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-en-desktop-poster.jpg",
+      "sha256": "180b9a673ab57303348a84199cb0efbf961ff8e70287072574d21c4a1bf70fc0",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-pp-catalog-en-mobile": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-en-mobile.mp4",
+      "sha256": "f52b33f9185b1685c9b0814bf999abca1839a3f4d814205c9546bc4993cfda13",
+      "width": 780,
+      "height": 1688,
+      "seconds": 12.67
+    },
+    "s10-pp-catalog-en-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-en-mobile-poster.jpg",
+      "sha256": "8fd73e94d2716ae2032a609a92d54f5e101f4b9df4e1811379f0ab724ccb52d6",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-pp-catalog-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-ru-desktop.mp4",
+      "sha256": "19c02bc8e44037085f038d431668c165defb73ef714ef3fd54681ab20d78a00b",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 12.2
+    },
+    "s10-pp-catalog-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-ru-desktop-poster.jpg",
+      "sha256": "87f16881a50906f27dbea0508ed63efe014b68c4096ca181ce5c568fdc1b6c4e",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-pp-catalog-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-ru-mobile.mp4",
+      "sha256": "3cbee9c53255dd73ebfff9354fc1c5213a1799eb47a16256db2b1700273d8209",
+      "width": 780,
+      "height": 1688,
+      "seconds": 12.67
+    },
+    "s10-pp-catalog-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-catalog-ru-mobile-poster.jpg",
+      "sha256": "2f89ea97412b42031899c06a84b1ed2e6cd59edfa9ab59df4fb7b9e1be3f351c",
+      "width": 780,
+      "height": 1688
+    },
     "s10-pp-cover-en-desktop": {
       "archive": "stage10",
       "member": "stage10/pp-cover-en-desktop.webp",
@@ -552,33 +432,125 @@
       "width": 780,
       "height": 1584
     },
-    "s10-pp-line19-en-desktop": {
+    "s10-pp-purchase-en-desktop": {
       "archive": "stage10",
-      "member": "stage10/pp-line19-en-desktop.webp",
-      "sha256": "47d26ecea946a4def1c236eab19c7e5cd453e764b45fa15392486a1ff60dcd38",
-      "width": 2424,
-      "height": 866
+      "member": "stage10/pp-purchase-en-desktop.mp4",
+      "sha256": "5dbd153221385fb675391b16e3590288269b45ff36e9cf7a830e8cb14ee3faa6",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 16.83
     },
-    "s10-pp-line19-en-mobile": {
+    "s10-pp-purchase-en-desktop-poster": {
       "archive": "stage10",
-      "member": "stage10/pp-line19-en-mobile.webp",
-      "sha256": "0967bcca31ba0e20b22981add6201a1db81a82bf2bc37ac8d358134aa8943ff6",
-      "width": 720,
-      "height": 1662
+      "member": "stage10/pp-purchase-en-desktop-poster.jpg",
+      "sha256": "97982ce2c5483913afa4b736ae9523fee3020fe206fc93c63510f18cadd58d5c",
+      "width": 1920,
+      "height": 1200
     },
-    "s10-pp-line19-ru-desktop": {
+    "s10-pp-purchase-en-mobile": {
       "archive": "stage10",
-      "member": "stage10/pp-line19-ru-desktop.webp",
-      "sha256": "8078151d1784c083fb3c26f3abfcc4efdffd04e41216a6fee15dedf967759bc8",
-      "width": 2424,
-      "height": 866
+      "member": "stage10/pp-purchase-en-mobile.mp4",
+      "sha256": "1f2f7c4ab8439c387eaf318485c05cc0606e870e3a2ac79c153a8cfa02bccb67",
+      "width": 780,
+      "height": 1688,
+      "seconds": 12.17
     },
-    "s10-pp-line19-ru-mobile": {
+    "s10-pp-purchase-en-mobile-poster": {
       "archive": "stage10",
-      "member": "stage10/pp-line19-ru-mobile.webp",
-      "sha256": "af2a65b0b8a43de7c593c8c53cc8c448d6aa30605207e845740ef0871dd33be8",
-      "width": 720,
-      "height": 1662
+      "member": "stage10/pp-purchase-en-mobile-poster.jpg",
+      "sha256": "ae09178b2b5cc7ef627c173d8dde180446ab9330e469485d5d1e73023818e62f",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-pp-purchase-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/pp-purchase-ru-desktop.mp4",
+      "sha256": "39c5aab09b9fc98ebe9a510e47a431ec82f29a97b47d42a73c16cd62d5fadfce",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 16.77
+    },
+    "s10-pp-purchase-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-purchase-ru-desktop-poster.jpg",
+      "sha256": "45127fe1898a2739c6190b7e27e75411e216941733bae6d3ed156699edcc593a",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-pp-purchase-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/pp-purchase-ru-mobile.mp4",
+      "sha256": "22cf9e548310d4419a3d6186e17c6dbbc629de1f04c7108e5b588015b58db262",
+      "width": 780,
+      "height": 1688,
+      "seconds": 12.13
+    },
+    "s10-pp-purchase-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-purchase-ru-mobile-poster.jpg",
+      "sha256": "e3620fa800902db68643f5d3128d7eda640f555b53910d32018b4b6794e3b52d",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-pp-resolution-en-desktop": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-en-desktop.mp4",
+      "sha256": "e23d0f899a39dc7bc1b68a78cf727ffa0405e7b2338adb04fdadfda90c09d6d3",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 20.87
+    },
+    "s10-pp-resolution-en-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-en-desktop-poster.jpg",
+      "sha256": "fd14fd699dd785eb507fb3718583b5a3291c04c84b8738f95bbb735ef22cc63e",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-pp-resolution-en-mobile": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-en-mobile.mp4",
+      "sha256": "7653e6f5c6801613a2d7a36af18cdac76c96ad52540daa60fdee7a863407ee10",
+      "width": 780,
+      "height": 1688,
+      "seconds": 16.4
+    },
+    "s10-pp-resolution-en-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-en-mobile-poster.jpg",
+      "sha256": "f3cb99dcddf7013c8555b4f9ec219b7a158daf4950eaa64cd1c745f2903309b6",
+      "width": 780,
+      "height": 1688
+    },
+    "s10-pp-resolution-ru-desktop": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-ru-desktop.mp4",
+      "sha256": "15c485ad667ef17bb9b9cab41c6df87b2dc78ee66721697c6ec5d6499e93545e",
+      "width": 1920,
+      "height": 1200,
+      "seconds": 21.03
+    },
+    "s10-pp-resolution-ru-desktop-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-ru-desktop-poster.jpg",
+      "sha256": "528874cce221969ccbc1d0c90c21ad4fc732a3952f384841f2bc3e8cdbfcca6c",
+      "width": 1920,
+      "height": 1200
+    },
+    "s10-pp-resolution-ru-mobile": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-ru-mobile.mp4",
+      "sha256": "7420d1f5d7ceafa0b80191e7826bef36d9c63dc346f6c40e80ab7ed8d8a703b5",
+      "width": 780,
+      "height": 1688,
+      "seconds": 16.4
+    },
+    "s10-pp-resolution-ru-mobile-poster": {
+      "archive": "stage10",
+      "member": "stage10/pp-resolution-ru-mobile-poster.jpg",
+      "sha256": "0a70d2c4ac2ad63d67424ba2846df4b4bbc9fdfcdb923d9dbdb83a8abc4031f2",
+      "width": 780,
+      "height": 1688
     },
     "s10-pp-row-en-narrow": {
       "archive": "stage10",
