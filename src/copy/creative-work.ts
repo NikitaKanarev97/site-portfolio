@@ -10,23 +10,25 @@ const workCopy = {
   en: {
     title: 'Creative work',
     role: 'Design & Webflow development',
-    play: 'Play demo',
-    live: 'Live demo',
+    play: 'Watch demo',
+    close: 'Back to preview',
+    live: 'Live site',
     demos: {
-      synk: 'A furniture studio site with an interactive lamp gallery.',
-      common: 'An editorial site for a design studio, with a walkthrough of its opening sections.',
-      scrib3: 'A Web3 marketing studio site with bold type and a tour of its services.',
+      synk: 'A furniture studio site with a cactus-lamp gallery, scrolling studio photography and a collection reveal.',
+      common: 'A design studio site that moves from a white editorial grid to green type on black, then into a project gallery.',
+      scrib3: 'A Web3 marketing studio site with pink display type, stacking service cards, case artwork and a blue illustrated scene.',
     },
   },
   ru: {
     title: 'Творческие работы',
     role: 'Дизайн и разработка в Webflow',
     play: 'Смотреть видео',
+    close: 'К превью',
     live: 'Открыть сайт',
     demos: {
-      synk: 'Сайт мебельной студии с интерактивной галереей светильников.',
-      common: 'Сайт дизайн-студии с редакционной вёрсткой. В видео — первые разделы.',
-      scrib3: 'Сайт маркетинговой студии в Web3. В видео — крупная типографика и раздел услуг.',
+      synk: 'Сайт мебельной студии с галереей лампы-кактуса, сменой фотографий студии при прокрутке и появлением коллекции.',
+      common: 'Сайт дизайн-студии. За белой редакционной сеткой следуют зелёный текст на чёрном фоне и галерея проектов.',
+      scrib3: 'Сайт маркетинговой студии в Web3. В видео — розовая типографика, стопка карточек услуг, графика кейсов и синяя иллюстрация.',
     },
   },
 };

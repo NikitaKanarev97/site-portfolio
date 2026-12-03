@@ -16,8 +16,9 @@ interface Props {
   label: string;
   caption: string;
   presentation?: 'creative';
+  closeLabel?: string;
 }
-const { copy, clip, poster, narrowClip, narrowPoster, sourceLabel, descriptionId, label, caption, presentation } = Astro.props;
+const { copy, clip, poster, narrowClip, narrowPoster, sourceLabel, descriptionId, label, caption, presentation, closeLabel } = Astro.props;
 const creative = presentation === 'creative';
 const narrowMedia = '(width < ' + token('bp-md') + ')';
 const variants = [
@@ -30,11 +31,13 @@ const split = variants.length > 1;
   <figure class="portfolio-clip">
     {sourceLabel && <p class="portfolio-player__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
     {variants.map(({ key, clip, poster }) => {
-      const duration = clipDuration(clip);
+      const duration = creative ? undefined : clipDuration(clip);
       return (
         <portfolio-player class:list={['portfolio-player', split && `portfolio-player--${key}`, creative && 'portfolio-player--creative']}
           data-src={clip.src} data-loading={copy.loading} data-creative={creative ? '' : undefined}
           data-narrow-src={creative ? narrowClip?.src : undefined} data-narrow-media={creative && narrowClip ? narrowMedia : undefined}
+          data-wide-ratio={creative ? `${clip.width}/${clip.height}` : undefined}
+          data-narrow-ratio={creative && narrowClip ? `${narrowClip.width}/${narrowClip.height}` : undefined}
           data-error={copy.videoError}
           style={`--clip-ratio:${clip.width}/${clip.height};--clip-css-width:${key === 'narrow' ? Math.round(clip.width / 2) : Math.round(clip.width / 1.5)}px`}>
           <div class="portfolio-player__frame">
@@ -57,6 +60,8 @@ const split = variants.length > 1;
                 </span>
                 <span class="portfolio-player__label"><span data-video-start-label>{copy.play}</span><span data-video-retry-label hidden>{copy.videoRetry}</span>{!creative && duration && <span class="portfolio-player__time"> · {duration}</span>}</span>
               </button>
+              {creative && <button class="portfolio-player__play" type="button" data-video-close hidden
+                aria-label={`${closeLabel} · ${label}`}><span class="portfolio-player__label">{closeLabel}</span></button>}
             </div>
           </div>
           {creative && <div class="portfolio-player__action"><slot name="action" /></div>}
@@ -81,6 +86,7 @@ const split = variants.length > 1;
       const { signal } = listeners;
       const video = this.querySelector('video')!;
       const play = this.querySelector<HTMLButtonElement>('[data-video-play]')!;
+      const close = this.querySelector<HTMLButtonElement>('[data-video-close]');
       const startLabel = this.querySelector<HTMLElement>('[data-video-start-label]')!;
       const retryLabel = this.querySelector<HTMLElement>('[data-video-retry-label]')!;
       const initialLabel = play.getAttribute('aria-label')!;
@@ -96,24 +102,30 @@ const split = variants.length > 1;
         startLabel.hidden = retry;
         retryLabel.hidden = !retry;
         play.setAttribute('aria-label', retry ? play.dataset.retryLabel! : initialLabel);
+        play.hidden = false;
+        if (close) close.hidden = true;
         bar.hidden = false;
       };
-      const reset = (announceError: boolean) => {
+      const reset = (announceError: boolean, returnFocus = false) => {
         attempt = undefined;
-        const restoreFocus = document.activeElement === status || document.activeElement === video;
+        const restoreFocus = returnFocus || document.activeElement === status || document.activeElement === video;
         if (video.hasAttribute('src')) {
           video.removeAttribute('src');
           video.load();
         }
         if (group) {
           delete this.dataset.playing;
+          this.style.removeProperty('--playback-ratio');
           video.setAttribute('aria-hidden', 'true');
         }
         video.controls = false;
         video.tabIndex = -1;
         if (announceError) error.textContent = this.dataset.error!;
         showAction();
-        if (restoreFocus) play.focus({ preventScroll: true });
+        if (restoreFocus) {
+          play.focus({ preventScroll: true });
+          if (group) play.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
         status.textContent = '';
       };
       showAction();
@@ -125,7 +137,8 @@ const split = variants.length > 1;
         status.textContent = this.dataset.loading ?? '';
         status.focus({ preventScroll: true });
         bar.hidden = true;
-        video.src = (narrow?.matches && this.dataset.narrowSrc) || this.dataset.src!;
+        const mobileSource = narrow?.matches && this.dataset.narrowSrc;
+        video.src = mobileSource || this.dataset.src!;
         video.muted = true;
 
         try {
@@ -138,15 +151,27 @@ const split = variants.length > 1;
         }
         if (attempt !== current) return;
         if (group) {
+          // Keep the loaded file and its frame ratio together through resize and rotation.
+          const ratio = mobileSource ? this.dataset.narrowRatio : this.dataset.wideRatio;
+          this.style.setProperty('--playback-ratio', ratio!);
           this.dataset.playing = '';
           video.removeAttribute('aria-hidden');
         }
         video.controls = true;
         video.tabIndex = 0;
-        if (document.activeElement === status) video.focus({ preventScroll: true });
+        if (close) {
+          play.hidden = true;
+          close.hidden = false;
+          bar.hidden = false;
+        }
+        if (document.activeElement === status) {
+          video.focus({ preventScroll: true });
+          if (group) video.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
         status.textContent = '';
         error.textContent = '';
       }, { signal });
+      close?.addEventListener('click', () => reset(false, true), { signal });
       video.addEventListener('error', () => {
         if (attempt && video.error) reset(true);
       }, { signal });
