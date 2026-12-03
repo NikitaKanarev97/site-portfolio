@@ -29,22 +29,24 @@ const split = variants.length > 1;
       const duration = clipDuration(clip);
       return (
         <portfolio-player class:list={['portfolio-player', split && `portfolio-player--${key}`]} data-src={clip.src} data-loading={copy.loading}
+          data-error={copy.videoError}
           style={`--clip-ratio:${clip.width}/${clip.height};--clip-css-width:${key === 'narrow' ? Math.round(clip.width / 2) : Math.round(clip.width / 1.5)}px`}>
           <div class="portfolio-player__frame">
-            <video aria-label={label} aria-describedby={descriptionId} poster={poster.src} muted playsinline preload="none" width={clip.width} height={clip.height}></video>
+            <video aria-label={label} aria-describedby={descriptionId} poster={poster.src} muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>
             {/* C01: the launch control is its own row under the picture, so it never covers product data at any width. */}
             <div class="portfolio-player__bar" data-video-bar hidden>
               <button class="portfolio-player__play" type="button" data-video-play
-                aria-label={`${copy.play}: ${label}${duration ? ` · ${duration}` : ''}`}>
+                aria-label={`${copy.play}: ${label}${duration ? ` · ${duration}` : ''}`}
+                data-retry-label={`${copy.videoRetry}: ${label}${duration ? ` · ${duration}` : ''}`}>
                 <span class="portfolio-player__glyph" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
                 </span>
-                <span class="portfolio-player__label">{copy.play}{duration && <span class="portfolio-player__time"> · {duration}</span>}</span>
+                <span class="portfolio-player__label"><span data-video-start-label>{copy.play}</span><span data-video-retry-label hidden>{copy.videoRetry}</span>{duration && <span class="portfolio-player__time"> · {duration}</span>}</span>
               </button>
             </div>
           </div>
-          <p role="status" class="ds-body-sm portfolio-player__status" data-video-status></p>
-          <p role="alert" class="portfolio-player__error" data-video-error tabindex="-1" hidden>{copy.videoError}</p>
+          <p role="status" class="ds-body-sm portfolio-player__status" data-video-status tabindex="-1"></p>
+          <p role="alert" class="portfolio-player__error" data-video-error></p>
           <noscript><p>{copy.videoNoScript}</p></noscript>
         </portfolio-player>
       );
@@ -55,51 +57,84 @@ const split = variants.length > 1;
 
 <script>
   class PortfolioPlayer extends HTMLElement {
-    observer?: IntersectionObserver;
+    cleanup?: () => void;
 
     connectedCallback() {
+      const listeners = new AbortController();
+      const { signal } = listeners;
       const video = this.querySelector('video')!;
       const play = this.querySelector<HTMLButtonElement>('[data-video-play]')!;
+      const startLabel = this.querySelector<HTMLElement>('[data-video-start-label]')!;
+      const retryLabel = this.querySelector<HTMLElement>('[data-video-retry-label]')!;
+      const initialLabel = play.getAttribute('aria-label')!;
       const bar = this.querySelector<HTMLElement>('[data-video-bar]')!;
       const status = this.querySelector<HTMLElement>('[data-video-status]')!;
       const error = this.querySelector<HTMLElement>('[data-video-error]')!;
-      const fail = () => {
-        if (!video.hasAttribute('src')) return;
-        video.removeAttribute('src');
-        video.load();
-        video.controls = false;
-        video.removeAttribute('tabindex');
-        status.textContent = '';
-        error.hidden = false;
-        error.focus({ preventScroll: true });
+      let attempt: symbol | undefined;
+
+      const showAction = () => {
+        const retry = Boolean(error.textContent);
+        startLabel.hidden = retry;
+        retryLabel.hidden = !retry;
+        play.setAttribute('aria-label', retry ? play.dataset.retryLabel! : initialLabel);
+        bar.hidden = false;
       };
-      bar.hidden = false;
-      const start = () => {
-        if (video.hasAttribute('src')) return;
-        bar.hidden = true;
-        this.classList.add('is-started');
+      const reset = (announceError: boolean) => {
+        attempt = undefined;
+        const restoreFocus = document.activeElement === status || document.activeElement === video;
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
+        video.controls = false;
+        video.tabIndex = -1;
+        if (announceError) error.textContent = this.dataset.error!;
+        showAction();
+        if (restoreFocus) play.focus({ preventScroll: true });
+        status.textContent = '';
+      };
+      showAction();
+
+      play.addEventListener('click', async () => {
+        if (attempt) return;
+        const current = Symbol();
+        attempt = current;
         status.textContent = this.dataset.loading ?? '';
+        status.focus({ preventScroll: true });
+        bar.hidden = true;
         video.src = this.dataset.src!;
+        video.muted = true;
+
+        try {
+          await video.play();
+        } catch (exception) {
+          if (attempt === current) {
+            reset(video.error !== null || !(exception instanceof DOMException && exception.name === 'AbortError'));
+          }
+          return;
+        }
+        if (attempt !== current) return;
         video.controls = true;
         video.tabIndex = 0;
-        video.muted = true;
-        video.focus({ preventScroll: true });
-        video.play().catch(exception => {
-          if (exception.name !== 'AbortError') fail();
-        });
-      };
-      play.addEventListener('click', start);
-      // The poster is a pointer target too; the button stays the single keyboard and screen-reader control.
-      video.addEventListener('click', () => { if (!video.controls) start(); });
-      video.addEventListener('loadedmetadata', () => { status.textContent = ''; });
-      video.addEventListener('error', fail);
-      this.observer = new IntersectionObserver(([entry]) => {
+        if (document.activeElement === status) video.focus({ preventScroll: true });
+        status.textContent = '';
+        error.textContent = '';
+      }, { signal });
+      video.addEventListener('error', () => {
+        if (attempt && video.error) reset(true);
+      }, { signal });
+      const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) video.pause();
       });
-      this.observer.observe(video);
-      addEventListener('pagehide', () => video.pause());
+      observer.observe(video);
+      addEventListener('pagehide', () => video.pause(), { signal });
+      this.cleanup = () => {
+        listeners.abort();
+        observer.disconnect();
+        reset(false);
+      };
     }
-    disconnectedCallback() { this.observer?.disconnect(); }
+    disconnectedCallback() { this.cleanup?.(); }
   }
   customElements.define('portfolio-player', PortfolioPlayer);
 </script>
@@ -123,7 +158,6 @@ const split = variants.length > 1;
     block-size: auto;
     aspect-ratio: var(--clip-ratio);
   }
-  .portfolio-player:not(.is-started) video { cursor: pointer; }
   .portfolio-player video:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
   /* C01: one frame, the picture on top and a compact launch row below it, separated by the same 1px line. */
   .portfolio-player__bar {
@@ -144,6 +178,13 @@ const split = variants.length > 1;
     background: transparent;
     cursor: pointer;
   }
+  /* The poster and the visible action share one native button and one tab stop. */
+  .portfolio-player__play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .portfolio-player__play:focus-visible { outline-offset: 0; }
   .portfolio-player__glyph {
     display: grid;
     place-items: center;
@@ -159,13 +200,11 @@ const split = variants.length > 1;
   .portfolio-player__label { font-weight: var(--weight-semibold); }
   .portfolio-player__time { font-weight: var(--weight-regular, 400); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
   @media (--can-hover) {
-    .portfolio-player__play:hover .portfolio-player__glyph,
-    .portfolio-player:not(.is-started) .portfolio-player__frame:has(video:hover) .portfolio-player__glyph { transform: scale(1.08); }
+    .portfolio-player__play:hover .portfolio-player__glyph { transform: scale(1.08); }
   }
   .portfolio-player__play:active .portfolio-player__glyph { transform: scale(0.94); }
   .portfolio-player [hidden] { display: none; }
-  .portfolio-player__status:empty { display: none; }
-  .portfolio-player__caption, .portfolio-player__error { padding-block-start: var(--space-3); }
+  .portfolio-player__caption, .portfolio-player__status:not(:empty), .portfolio-player__error:not(:empty) { padding-block-start: var(--space-3); }
   .portfolio-player__caption { color: var(--text-subtle); max-inline-size: var(--portfolio-prose); }
   .portfolio-player__caption strong { color: var(--text-default); font-weight: var(--weight-semibold); }
   .portfolio-player__missing { padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-default); }

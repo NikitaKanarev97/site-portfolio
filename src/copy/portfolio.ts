@@ -26,8 +26,9 @@ export function portfolioCopy(locale: Locale) {
     unavailable: t('Image unavailable in this review.', 'Кадр недоступен в этой версии для ревью.'),
     imageError: t('The image could not load.', 'Не удалось загрузить кадр.'),
     play: t('Play walkthrough', 'Смотреть видео'),
+    videoRetry: t('Retry playback', 'Повторить запуск'),
     loading: t('Loading video…', 'Загрузка видео…'),
-    videoError: t('The video could not load. The still and description above show the decision.', 'Не удалось загрузить видео. Решение показано на кадре и описано выше.'),
+    videoError: t('The video could not load.', 'Не удалось загрузить видео.'),
     videoUnavailable: t('Walkthrough unavailable in this review.', 'Видео недоступно в этой версии для ревью.'),
     videoNoScript: t('Enable JavaScript to play the clip.', 'Для воспроизведения видео нужен JavaScript.'),
     portal: {

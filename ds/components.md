@@ -733,3 +733,5 @@ The existing picture may select its native detail through the medium or large DS
 Set `viewer={false}` to omit the full-size link and dialog, and `nativeSize` to cap the inline frame at the selected source's pixel width.
 
 Stage 10.4.1 · PortfolioPlayer moves its start action into a bar directly under the poster, inside the frame, so the poster stays fully visible. The action is a 44px-high pill with the play glyph, label and duration, reachable by keyboard. A pointer click on the poster also starts playback. After start the bar hides and native controls take over. Partner Portal can show an owner-only three-generation comparison through PortfolioMedia; the public build omits it. See `../audit/stage-10-4-1-targeted-closure/REPORT.md`.
+
+Stage 10.4.3 · PortfolioPlayer uses the same native button for pointer activation on the poster and keyboard activation in the bar. A load failure restores the bar with a localized retry action and announces the error. The loading status and alert stay in the document during retry. The alert clears when playback begins, then the native controls take over. Focus follows these transitions while it stays with the player.
