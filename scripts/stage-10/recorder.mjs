@@ -194,6 +194,8 @@ export async function record({ name, url, viewport, dpr = 1.5, touch = false, lo
           await sleep(110);
           await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
           await sleep(180);
+          // The page did not move (the target lives in a fixed sheet or the page end is reached): stop dragging.
+          if (Math.abs(goal - (await page.evaluate(() => scrollY)) - left) < 4) break;
         }
         return;
       }

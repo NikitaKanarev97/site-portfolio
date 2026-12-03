@@ -1,6 +1,6 @@
 import type { Locale } from './routes';
 
-// Russian text binds short words to the next one with U+00A0; article numbers use U+2011 so they never break.
+// Russian text binds short words to the next one with U+00A0; article codes are kept whole by src/middleware.ts.
 export function partnerPortalFlagship(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
   return {
@@ -67,7 +67,7 @@ export function partnerPortalFlagship(locale: Locale) {
       ],
       proof: t('Line 19 · two units', 'Строка 19 · две единицы'),
       proofAlt: t('Two recorders side by side. KX-7608NXI-K2, with object detection on every channel, is selected over KX-7608NI-K2 without object detection. Apply to line 19 is enabled.', 'Два регистратора рядом. Выбран KX-7608NXI-K2 с распознаванием на всех каналах. У KX-7608NI-K2 распознавания нет. Кнопка «Применить к строке 19» активна.'),
-      proofCaption: t('KX‑7608NXI‑K2 selected, Apply is enabled and the line still shows two units.', 'KX‑7608NXI‑K2 выбран, «Применить» активно, в строке по-прежнему две единицы.'),
+      proofCaption: t('KX-7608NXI-K2 selected, Apply is enabled and the line still shows two units.', 'KX-7608NXI-K2 выбран, «Применить» активно, в строке по-прежнему две единицы.'),
       label: t('Specification resolution', 'Замена в спецификации'),
       caption: t('Review line 19, choose the recorder with object detection, apply it and take all four lines to the cart.', 'Проверка строки 19, выбор регистратора с распознаванием, «Применить» и перенос всех четырёх строк в корзину.'),
       sequence: [

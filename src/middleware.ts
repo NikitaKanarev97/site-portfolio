@@ -16,7 +16,8 @@ import { defineMiddleware } from 'astro:middleware';
  * dist/ уходит уже обработанный текст, а в браузер — ни строки JS.
  */
 
-const RU = 'в|во|и|а|к|ко|с|со|у|о|об|на|не|ни|по|из|за|от|до|но|для|при|без|под|над|что|как|или|это';
+// Stage 10 (H04): «я» and «же» joined the list — the owner saw them hanging at line ends.
+const RU = 'в|во|и|а|к|ко|с|со|у|о|об|на|не|ни|по|из|за|от|до|но|для|при|без|под|над|что|как|или|это|я|же';
 const EN = 'a|an|the|I|of|to|in|on|at|by';
 const SHORT = new RegExp(`(^|[\\s(«“"—])(${RU}|${EN})[ ](?=\\S)`, 'gi');
 const DASH = /[ ](—|–)(?=\s)/g;
@@ -31,19 +32,30 @@ const PHRASE_MAX = 70;
 const PHRASE_MIN_WORDS = 4;
 const TAIL_MAX = 14;
 const NBSP = String.fromCharCode(0xa0);
+// Stage 10 (H04): article and document codes (KX-7608NXI-K2, KB-118) never break at their hyphens.
+// U+2060 WORD JOINER is default-ignorable, so it needs no glyph (Onest has no U+2011).
+const CODE_HYPHEN = /([A-Z]{2,}[A-Z0-9]*)-(?=[A-Z0-9])/g;
+const JOIN = String.fromCharCode(0x2060);
 
 function typeset(text: string): string {
   // Два прохода: «в и с» подряд — второе слово открывается только
   // после того, как первое уже привязано.
-  let out = text.replace(SHORT, `$1$2${NBSP}`).replace(SHORT, `$1$2${NBSP}`).replace(DASH, `${NBSP}$1`);
+  let out = text.replace(SHORT, `$1$2${NBSP}`).replace(SHORT, `$1$2${NBSP}`).replace(DASH, `${NBSP}$1`)
+    .replace(CODE_HYPHEN, `$1-${JOIN}`).replace(CODE_HYPHEN, `$1-${JOIN}`);
   const trimmed = out.trim();
   const words = trimmed.split(/\s+/).length;
   if (trimmed.length <= PHRASE_MAX && words >= PHRASE_MIN_WORDS) {
     // before — предпоследний кусок вместе со словами, уже привязанными к нему.
     // Предел длины хвоста — только для четырёх слов: в длинной фразе
     // остальным словам есть где встать.
-    out = out.replace(LAST, (all, before: string, last: string, tail: string) =>
-      words > PHRASE_MIN_WORDS || before.length + 1 + last.length <= TAIL_MAX ? `${before}${NBSP}${last}${tail}` : all);
+    // Stage 10 (H04): the glued tail is the last word plus the chunk already bound before it
+    // («с возможностью»). Longer than TAIL_MAX it cannot fit a narrow heading column, and the
+    // browser then breaks inside a word («отмен/ы») — so a long tail is never glued.
+    out = out.replace(LAST, (all, before: string, last: string, tail: string) => {
+      const chunk = before.slice(before.lastIndexOf(' ') + 1);
+      const limit = words > PHRASE_MIN_WORDS ? TAIL_MAX + 4 : TAIL_MAX;
+      return chunk.length + 1 + last.length <= limit ? `${before}${NBSP}${last}${tail}` : all;
+    });
   }
   return out;
 }

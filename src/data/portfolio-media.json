@@ -1,12 +1,12 @@
 {
   "bundle": {
-    "bytes": 41876118,
-    "sha256": "18b8a30574ffd2abb5ee1dde75c1b92b4e9f6b9d97e139d2e1b16ecd58539f2e"
+    "bytes": 41021448,
+    "sha256": "7f3d98e1d1a10dcf7a31139187b45691277428f333a6a8f802128f6b5531c0cf"
   },
   "archives": {
     "stage10": {
       "name": "STAGE-10-MEDIA.zip",
-      "sha256": "6fc79cc7b2a27f2218e39879fd9146d3dde285e1584d628c87ca148489248fc6"
+      "sha256": "90d739eb1d16b9b951d29a17b1b9e8f21c8ce0d1e347c7d61cde69418011ae3f"
     }
   },
   "assets": {
@@ -28,15 +28,15 @@
     "s10-pp-catalog-en-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-catalog-en-mobile.mp4",
-      "sha256": "d536d1c3ee23c1a9186bc4371673b9f3a55b775df32d60557d49cc095e0d9e3f",
+      "sha256": "f52b33f9185b1685c9b0814bf999abca1839a3f4d814205c9546bc4993cfda13",
       "width": 780,
       "height": 1688,
-      "seconds": 17.23
+      "seconds": 12.67
     },
     "s10-pp-catalog-en-mobile-poster": {
       "archive": "stage10",
       "member": "stage10/pp-catalog-en-mobile-poster.jpg",
-      "sha256": "0d5ae45853560b89965d6900364ef2e659c7435c40c6717b62b9899fd679ec3b",
+      "sha256": "47147685a66eb122c8c99830211c78cab53c4dab0b3451f3925a5b9e6db33599",
       "width": 780,
       "height": 1688
     },
@@ -58,15 +58,15 @@
     "s10-pp-catalog-ru-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-catalog-ru-mobile.mp4",
-      "sha256": "4033552469729de11908083cadf0cbfeb9b3d11b3f51cac9534fc9eb42bd267b",
+      "sha256": "3cbee9c53255dd73ebfff9354fc1c5213a1799eb47a16256db2b1700273d8209",
       "width": 780,
       "height": 1688,
-      "seconds": 17.23
+      "seconds": 12.67
     },
     "s10-pp-catalog-ru-mobile-poster": {
       "archive": "stage10",
       "member": "stage10/pp-catalog-ru-mobile-poster.jpg",
-      "sha256": "580938275ef0f8405c4381032011b132f2da2a179e68c26c64c8e3d58901ddaa",
+      "sha256": "6a8746d08450f7ccf1e6ff0cf53a32829b3b7689316a0b8ffc8302c1383dedcb",
       "width": 780,
       "height": 1688
     },
@@ -148,15 +148,15 @@
     "s10-pp-resolution-en-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-resolution-en-mobile.mp4",
-      "sha256": "ac674554bef2eea4cb23915e7cd47fe59a05448ae98d11205a8e9e62f3b15978",
+      "sha256": "7653e6f5c6801613a2d7a36af18cdac76c96ad52540daa60fdee7a863407ee10",
       "width": 780,
       "height": 1688,
-      "seconds": 20.33
+      "seconds": 16.4
     },
     "s10-pp-resolution-en-mobile-poster": {
       "archive": "stage10",
       "member": "stage10/pp-resolution-en-mobile-poster.jpg",
-      "sha256": "d47b495a9b9f00cb46680553590c4c971c0eaeb998279ecf09c6649bf70d0b19",
+      "sha256": "bcb00aa63cc8ea2f359ffdeb7a024fb2e6ca4fd6f01075755bb46f1ba0ba051e",
       "width": 780,
       "height": 1688
     },
@@ -178,15 +178,15 @@
     "s10-pp-resolution-ru-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-resolution-ru-mobile.mp4",
-      "sha256": "93828c69098a9db300d9b6ec01b517065d4217e93d02cd72ce86971718848e63",
+      "sha256": "7420d1f5d7ceafa0b80191e7826bef36d9c63dc346f6c40e80ab7ed8d8a703b5",
       "width": 780,
       "height": 1688,
-      "seconds": 20.23
+      "seconds": 16.4
     },
     "s10-pp-resolution-ru-mobile-poster": {
       "archive": "stage10",
       "member": "stage10/pp-resolution-ru-mobile-poster.jpg",
-      "sha256": "6fd9c7b9d9b9e749fa9edb9e90bedfe8ee28b1d7f38b421d0c2f57c74862d07d",
+      "sha256": "e26cd4707f5badd4ca506a1bc98a347c571c605b810923af14219dce4b975d09",
       "width": 780,
       "height": 1688
     },
@@ -534,9 +534,9 @@
     "s10-pp-cover-en-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-cover-en-mobile.webp",
-      "sha256": "25aa0b3c8ad32198bc1172e48ffb51f78d3996b98d53bc9cee22f0b236610ed1",
+      "sha256": "3c8d89beb648ee3aa4ec2cc2b558f5b8abc569fc86e6f0bb0fd32ee9b1dc6600",
       "width": 780,
-      "height": 1620
+      "height": 1584
     },
     "s10-pp-cover-ru-desktop": {
       "archive": "stage10",
@@ -548,9 +548,9 @@
     "s10-pp-cover-ru-mobile": {
       "archive": "stage10",
       "member": "stage10/pp-cover-ru-mobile.webp",
-      "sha256": "5830a21843785f3b85972ee03d1f0287825a929c05dae0e3873ae017951c0652",
+      "sha256": "0f62f28a6e77f4a54809a0ee62401be2b5aca10d8b502b18c3f5505b23d0da1a",
       "width": 780,
-      "height": 1620
+      "height": 1584
     },
     "s10-pp-line19-en-desktop": {
       "archive": "stage10",

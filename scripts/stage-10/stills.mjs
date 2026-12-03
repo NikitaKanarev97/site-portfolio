@@ -76,8 +76,9 @@ for (const locale of ['en', 'ru']) {
   } });
   jobs.push({ id: `pp-cover-${locale}-mobile`, viewport: [390, 844], touch: true, async run(page) {
     await page.goto(ppPath(locale, 'catalog?category=ip-cameras&sort=availability&resolution=4-mp'), { waitUntil: 'networkidle' });
-    const second = await page.evaluate(() => { const names = [...document.querySelectorAll('[data-slot="product-row-name"]')].filter(e => e.getBoundingClientRect().width); const row = names[1].closest('li,article,[data-slot$="row"],[role=row]') ?? names[1].parentElement; return row.getBoundingClientRect().bottom + scrollY; });
-    return { x: 0, y: 0, right: 390, bottom: second + 12 };
+    // End under the second product's Add button: a whole card, and nothing of the third.
+    const second = await page.evaluate(() => { const adds = [...document.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width && /^(Add .* to cart|Добавить в корзину)/.test(b.getAttribute('aria-label') ?? '')); return adds[1].getBoundingClientRect().bottom + scrollY; });
+    return { x: 0, y: 0, right: 390, bottom: second + 1 };
   } });
   // Partner Portal · line 19 decision with the detecting recorder selected, before Apply.
   for (const [device, viewport] of [['desktop', [1280, 800]], ['mobile', [390, 844]]]) {

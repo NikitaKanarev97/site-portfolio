@@ -1,0 +1,335 @@
+{
+  "base": "http://127.0.0.1:4611",
+  "results": [
+    {
+      "name": "en home: three case cards",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "en home: every card has a cover",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en home: no viewer trigger on Home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en home: one link per card, no nested interactive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en home: covers loaded",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"density\":2.05},{\"ok\":true,\"density\":4.27},{\"ok\":true,\"density\":4.52}]"
+    },
+    {
+      "name": "en home: click on cover 0 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/work/partner-portal/"
+    },
+    {
+      "name": "en home: click on cover 1 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/work/agent-ops/"
+    },
+    {
+      "name": "en home: click on cover 2 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/work/learn/"
+    },
+    {
+      "name": "en home: selecting card text does not navigate",
+      "ok": true,
+      "detail": "selection=\"Review an AI agent’s commitmen\""
+    },
+    {
+      "name": "en home: Ctrl+click opens the case in a new tab",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/work/learn/"
+    },
+    {
+      "name": "en home: keyboard focus is visible on the card",
+      "ok": true,
+      "detail": "solid"
+    },
+    {
+      "name": "en home: Enter on the card link opens the case",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 390: tap on the Agent Ops cover opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/work/agent-ops/"
+    },
+    {
+      "name": "en 390: phone covers are 2× (density ≥ 1.9)",
+      "ok": true,
+      "detail": "[2.26,2.26,2]"
+    },
+    {
+      "name": "en portal: no “actual size” control anywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en viewer: image fits the screen without cropping",
+      "ok": true,
+      "detail": "{\"w\":1408,\"h\":503,\"vw\":1440,\"vh\":900,\"inside\":true}"
+    },
+    {
+      "name": "en viewer: single compact close with aria-label",
+      "ok": true,
+      "detail": "Close image"
+    },
+    {
+      "name": "en viewer: page scroll is locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en viewer: Esc closes and focus returns to the trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en viewer: click on the dimmed area closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en viewer: the frame itself opens the viewer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 1440 /work/partner-portal/: 3 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-pp-catalog-en-desktop.mp4 0.62/12.2s Play walkthrough · 0:12\",\"s10-pp-resolution-en-desktop.mp4 0.62/20.87s Play walkthrough · 0:21\",\"s10-pp-purchase-en-desktop.mp4 0.62/16.83s Play walkthrough · 0:17\"]"
+    },
+    {
+      "name": "en 1440 /work/partner-portal/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 1440 /work/agent-ops/: 2 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-ao-source-en-desktop.mp4 0.62/13.63s Play walkthrough · 0:14\",\"s10-ao-verdict-en-desktop.mp4 0.61/19.17s Play walkthrough · 0:19\"]"
+    },
+    {
+      "name": "en 1440 /work/agent-ops/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 1440 /work/learn/: 1 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-learn-complete-en-desktop.mp4 0.62/17.43s Play walkthrough · 0:17\"]"
+    },
+    {
+      "name": "en 1440 /work/learn/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 390 /work/partner-portal/: 3 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-pp-catalog-en-mobile.mp4 0.61/12.67s Play walkthrough · 0:13\",\"s10-pp-resolution-en-mobile.mp4 0.62/16.4s Play walkthrough · 0:16\",\"s10-pp-purchase-en-mobile.mp4 0.62/12.17s Play walkthrough · 0:12\"]"
+    },
+    {
+      "name": "en 390 /work/partner-portal/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 390 /work/agent-ops/: 2 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-ao-source-en-mobile.mp4 0.62/10.7s Play walkthrough · 0:11\",\"s10-ao-verdict-en-mobile.mp4 0.62/19.97s Play walkthrough · 0:20\"]"
+    },
+    {
+      "name": "en 390 /work/agent-ops/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en 390 /work/learn/: 1 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-learn-complete-en-mobile.mp4 0.61/13.87s Play walkthrough · 0:14\"]"
+    },
+    {
+      "name": "en 390 /work/learn/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru home: three case cards",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "ru home: every card has a cover",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru home: no viewer trigger on Home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru home: one link per card, no nested interactive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru home: covers loaded",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"density\":2.05},{\"ok\":true,\"density\":4.27},{\"ok\":true,\"density\":4.52}]"
+    },
+    {
+      "name": "ru home: click on cover 0 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/ru/work/partner-portal/"
+    },
+    {
+      "name": "ru home: click on cover 1 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/ru/work/agent-ops/"
+    },
+    {
+      "name": "ru home: click on cover 2 opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/ru/work/learn/"
+    },
+    {
+      "name": "ru home: selecting card text does not navigate",
+      "ok": true,
+      "detail": "selection=\"Проверка обещаний ИИ-агента по\""
+    },
+    {
+      "name": "ru home: Ctrl+click opens the case in a new tab",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/ru/work/learn/"
+    },
+    {
+      "name": "ru home: keyboard focus is visible on the card",
+      "ok": true,
+      "detail": "solid"
+    },
+    {
+      "name": "ru home: Enter on the card link opens the case",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 390: tap on the Agent Ops cover opens the case",
+      "ok": true,
+      "detail": "http://127.0.0.1:4611/ru/work/agent-ops/"
+    },
+    {
+      "name": "ru 390: phone covers are 2× (density ≥ 1.9)",
+      "ok": true,
+      "detail": "[2.26,2.26,2]"
+    },
+    {
+      "name": "ru portal: no “actual size” control anywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru viewer: image fits the screen without cropping",
+      "ok": true,
+      "detail": "{\"w\":1408,\"h\":503,\"vw\":1440,\"vh\":900,\"inside\":true}"
+    },
+    {
+      "name": "ru viewer: single compact close with aria-label",
+      "ok": true,
+      "detail": "Закрыть изображение"
+    },
+    {
+      "name": "ru viewer: page scroll is locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru viewer: Esc closes and focus returns to the trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru viewer: click on the dimmed area closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru viewer: the frame itself opens the viewer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 1440 /work/partner-portal/: 3 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-pp-catalog-ru-desktop.mp4 0.62/12.2s Смотреть видео · 0:12\",\"s10-pp-resolution-ru-desktop.mp4 0.62/21.03s Смотреть видео · 0:21\",\"s10-pp-purchase-ru-desktop.mp4 0.62/16.77s Смотреть видео · 0:17\"]"
+    },
+    {
+      "name": "ru 1440 /work/partner-portal/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 1440 /work/agent-ops/: 2 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-ao-source-ru-desktop.mp4 0.61/13.8s Смотреть видео · 0:14\",\"s10-ao-verdict-ru-desktop.mp4 0.61/18.83s Смотреть видео · 0:19\"]"
+    },
+    {
+      "name": "ru 1440 /work/agent-ops/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 1440 /work/learn/: 1 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-learn-complete-ru-desktop.mp4 0.62/16.63s Смотреть видео · 0:17\"]"
+    },
+    {
+      "name": "ru 1440 /work/learn/: desktop recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 390 /work/partner-portal/: 3 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-pp-catalog-ru-mobile.mp4 0.61/12.67s Смотреть видео · 0:13\",\"s10-pp-resolution-ru-mobile.mp4 0.62/16.4s Смотреть видео · 0:16\",\"s10-pp-purchase-ru-mobile.mp4 0.61/12.13s Смотреть видео · 0:12\"]"
+    },
+    {
+      "name": "ru 390 /work/partner-portal/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 390 /work/agent-ops/: 2 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-ao-source-ru-mobile.mp4 0.62/10.67s Смотреть видео · 0:11\",\"s10-ao-verdict-ru-mobile.mp4 0.61/19.8s Смотреть видео · 0:20\"]"
+    },
+    {
+      "name": "ru 390 /work/agent-ops/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ru 390 /work/learn/: 1 players start on request, muted, native controls, label = file length",
+      "ok": true,
+      "detail": "[\"s10-learn-complete-ru-mobile.mp4 0.61/13.9s Смотреть видео · 0:14\"]"
+    },
+    {
+      "name": "ru 390 /work/learn/: phone recording is served",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
