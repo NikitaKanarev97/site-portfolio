@@ -62,7 +62,8 @@ const clip = {
       <details class="learning__comparison">
         <summary class="portfolio-link portfolio-link--accent">{c.comparison}</summary>
         <p class="portfolio-prose">{c.comparisonText}</p>
-        <div class="learning__pair">
+        {/* Stage 10.4.1: the 8B project frames are 1× captures; cap each column at the frame's own width so it is never upscaled. */}
+        <div class="learning__pair" style={`--learning-pair-native:${media['project-before'][narrow].width}px`}>
           <PortfolioMedia {copy} asset={media['project-before'][narrow]} label={c.before} alt={c.beforeAlt} />
           <PortfolioMedia {copy} asset={media['project-after'][narrow]} label={c.after} alt={c.afterAlt} />
         </div>
@@ -101,10 +102,10 @@ const clip = {
   .learning__comparison summary { display: list-item; inline-size: fit-content; padding-block: var(--space-3); cursor: pointer; }
   .learning__comparison summary::marker { color: currentColor; }
   .learning__comparison p { margin-block-start: var(--space-2); }
-  .learning__pair { display: grid; gap: var(--space-4); inline-size: min(100%, var(--portfolio-reader)); margin-block: var(--space-4); }
+  .learning__pair { display: grid; grid-template-columns: minmax(0, var(--learning-pair-native, 1fr)); gap: var(--space-4); inline-size: min(100%, var(--portfolio-reader)); margin-block: var(--space-4); }
   .learning__outcome { margin-block-start: var(--space-4); }
   @media (--bp-md) {
-    .learning__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .learning__pair { grid-template-columns: repeat(2, minmax(0, var(--learning-pair-native, 1fr))); }
   }
   @media (--bp-lg) {
     .learning__opening {

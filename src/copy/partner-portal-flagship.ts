@@ -45,7 +45,7 @@ export function partnerPortalFlagship(locale: Locale) {
           {
             term: t('Five ways to show stock', 'Пять способов показать остатки'),
             value: t(
-              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version has one Available column and a separate warehouse setting. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
+              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version has one Available column and a separate warehouse setting. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
               'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: колонки складов с прокруткой, основной склад и региональные, одну колонку с деталями в боковой панели или всплывающем окне. В прод ушли одна колонка «Доступно» и отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
             ),
           },
@@ -102,11 +102,11 @@ export function partnerPortalFlagship(locale: Locale) {
     catalog: {
       title: t('Compare and buy from the catalog row', 'Сравнить и выбрать товар в строке каталога'),
       text: t(
-        'In the 2025 catalog, a row showed the name, code, prices and stock, but no specs. In 2026 I put resolution, lens type, stock and quantity in the same row. The 4 MP filter narrows eight cameras to five. The buyer adds two units from the row and sees an immediate confirmation, with the quantity still visible.',
+        'In the 2025 catalog, a row showed the name, code, prices and stock, but no specs. In 2026 I put resolution, lens type, stock and quantity in the same row. The 4 MP filter narrows eight cameras to five. The buyer adds two units from the row and sees an immediate confirmation, with the quantity still visible.',
         'В каталоге 2025 года строка показывала название, код, цены и остаток, но не характеристики. В 2026 году я собрал разрешение, тип объектива, остаток и количество в одной строке. Фильтр «4 Мп» оставляет пять камер из восьми. Закупщик добавляет две единицы из строки и тут же видит подтверждение и добавленное количество.',
       ),
       label: t('Catalog interaction', 'Работа с каталогом'),
-      caption: t('Starts on all eight cameras: filter by 4 MP, set two units and add them from the row.', 'Начало — все восемь камер. Фильтр «4 Мп», две единицы и добавление прямо из строки.'),
+      caption: t('Starts on all eight cameras: filter by 4 MP, set two units and add them from the row.', 'Начало — все восемь камер. Фильтр «4 Мп», две единицы и добавление прямо из строки.'),
     },
     decision: {
       title: t('Let the buyer confirm the replacement', 'Закупщик подтверждает замену'),

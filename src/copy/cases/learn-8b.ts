@@ -50,8 +50,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     comparison: t('Compare the mobile overview before and after', 'Сравнить мобильный обзор до и после'),
     comparisonText: t(
-      'In the separate System Design program, the guest overview shrank from 451 to 365 px at a 390 px viewport. The Start button and sign-in note both fit in the first screen.',
-      'В отдельной программе «Проектирование» высота гостевого паспорта при ширине экрана 390 px уменьшилась с 451 до 365 px. Кнопка старта и условие входа теперь видны на первом экране.',
+      'In the separate System Design program, the guest overview shrank from 451 to 365 px at a 390 px viewport. The Start button and sign-in note both fit in the first screen.',
+      'В отдельной программе «Проектирование» высота гостевого паспорта при ширине экрана 390 px уменьшилась с 451 до 365 px. Кнопка старта и условие входа теперь видны на первом экране.',
     ),
     before: t('Before', 'До'),
     beforeAlt: t(
