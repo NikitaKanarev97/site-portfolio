@@ -31,11 +31,12 @@ const split = variants.length > 1;
   <figure class="portfolio-clip">
     {sourceLabel && <p class="portfolio-player__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
     {variants.map(({ key, clip, poster }) => {
-      const duration = creative ? undefined : clipDuration(clip);
+      const duration = clipDuration(clip);
       return (
         <portfolio-player class:list={['portfolio-player', split && `portfolio-player--${key}`, creative && 'portfolio-player--creative']}
           data-src={clip.src} data-loading={copy.loading} data-creative={creative ? '' : undefined}
           data-narrow-src={creative ? narrowClip?.src : undefined} data-narrow-media={creative && narrowClip ? narrowMedia : undefined}
+          data-wide-duration={creative ? duration : undefined} data-narrow-duration={creative ? clipDuration(narrowClip) : undefined}
           data-wide-ratio={creative ? `${clip.width}/${clip.height}` : undefined}
           data-narrow-ratio={creative && narrowClip ? `${narrowClip.width}/${narrowClip.height}` : undefined}
           data-error={copy.videoError}
@@ -47,25 +48,36 @@ const split = variants.length > 1;
                   {narrowPoster && <source media={narrowMedia} srcset={narrowPoster.src} width={narrowPoster.width} height={narrowPoster.height} />}
                   <img src={poster.src} alt="" width={poster.width} height={poster.height} loading="lazy" decoding="async" />
                 </picture>
-                <video aria-label={label} aria-describedby={descriptionId} aria-hidden="true" muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>
               </div>
             ) : <video aria-label={label} aria-describedby={descriptionId} poster={poster.src} muted playsinline preload="none" tabindex="-1" width={clip.width} height={clip.height}></video>}
             {/* C01: the launch control is its own row under the picture, so it never covers product data at any width. */}
             <div class="portfolio-player__bar" data-video-bar hidden>
-              <button class="portfolio-player__play" type="button" data-video-play
+              <button class="portfolio-player__play" type="button" data-video-play aria-haspopup={creative ? 'dialog' : undefined}
+                data-start-name={`${copy.play}: ${label}`} data-retry-name={`${copy.videoRetry}: ${label}`}
                 aria-label={`${copy.play}: ${label}${duration ? ` · ${duration}` : ''}`}
                 data-retry-label={`${copy.videoRetry}: ${label}${duration ? ` · ${duration}` : ''}`}>
                 <span class="portfolio-player__glyph" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
                 </span>
-                <span class="portfolio-player__label"><span data-video-start-label>{copy.play}</span><span data-video-retry-label hidden>{copy.videoRetry}</span>{!creative && duration && <span class="portfolio-player__time"> · {duration}</span>}</span>
+                <span class="portfolio-player__label"><span data-video-start-label>{copy.play}</span><span data-video-retry-label hidden>{copy.videoRetry}</span>{duration && <span class="portfolio-player__time" data-video-duration> · {duration}</span>}</span>
               </button>
-              {creative && <button class="portfolio-player__play" type="button" data-video-close hidden
-                aria-label={`${closeLabel} · ${label}`}><span class="portfolio-player__label">{closeLabel}</span></button>}
             </div>
           </div>
           {creative && <div class="portfolio-player__action"><slot name="action" /></div>}
-          <p role="status" class="ds-body-sm portfolio-player__status" data-video-status tabindex="-1"></p>
+          {creative ? (
+            <dialog class="portfolio-player__dialog" aria-label={label}>
+              <div class="portfolio-player__expanded">
+                <header class="portfolio-player__dialog-bar">
+                  <p class="ds-heading-xl">{label}</p>
+                  <button class="portfolio-player__close" type="button" data-video-close autofocus
+                    aria-label={`${closeLabel} · ${label}`}>{closeLabel}</button>
+                </header>
+                <video aria-label={label} aria-describedby={descriptionId} muted playsinline preload="none"
+                  tabindex="-1" width={clip.width} height={clip.height}></video>
+                <p role="status" class="ds-body-sm portfolio-player__status" data-video-status tabindex="-1"></p>
+              </div>
+            </dialog>
+          ) : <p role="status" class="ds-body-sm portfolio-player__status" data-video-status tabindex="-1"></p>}
           <p role="alert" class="portfolio-player__error" data-video-error></p>
           <noscript><p>{copy.videoNoScript}</p></noscript>
         </portfolio-player>
@@ -86,6 +98,9 @@ const split = variants.length > 1;
       const { signal } = listeners;
       const video = this.querySelector('video')!;
       const play = this.querySelector<HTMLButtonElement>('[data-video-play]')!;
+      const dialog = this.querySelector('dialog');
+      const poster = this.querySelector('.portfolio-player__visual');
+      const durationText = this.querySelector('[data-video-duration]');
       const close = this.querySelector<HTMLButtonElement>('[data-video-close]');
       const startLabel = this.querySelector<HTMLElement>('[data-video-start-label]')!;
       const retryLabel = this.querySelector<HTMLElement>('[data-video-retry-label]')!;
@@ -97,34 +112,37 @@ const split = variants.length > 1;
       const narrow = this.dataset.narrowMedia ? matchMedia(this.dataset.narrowMedia) : undefined;
       let attempt: symbol | undefined;
 
+      const updateDuration = (retry: boolean) => {
+        const duration = narrow?.matches ? this.dataset.narrowDuration : this.dataset.wideDuration;
+        const suffix = duration ? ` · ${duration}` : '';
+        if (durationText) durationText.textContent = suffix;
+        play.setAttribute('aria-label', (retry ? play.dataset.retryName : play.dataset.startName) + suffix);
+      };
       const showAction = () => {
         const retry = Boolean(error.textContent);
         startLabel.hidden = retry;
         retryLabel.hidden = !retry;
-        play.setAttribute('aria-label', retry ? play.dataset.retryLabel! : initialLabel);
+        if (dialog) updateDuration(retry);
+        else play.setAttribute('aria-label', retry ? play.dataset.retryLabel! : initialLabel);
         play.hidden = false;
-        if (close) close.hidden = true;
         bar.hidden = false;
       };
       const reset = (announceError: boolean, returnFocus = false) => {
         attempt = undefined;
-        const restoreFocus = returnFocus || document.activeElement === status || document.activeElement === video;
+        const restoreFocus = returnFocus || dialog?.open || document.activeElement === status || document.activeElement === video;
+        if (dialog?.open) dialog.close();
         if (video.hasAttribute('src')) {
           video.removeAttribute('src');
           video.load();
         }
-        if (group) {
-          delete this.dataset.playing;
-          this.style.removeProperty('--playback-ratio');
-          video.setAttribute('aria-hidden', 'true');
-        }
+        delete this.dataset.playing;
+        dialog?.style.removeProperty('--playback-ratio');
         video.controls = false;
         video.tabIndex = -1;
         if (announceError) error.textContent = this.dataset.error!;
         showAction();
         if (restoreFocus) {
           play.focus({ preventScroll: true });
-          if (group) play.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         }
         status.textContent = '';
       };
@@ -135,9 +153,16 @@ const split = variants.length > 1;
         const current = Symbol();
         attempt = current;
         status.textContent = this.dataset.loading ?? '';
-        status.focus({ preventScroll: true });
-        bar.hidden = true;
         const mobileSource = narrow?.matches && this.dataset.narrowSrc;
+        if (dialog) {
+          // The file and its dimensions stay fixed while rotating or resizing an open player.
+          const ratio = mobileSource ? this.dataset.narrowRatio : this.dataset.wideRatio;
+          dialog.style.setProperty('--playback-ratio', ratio!);
+          dialog.showModal();
+        } else {
+          status.focus({ preventScroll: true });
+          bar.hidden = true;
+        }
         video.src = mobileSource || this.dataset.src!;
         video.muted = true;
 
@@ -150,28 +175,20 @@ const split = variants.length > 1;
           return;
         }
         if (attempt !== current) return;
-        if (group) {
-          // Keep the loaded file and its frame ratio together through resize and rotation.
-          const ratio = mobileSource ? this.dataset.narrowRatio : this.dataset.wideRatio;
-          this.style.setProperty('--playback-ratio', ratio!);
-          this.dataset.playing = '';
-          video.removeAttribute('aria-hidden');
-        }
+        if (dialog) this.dataset.playing = '';
         video.controls = true;
         video.tabIndex = 0;
-        if (close) {
-          play.hidden = true;
-          close.hidden = false;
-          bar.hidden = false;
-        }
-        if (document.activeElement === status) {
-          video.focus({ preventScroll: true });
-          if (group) video.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-        }
+        if (!dialog && document.activeElement === status) video.focus({ preventScroll: true });
         status.textContent = '';
         error.textContent = '';
       }, { signal });
+      poster?.addEventListener('click', () => play.click(), { signal });
       close?.addEventListener('click', () => reset(false, true), { signal });
+      dialog?.addEventListener('cancel', event => {
+        event.preventDefault();
+        reset(false, true);
+      }, { signal });
+      narrow?.addEventListener('change', () => updateDuration(Boolean(error.textContent)), { signal });
       video.addEventListener('error', () => {
         if (attempt && video.error) reset(true);
       }, { signal });
@@ -185,7 +202,7 @@ const split = variants.length > 1;
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) video.pause();
       });
-      observer.observe(video);
+      if (!dialog) observer.observe(video);
       addEventListener('pagehide', () => video.pause(), { signal });
       this.cleanup = () => {
         listeners.abort();
@@ -201,6 +218,57 @@ const split = variants.length > 1;
 <style>
   .portfolio-clip { min-inline-size: 0; }
   .portfolio-player { display: block; }
+  .portfolio-player__dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    border: 0;
+    padding: var(--space-2);
+    background: var(--surface-default);
+    color: var(--text-default);
+    border-radius: var(--portfolio-media-radius);
+    max-inline-size: calc(100% - var(--space-4));
+    max-block-size: calc(100% - var(--space-4));
+  }
+  .portfolio-player__dialog::backdrop { background: var(--surface-inverse); opacity: 0.86; }
+  .portfolio-player__expanded {
+    display: grid;
+    gap: var(--space-2);
+    inline-size: min(var(--portfolio-max), calc(100vw - var(--space-8)),
+      max(16rem, calc((100dvh - var(--space-24)) * var(--playback-ratio))));
+  }
+  .portfolio-player__dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-inline: var(--space-1);
+  }
+  .portfolio-player__close {
+    min-block-size: var(--portfolio-touch);
+    padding-inline: var(--space-2);
+    border-radius: var(--portfolio-media-radius);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .portfolio-player .portfolio-player__dialog video {
+    inline-size: min(100%, max(1px, calc((100dvh - var(--space-24)) * var(--playback-ratio))));
+    aspect-ratio: var(--playback-ratio);
+    margin-inline: auto;
+    object-fit: contain;
+    background: var(--portfolio-field);
+    border-radius: var(--portfolio-media-radius);
+  }
+  .portfolio-player__dialog .portfolio-player__status {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    background: var(--surface-default);
+    border-radius: var(--portfolio-media-radius);
+  }
+  .portfolio-player__dialog .portfolio-player__status:not(:empty) { padding: var(--space-2); }
+  .portfolio-player__dialog .portfolio-player__status:empty { display: none; }
+  :global(html:has(.portfolio-player__dialog[open])) { overflow: hidden; }
   .portfolio-player__source { margin-block-end: var(--space-2); }
   .portfolio-player__frame {
     position: relative;

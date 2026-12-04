@@ -18,28 +18,15 @@ function verifiedFile(path, sha256) {
   return stat;
 }
 
-// Stage 10 (B02): historical DSSL frames are not cleared for publication. They are read only for a local
-// owner-review build (STAGE10_OWNER_REVIEW=1) from a gitignored list; the public build never sees them.
-function ownerReviewMedia() {
-  if (process.env.STAGE10_OWNER_REVIEW !== '1') return [];
-  const list = JSON.parse(readFileSync(new URL('../.tmp/owner-review-media.json', import.meta.url), 'utf8'));
-  return Object.entries(list).map(([id, asset]) => {
-    const name = id + extname(asset.path);
-    const { size, mtimeMs } = verifiedFile(asset.path, asset.sha256);
-    return [name, { path: asset.path, sha256: asset.sha256, type: types[extname(asset.path)], size, mtimeMs, id, width: asset.width, height: asset.height, ownerReview: true }];
-  });
-}
-
 export function readCandidateMedia() {
   for (const asset of learn.assets) verifiedFile(asset.destinationPath, asset.sha256);
-  const owner = ownerReviewMedia();
-  return new Map([...owner, ...Object.entries(lock.assets).map(([id, asset]) => {
+  return new Map(Object.entries(lock.assets).map(([id, asset]) => {
     const ext = extname(asset.member);
     const name = id + ext;
     const path = `${portfolioMediaDir}/${name}`;
     const { size, mtimeMs } = verifiedFile(path, asset.sha256);
     return [name, { path, sha256: asset.sha256, type: types[ext], size, mtimeMs, id, width: asset.width, height: asset.height, seconds: asset.seconds }];
-  })]);
+  }));
 }
 
 export function writeCandidateMedia(assets, dir) {
@@ -55,7 +42,7 @@ export function writeCandidateMedia(assets, dir) {
 }
 
 export function reviewMediaMetadata(assets) {
-  return Object.fromEntries([...assets].map(([name, a]) => [a.id, { src: prefix + name, width: a.width, height: a.height, ...(a.seconds ? { seconds: a.seconds } : {}), ...(a.ownerReview ? { ownerReview: true } : {}) }]));
+  return Object.fromEntries([...assets].map(([name, a]) => [a.id, { src: prefix + name, width: a.width, height: a.height, ...(a.seconds ? { seconds: a.seconds } : {}) }]));
 }
 
 export function serveReviewMedia(assets) {

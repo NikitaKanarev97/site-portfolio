@@ -8,7 +8,7 @@ import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
-import { reviewAsset, stage10Asset } from '../../lib/portfolio-review';
+import { stage10Asset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 
 interface Props { locale: Locale; title: string; description: string }
@@ -23,15 +23,9 @@ const clip = (scene: string) => ({
   narrowClip: s10(`pp-${scene}-${locale}-mobile`), narrowPoster: s10(`pp-${scene}-${locale}-mobile-poster`),
 });
 const history = story.stages;
-// B02: historical frames exist only in a local owner-review build (STAGE10_OWNER_REVIEW=1); the public build has none,
-// so the three-generation comparison renders only when every historical frame is present.
-const g = story.generations;
-const era3 = (kind: string) => kind === 'cover' ? s10(`pp-cover-${locale}-desktop`) : s10(`pp-resolution-${locale}-desktop-poster`);
-const generations = g.rows.map(row => ({
-  ...row,
-  assets: row.images.map((id, i) => i < 2 ? reviewAsset(id) : era3(id)),
-}));
-const showGenerations = generations.every(row => row.assets.every(Boolean));
+const inherited = story.inherited;
+const historyCatalog = { src: '/media/partner-portal/history-l1-catalog.webp', width: 2690, height: 1005 };
+const historyCart = { src: '/media/partner-portal/history-l1-cart.webp', width: 2130, height: 1185 };
 const [onSelect, onConfirm] = story.decision.options;
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
@@ -60,29 +54,13 @@ const [onSelect, onConfirm] = story.decision.options;
       ))}
     </div>
 
-    {showGenerations && (
-      <section class="procurement__generations" id="generations" tabindex="-1" data-portfolio-anchor aria-labelledby="generations-title">
-        <p class="procurement__owner-flag ds-body-sm">{story.ownerReview}</p>
-        <div class="procurement__chapter-copy">
-          <h2 class="ds-section-portfolio" id="generations-title">{g.title}</h2>
-          <p class="portfolio-prose">{g.text}</p>
-        </div>
-        {generations.map(row => (
-          <div class="procurement__gen">
-            <h3 class="ds-heading-3xl" id={`gen-${row.id}`}>{row.title}</h3>
-            <ol class="procurement__gen-grid" style={`--gen-cols:${row.assets.map(a => `${(a!.width / a!.height).toFixed(3)}fr`).join(' ')}`}>
-              {row.assets.map((asset, i) => (
-                <li>
-                  <PortfolioMedia {copy} {asset} viewer label={g.eras[i]} caption={row.notes[i]}
-                    alt={row.alts[i]} />
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-        <p class="ds-body-sm portfolio-muted">{g.source}</p>
-      </section>
-    )}
+    <section class="procurement__inherited" aria-labelledby="inherited-title">
+      <h2 class="ds-heading-2xl" id="inherited-title">{inherited.title}</h2>
+      <div class="procurement__inherited-frames">
+        <PortfolioMedia {copy} asset={historyCatalog} nativeSize {...inherited.catalog} />
+        <PortfolioMedia {copy} asset={historyCart} nativeSize {...inherited.cart} />
+      </div>
+    </section>
 
     <section class="procurement__rework" id="rework" tabindex="-1" data-portfolio-anchor aria-labelledby="rework-title">
       <header class="procurement__period">
@@ -175,18 +153,8 @@ const [onSelect, onConfirm] = story.decision.options;
   }
   .procurement__stage-copy > * + * { margin-block-start: var(--space-2); }
   .procurement__step { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-  /* B02 addendum: owner-only comparison. Frames in a row share one height (columns sized by aspect ratio). */
-  .procurement__generations { display: grid; gap: var(--space-6); border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-4); }
-  .procurement__gen { display: grid; gap: var(--space-4); }
-  .procurement__gen-grid { display: grid; gap: var(--space-6) var(--space-4); list-style: none; padding: 0; margin: 0; }
-  .procurement__generations .procurement__owner-flag {
-    justify-self: start;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--portfolio-media-radius);
-    color: var(--text-default);
-    background: var(--portfolio-field);
-    box-shadow: inset 0 0 0 var(--border-width) var(--border-default);
-  }
+  .procurement > .procurement__inherited { margin-block-start: var(--portfolio-rhythm); }
+  .procurement__inherited, .procurement__inherited-frames { display: grid; gap: var(--space-4); }
   .procurement__rework, .procurement__system, .procurement__closing {
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);
@@ -232,9 +200,8 @@ const [onSelect, onConfirm] = story.decision.options;
     .procurement__sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (--bp-lg) {
-    /* The two earlier stages are text, side by side as one before/after. */
     .procurement__history { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); }
-    .procurement__gen-grid { grid-template-columns: var(--gen-cols); align-items: start; }
+    .procurement__inherited-frames { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
     .procurement__chapter-copy { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--portfolio-lane); align-items: baseline; }
     .procurement__chapter-copy > * + * { margin-block-start: 0; }
     /* B06: the accepted composition — wide row at reading width, the narrow row beside it. */

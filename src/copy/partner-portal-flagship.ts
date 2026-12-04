@@ -52,51 +52,19 @@ export function partnerPortalFlagship(locale: Locale) {
         ],
       },
     ],
-    // Stage 10.4.1 (B02 addendum): three generations side by side. Rendered only when the owner-review frames
-    // exist (STAGE10_OWNER_REVIEW=1); the public build keeps stages 1–2 as text. Sources: pages-default (2024 originals),
-    // Figma DSSL-b2b-V2 production pages (owner confirmed 03.12.2026 that this design shipped), 2026 rework 9d031b4e.
-    generations: {
-      title: t('Three generations of the same task', 'Три поколения одной задачи'),
-      text: t(
-        'The same two buying tasks in the original portal, in my shipped redesign and in the 2026 rework.',
-        'Две одинаковые задачи закупщика: в исходном кабинете, в моём редизайне, который ушёл в прод, и в переработке 2026 года.',
-      ),
-      eras: [t('2024 · before me', '2024 · до меня'), t('2025 · my redesign, shipped', '2025 · мой редизайн, в проде'), t('2026 · rework, synthetic data', '2026 · переработка, синтетика')],
-      rows: [
-        {
-          id: 'row',
-          title: t('A catalog row: from warehouse columns to a buying decision', 'Строка каталога: от колонок складов к решению о покупке'),
-          images: ['history-l1-catalog', 'history-l2-catalog', 'cover'],
-          notes: [
-            t('Every row starts with a quantity stepper. No photos. Stock is spread over five warehouse columns.', 'Каждая строка начинается со счётчика количества. Фото нет. Остатки разнесены по пяти колонкам складов.'),
-            t('The row action follows the purchase rule: Add to cart, Request, Contract or Notify me. One Available column with a warehouse setting. Tags mark project, promo and new items; a sold-out item offers alternatives.', 'Действие строки следует правилу покупки: «В корзину», «Запрос», «Договор» или «Уведомить». Одна колонка «Доступно» и настройка складов. Теги отмечают проектные, акционные и новые товары, у закончившегося есть аналоги.'),
-            t('The specs that differ sit in the row, the warehouse sits next to the stock, and quantity stays next to Add to cart.', 'Отличающиеся характеристики стоят в строке, склад — рядом с остатком, количество — рядом с «В корзину».'),
-          ],
-          alts: [
-            t('Original catalog list: a quantity stepper first, section, name, prices and five warehouse stock columns, no product photos.', 'Исходный каталог списком: счётчик количества первым, раздел, название, цены и пять колонок остатков по складам, без фото.'),
-            t('Shipped catalog design: row buttons Add to cart, Request, Contract and Notify me, product photos, status tags, one Available column, and alternatives under a sold-out item.', 'Вышедший дизайн каталога: кнопки строк «В корзину», «Запрос», «Договор», «Уведомить», фото, теги статуса, одна колонка «Доступно» и аналоги под закончившимся товаром.'),
-            t('2026 catalog: camera rows with resolution, lens and protection class, stock with its warehouse, and a quantity stepper next to Add to cart.', 'Каталог 2026 года: строки камер с разрешением, объективом и классом защиты, остаток со складом и счётчик рядом с «В корзину».'),
-          ],
-        },
-        {
-          id: 'replace',
-          title: t('Replacing an item: from one AI hint to the buyer’s choice', 'Замена позиции: от одной подсказки ИИ к выбору закупщика'),
-          images: ['history-l1-cart', 'history-l2-cart', 'resolution'],
-          notes: [
-            t('The cart offers one “best alternative” from an AI assistant that “is still learning and may make mistakes”, with a Replace button.', 'Корзина предлагает одну «лучшую альтернативу» от ИИ-помощника, который «пока только учится и может допускать ошибки», и кнопку «Заменить».'),
-            t('Several alternatives, each with its reason (better resolution, better sensitivity). A compatibility warning about the cabinet. Equipment and software are split into separate tabs, and a removed line can be restored.', 'Несколько аналогов, у каждого своя причина: «Лучше разрешение», «Лучше чувствительность». Предупреждение о совместимости со шкафом. Оборудование и ПО разнесены по вкладкам, удалённую строку можно восстановить.'),
-            t('Candidates for a specification line are compared on the attribute that differs. The buyer selects one and confirms with Apply.', 'Кандидаты для строки спецификации сравниваются по отличающемуся признаку. Закупщик выбирает модель и подтверждает «Применить».'),
-          ],
-          alts: [
-            t('Original cart: items with a “best alternative” hint, an AI assistant disclaimer and a Replace button.', 'Исходная корзина: позиции с подсказкой «Лучшая альтернатива», оговоркой ИИ-помощника и кнопкой «Заменить».'),
-            t('Shipped cart design: Equipment and software tabs, a restorable removed line, alternatives with reasons and Replace buttons, and a cabinet compatibility warning.', 'Вышедший дизайн корзины: вкладки оборудования и ПО, удалённая строка с «Восстановить», аналоги с причиной и кнопкой «Заменить», предупреждение о совместимости со шкафом.'),
-            t('2026 specification review: two recorders for line 19, KX-7608NXI-K2 with object detection selected and Apply to line 19 enabled.', 'Проверка спецификации 2026 года: два регистратора для строки 19, выбран KX-7608NXI-K2 с распознаванием, «Применить к строке 19» активно.'),
-          ],
-        },
-      ],
-      source: t('2024 frames: original Russian interface, captured Nov 1, 2024. 2025: production design in Figma (DSSL-b2b-V2). 2026: the rework on synthetic data.', '2024 — кадры исходного кабинета от 01.11.2024. 2025 — production-дизайн в Figma (DSSL-b2b-V2). 2026 — переработка на синтетических данных.'),
+    inherited: {
+      title: t('The inherited interface', 'Исходный интерфейс'),
+      catalog: {
+        label: t('Original catalog · 2024', 'Исходный каталог · 2024'),
+        alt: t('A dense catalog table with quantity controls, product names and five warehouse columns. Warehouse names and counts are masked.',
+          'Плотная таблица каталога со счётчиками, названиями товаров и пятью колонками складов. Названия складов и остатки скрыты.'),
+      },
+      cart: {
+        label: t('Original cart · 2024', 'Исходная корзина · 2024'),
+        alt: t('The dealer cart with product rows and an expanded suggested replacement. Item identifiers and quantities are masked.',
+          'Корзина дилера со списком товаров и раскрытой рекомендацией по замене. Коды товаров и количество скрыты.'),
+      },
     },
-    ownerReview: t('Local owner review only · not cleared for publication', 'Только локальный просмотр владельца · публикация не разрешена'),
     reworkStep: t('3 · 2026 rework · synthetic data', '3 · Переработка 2026 · синтетические данные'),
     rework: t("How I’d push it today", 'Как я развил бы решение сегодня'),
     catalog: {

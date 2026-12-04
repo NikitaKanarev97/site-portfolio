@@ -1,6 +1,6 @@
 import type { Locale } from '../copy/routes';
 
-export type ReviewAsset = { src: string; width: number; height: number; seconds?: number; ownerReview?: boolean };
+export type ReviewAsset = { src: string; width: number; height: number; seconds?: number };
 declare const __portfolioMedia: Readonly<Partial<Record<string, ReviewAsset>>>;
 
 export function reviewAsset(id: string): ReviewAsset | undefined {

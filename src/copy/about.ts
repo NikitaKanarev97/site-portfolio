@@ -32,7 +32,7 @@ export const about = {
     alt: `${NAME} — head-and-shoulders portrait against a plain background`,
   },
   contactLead: 'I’m interested in joining a product team.',
-  // Owner-approved wording from ia/authorization-copy.md §About.
+  // Owner reconfirmed these facts on 2026-12-04; see ia/authorization-copy.md and cv/fact-sheet.md.
   authorization: {
     heading: 'Work authorization',
     body:
