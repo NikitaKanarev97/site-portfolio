@@ -51,11 +51,10 @@ a{color:inherit;text-decoration:none}
 .entry-date span{padding:0 .7mm;color:var(--accent)}
 .entry-sub{margin-top:.9mm;font-size:7.45pt;line-height:1.34;color:var(--muted)}
 .bullets{list-style:none;margin-top:1.2mm}
-.bullets li{position:relative;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
-.bullets li:before{content:"";position:absolute;left:0;top:1.35mm;width:1.8mm;height:.55mm;background:var(--accent)}
+.bullets li{background:linear-gradient(var(--accent),var(--accent)) left 1.35mm / 1.8mm .55mm no-repeat;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
 
 .work-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
-.work{position:relative;padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
+.work{padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
 .work h3{font-size:8.5pt;line-height:1.2;letter-spacing:-.01em}
 .work h3 a{border-bottom:.4pt solid var(--ink)}
 .work-meta{margin-top:.8mm;font-family:var(--mono);font-size:5.45pt;line-height:1.35;color:var(--muted)}

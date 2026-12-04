@@ -39,6 +39,11 @@ function portfolioIntegration() {
 export default defineConfig({
   site: 'https://kanarev.com',
   output: 'static',
+  // Static previews use Astro's redirect pages. Vercel sends HTTP 308.
+  redirects: {
+    '/work/agent-ops-console': { status: 308, destination: '/work/agent-ops/' },
+    '/ru/work/agent-ops-console': { status: 308, destination: '/ru/work/agent-ops/' },
+  },
   integrations: [portfolioIntegration()],
   build: {
     // 404 и 500 отдаются хостингом настоящими HTTP-кодами (TECH-06).

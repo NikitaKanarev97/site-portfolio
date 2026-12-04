@@ -20,7 +20,30 @@
       "codex/stage-11-3-creative-range": false,
       "codex/stage-11-4-targeted-closure": false,
       "claude/stage-11-5-final-review": false,
-      "codex/stage-11-6-final-portfolio-closure": false
+      "codex/stage-11-6-final-portfolio-closure": false,
+      "codex/stage-12-1-final-hiring-release-corrections": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/work/agent-ops-console",
+      "destination": "/work/agent-ops/",
+      "permanent": true
+    },
+    {
+      "source": "/work/agent-ops-console/",
+      "destination": "/work/agent-ops/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/work/agent-ops-console",
+      "destination": "/ru/work/agent-ops/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/work/agent-ops-console/",
+      "destination": "/ru/work/agent-ops/",
+      "permanent": true
+    }
+  ]
 }

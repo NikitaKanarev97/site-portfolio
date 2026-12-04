@@ -60,11 +60,10 @@ a{color:inherit;text-decoration:none}
 .entry-date span{padding:0 .7mm;color:var(--accent)}
 .entry-sub{margin-top:.9mm;font-size:7.45pt;line-height:1.34;color:var(--muted)}
 .bullets{list-style:none;margin-top:1.2mm}
-.bullets li{position:relative;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
-.bullets li:before{content:"";position:absolute;left:0;top:1.35mm;width:1.8mm;height:.55mm;background:var(--accent)}
+.bullets li{background:linear-gradient(var(--accent),var(--accent)) left 1.35mm / 1.8mm .55mm no-repeat;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
 
 .work-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
-.work{position:relative;padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
+.work{padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
 .work h3{font-size:8.5pt;line-height:1.2;letter-spacing:-.01em}
 .work h3 a{border-bottom:.4pt solid var(--ink)}
 .work-meta{margin-top:.8mm;font-family:var(--mono);font-size:5.45pt;line-height:1.35;color:var(--muted)}
@@ -131,7 +130,7 @@ a{color:inherit;text-decoration:none}
   <header class="header">
     <div>
       <h1 class="name">Никита Канарев</h1>
-      <p class="headline"><strong>Продуктовый дизайнер</strong><span>B2B-продукты, сложные сценарии, дизайн-системы</span></p>
+      <p class="headline"><strong>Продуктовый дизайнер</strong><span>B2B-сценарии и рабочие прототипы</span></p>
 
     </div>
     <dl class="contacts">
@@ -142,7 +141,7 @@ a{color:inherit;text-decoration:none}
   </header>
   <div class="top-rule"></div>
 
-  <p class="summary">Продуктовый дизайнер с опытом более 3 лет в сложных B2B-продуктах и рабочих сценариях. Почти три года был единственным дизайнером в кросс-функциональной команде из 6-10 человек: отвечал за три продукта от исследования до запуска и выпустил полный редизайн партнёрского портала. Понимаю техническую сторону разработки и довожу дизайн-решения до токенов, React-компонентов и задеплоенной работающей сборки, а не макета для передачи.</p>
+  <p class="summary">Продуктовый дизайнер с опытом более 3 лет в дизайне B2B-продуктов и клиентских проектов. В DSSL спроектировал большую часть кабинета дилера и работал с разработчиками над редизайном, который вышел в 2025 году. Проверяю сценарии в браузере на рабочих прототипах.</p>
 
   <section class="section">
     <h2 class="section-title">Опыт</h2>
@@ -152,7 +151,7 @@ a{color:inherit;text-decoration:none}
     <p class="entry-date">сен. 2023 / март 2026 <span aria-hidden="true">/</span> удалённо</p>
   </div>
   <p class="entry-sub">Разработчик и дистрибьютор систем видеонаблюдения: 19 офисов, более 20 складов и партнёры в России, СНГ, Европе и Азии.</p>
-  <ul class="bullets"><li>Единственный дизайнер трёх продуктов. Работал напрямую с frontend- и backend-разработчиками, продакт-менеджером, QA и тимлидом: от исследований, информационной архитектуры и прототипов до передачи в разработку и UI QA.</li><li>Спроектировал и запустил редизайн B2B-портала для партнёров: загрузка спецификации, договорные цены, остатки и оформление заказа поверх legacy-бэкенда.</li><li>Спроектировал сценарии ученика и автора для внутренней видеоплатформы: курсы, уроки, прогресс, тесты, сертификаты, загрузка контента и адаптивная версия.</li><li>Запустил разделы корпоративного сайта и продуктовые лендинги, затем сопровождал общие паттерны при передаче в разработку и UI QA.</li></ul>
+  <ul class="bullets"><li>Спроектировал большую часть B2B-портала партнёров, включая каталог, остатки и оформление заказов. Работал с frontend- и backend-разработчиками над коммерческим редизайном, который вышел в 2025 году.</li><li>Предлагал дизайн-решения для платформы обучения клиентов TRASSIR Learn, опираясь на план и требования менеджера продукта.</li><li>Проектировал разделы корпоративного сайта и продуктовые лендинги, сопровождал передачу в разработку и UI QA.</li></ul>
 </article><article class="entry">
   <div class="entry-head">
     <h3 class="entry-title">Продуктовый дизайнер — клиентские проекты <span>/ Независимая практика</span></h3>
@@ -166,20 +165,24 @@ a{color:inherit;text-decoration:none}
     <p class="entry-date">удалённо</p>
   </div>
   <p class="entry-sub">Продуктовый дизайн, дизайн-системы и интерактивные прототипы для собственных проектов.</p>
-  <ul class="bullets"><li>Pawly — маркетплейс ухода за собаками: модель сервиса, интерактивный прототип с синтетической QA-проверкой и дизайн-система из 33 компонентов.</li><li>Пересборка решения партнёрского портала DSSL на синтетических данных, чтобы опубликовать его без раскрытия клиентских материалов.</li><li>Спроектировал и опубликовал четыре демосайта в Webflow: визуальный дизайн, адаптивная вёрстка, интеракции и QA.</li></ul>
+  <ul class="bullets"><li>Спроектировал и опубликовал четыре демосайта в Webflow: визуальный дизайн, адаптивная вёрстка, интеракции и QA.</li></ul>
 </article></div>
   </section>
 
   <section class="section">
     <h2 class="section-title">Избранные проекты</h2>
     <div class="work-list"><article class="work">
-  <h3><a href="https://kanarev.com/ru/work/partner-portal">B2B-портал партнёров DSSL</a></h3>
-  <p class="work-meta">Коммерческий редизайн / реконструкция кейса</p>
-  <p class="work-desc">Пересобрал запущенный B2B-сценарий в прозрачный кейс из 20 экранов и 45 компонентов на синтетических данных.</p>
+  <h3><a href="https://kanarev.com/ru/work/partner-portal/">B2B-портал партнёров</a></h3>
+  <p class="work-meta">Редизайн DSSL вышел в 2025 году</p>
+  <p class="work-desc">В переработке 2026 года показываю на синтетических данных загрузку спецификации, сравнение остатков и подтверждение замены.</p>
 </article><article class="work">
-  <h3><a href="https://kanarev.com/ru/work/vet-clinic">Операционная система ветклиники</a></h3>
-  <p class="work-meta">Veterinary SaaS / карта из 44 экранов / 2 недели</p>
-  <p class="work-desc">Прототип из 13 экранов и 31 пограничного состояния, основанный на исследованиях и моём опыте ветеринарного врача.</p>
+  <h3><a href="https://kanarev.com/ru/work/agent-ops/">Agent Ops Console</a></h3>
+  <p class="work-meta">Переработка 2026 года</p>
+  <p class="work-desc">Спроектировал в Shift Board проверку обещания ИИ-агента по источнику и запись вердикта.</p>
+</article><article class="work">
+  <h3><a href="https://kanarev.com/ru/work/learn/">TRASSIR Learn</a></h3>
+  <p class="work-meta">Переработка 2026 года</p>
+  <p class="work-desc">Переработал навигацию, интерфейс и прототип, чтобы связать диагностику на объекте с техническим обучением.</p>
 </article></div>
   </section>
 

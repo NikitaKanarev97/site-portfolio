@@ -57,11 +57,10 @@ a{color:inherit;text-decoration:none}
 .entry-date span{padding:0 .7mm;color:var(--accent)}
 .entry-sub{margin-top:.9mm;font-size:7.45pt;line-height:1.34;color:var(--muted)}
 .bullets{list-style:none;margin-top:1.2mm}
-.bullets li{position:relative;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
-.bullets li:before{content:"";position:absolute;left:0;top:1.35mm;width:1.8mm;height:.55mm;background:var(--accent)}
+.bullets li{background:linear-gradient(var(--accent),var(--accent)) left 1.35mm / 1.8mm .55mm no-repeat;margin-top:1mm;padding-left:3.6mm;font-size:8.35pt;line-height:1.36;color:var(--body);break-inside:avoid}
 
 .work-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
-.work{position:relative;padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
+.work{padding:2.4mm 2.6mm 2.2mm;background:var(--wash);border-top:.8mm solid var(--accent);break-inside:avoid}
 .work h3{font-size:8.5pt;line-height:1.2;letter-spacing:-.01em}
 .work h3 a{border-bottom:.4pt solid var(--ink)}
 .work-meta{margin-top:.8mm;font-family:var(--mono);font-size:5.45pt;line-height:1.35;color:var(--muted)}
@@ -109,7 +108,7 @@ a{color:inherit;text-decoration:none}
   <header class="header">
     <div>
       <h1 class="name">Nikita Kanarev</h1>
-      <p class="headline"><strong>Product Designer</strong><span>B2B products, complex workflows, design systems</span></p>
+      <p class="headline"><strong>Product Designer</strong><span>B2B workflows and working prototypes</span></p>
       <p class="location">Armenia (UTC+4) / Open to relocation</p>
     </div>
     <dl class="contacts">
@@ -120,7 +119,7 @@ a{color:inherit;text-decoration:none}
   </header>
   <div class="top-rule"></div>
 
-  <p class="summary">Product Designer with 3+ years of experience designing complex B2B products and workflows. Spent nearly three years as the sole designer in a 6-10 person cross-functional team, owning three products end to end and shipping a full partner-portal redesign. Brings technical implementation fluency to complex, legacy-heavy domains, carrying design decisions through to semantic tokens, React components and a deployed working build rather than a handoff file.</p>
+  <p class="summary">Product Designer with 3+ years of design experience across B2B products and client work. At DSSL I designed most of its dealer portal and worked with engineers on the redesign shipped in 2025. I use working prototypes to test workflows in the browser.</p>
 
   <section class="section">
     <h2 class="section-title">Experience</h2>
@@ -130,7 +129,7 @@ a{color:inherit;text-decoration:none}
     <p class="entry-date">Sep 2023 to Mar 2026 <span aria-hidden="true">/</span> Remote</p>
   </div>
   <p class="entry-sub">Video-surveillance developer and distributor with 19 offices and 20+ warehouses; partner presence across Russia, the CIS, Europe and Asia.</p>
-  <ul class="bullets"><li>Sole designer for all three products, working directly with frontend, backend, product management, QA and the team lead through research, information architecture, prototyping, engineering handoff and UI QA.</li><li>Redesigned and shipped the B2B partner portal across specification upload, contract pricing, inventory and ordering workflows on top of a legacy backend.</li><li>Designed learner and authoring workflows for an internal video-learning platform spanning courses, lessons, progress, tests, certificates, content upload and responsive use.</li><li>Launched corporate-site sections and product landing pages, then carried shared patterns through engineering handoff and UI QA.</li></ul>
+  <ul class="bullets"><li>Designed most of the B2B Partner Portal, including catalog, stock and ordering workflows. Worked with frontend and backend developers on the commercial redesign, shipped in 2025.</li><li>Proposed design solutions for TRASSIR Learn, the customer learning platform, based on the product manager’s plan and requirements.</li><li>Designed corporate-site sections and product landing pages, and supported engineering handoff and UI QA.</li></ul>
 </article><article class="entry">
   <div class="entry-head">
     <h3 class="entry-title">Product Designer - client work <span>/ Independent</span></h3>
@@ -144,22 +143,24 @@ a{color:inherit;text-decoration:none}
     <p class="entry-date">Remote</p>
   </div>
   <p class="entry-sub">Product design, design systems and interactive prototypes for my own projects.</p>
-  <ul class="bullets"><li>Pawly - a dog-care marketplace: service model, interactive prototype verified through synthetic QA, and a 33-component design system.</li><li>Rebuilt the DSSL partner portal solution on synthetic data to publish it without disclosing client material.</li><li>Designed and built four live Webflow demo builds end to end, including visual design, responsive implementation, interactions and QA.</li></ul>
+  <ul class="bullets"><li>Designed and built four live Webflow demo builds end to end, including visual design, responsive implementation, interactions and QA.</li></ul>
 </article></div>
   </section>
 
   <section class="section">
     <h2 class="section-title">Selected work</h2>
     <div class="work-list"><article class="work">
-  <h3><a href="https://kanarev.com/work/partner-portal">B2B Partner Portal at DSSL</a></h3>
-  <p class="work-meta">Commercial redesign / Portfolio reconstruction</p>
-  <p class="work-desc">The shipped B2B problem revisited as a transparent 20-screen, 45-component case study on synthetic data.</p>
-  
+  <h3><a href="https://kanarev.com/work/partner-portal/">B2B Partner Portal</a></h3>
+  <p class="work-meta">DSSL redesign shipped in 2025</p>
+  <p class="work-desc">My 2026 rework uses synthetic data to show specification import, stock comparison and buyer-confirmed substitutions.</p>
 </article><article class="work">
-  <h3><a href="https://kanarev.com/work/vet-clinic">Vet Clinic OS</a></h3>
-  <p class="work-meta">Veterinary SaaS / 44-screen sitemap / 2 weeks</p>
-  <p class="work-desc">A 13-screen prototype with 31 edge cases, grounded in research and Veterinary Doctor domain expertise.</p>
-  
+  <h3><a href="https://kanarev.com/work/agent-ops/">Agent Ops Console</a></h3>
+  <p class="work-meta">2026 rework</p>
+  <p class="work-desc">Designed the Shift Board review flow for tracing an AI agent’s commitment to its source and recording a verdict.</p>
+</article><article class="work">
+  <h3><a href="https://kanarev.com/work/learn/">TRASSIR Learn</a></h3>
+  <p class="work-meta">2026 rework</p>
+  <p class="work-desc">Reworked the navigation, interface and prototype to connect on-site troubleshooting with structured technical training.</p>
 </article></div>
   </section>
 

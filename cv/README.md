@@ -1,6 +1,6 @@
 # CV Bundle
 
-Canonical content lives in `resume-data.json`.
+Canonical content lives in `resume-data.json` (EN) and `resume-data-ru.json` (RU).
 
 ## Build
 
@@ -16,7 +16,9 @@ The command generates:
 - `../output/pdf/Nikita_Kanarev_Product_Designer_CV.pdf` - branded CV.
 - `../output/pdf/Nikita_Kanarev_Product_Designer_ATS.pdf` - ATS resume.
 - `../output/pdf/Nikita_Kanarev_Product_Designer_Resume.txt` - plain text.
-- `../public/cv.pdf` - branded site download.
+- `../public/cv.pdf` and `Nikita-Kanarev-Product-Designer-CV.pdf` - identical English PDFs.
+
+Run `npm run cv:build:ru` to generate `cv-ru.html` and `../public/cv-ru.pdf`.
 
 Supporting documents:
 

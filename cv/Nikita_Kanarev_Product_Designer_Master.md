@@ -1,6 +1,6 @@
 # Nikita Kanarev
 
-Product Designer - B2B products, complex workflows, design systems
+Product Designer - B2B workflows and working prototypes
 
 [Portfolio](https://kanarev.com/#work) | [LinkedIn](https://www.linkedin.com/in/nikita-kanarev/) | [Email](mailto:nikita.kanarev.dev@outlook.com)
 
@@ -8,7 +8,7 @@ Armenia (UTC+4) - Open to relocation
 
 ## Professional Summary
 
-Product Designer with 3+ years of experience designing complex B2B products and workflows. Spent nearly three years as the sole designer in a 6-10 person cross-functional team, owning three products end to end and shipping a full partner-portal redesign. Brings technical implementation fluency to complex, legacy-heavy domains, carrying design decisions through to semantic tokens, React components and a deployed working build rather than a handoff file.
+Product Designer with 3+ years of design experience across B2B products and client work. At DSSL I designed most of its dealer portal and worked with engineers on the redesign shipped in 2025. I use working prototypes to test workflows in the browser.
 
 ## Experience
 
@@ -18,10 +18,9 @@ Sep 2023 - Mar 2026 - Remote
 
 Video-surveillance developer and distributor with 19 offices and 20+ warehouses; partner presence across Russia, the CIS, Europe and Asia.
 
-- Sole designer for all three products, working directly with frontend, backend, product management, QA and the team lead through research, information architecture, prototyping, engineering handoff and UI QA.
-- Redesigned and shipped the B2B partner portal across specification upload, contract pricing, inventory and ordering workflows on top of a legacy backend.
-- Designed learner and authoring workflows for an internal video-learning platform spanning courses, lessons, progress, tests, certificates, content upload and responsive use.
-- Launched corporate-site sections and product landing pages, then carried shared patterns through engineering handoff and UI QA.
+- Designed most of the B2B Partner Portal, including catalog, stock and ordering workflows. Worked with frontend and backend developers on the commercial redesign, shipped in 2025.
+- Proposed design solutions for TRASSIR Learn, the customer learning platform, based on the product manager’s plan and requirements.
+- Designed corporate-site sections and product landing pages, and supported engineering handoff and UI QA.
 
 ### Product Designer - client work - Independent
 
@@ -37,23 +36,27 @@ Remote
 
 Product design, design systems and interactive prototypes for my own projects.
 
-- Pawly - a dog-care marketplace: service model, interactive prototype verified through synthetic QA, and a 33-component design system.
-- Rebuilt the DSSL partner portal solution on synthetic data to publish it without disclosing client material.
 - Designed and built four live Webflow demo builds end to end, including visual design, responsive implementation, interactions and QA.
 
 ## Selected Work
 
-### [B2B Partner Portal at DSSL](https://kanarev.com/work/partner-portal)
+### [B2B Partner Portal](https://kanarev.com/work/partner-portal/)
 
-Commercial redesign - Portfolio reconstruction
+DSSL redesign shipped in 2025
 
-The shipped B2B problem revisited as a transparent 20-screen, 45-component case study on synthetic data.
+My 2026 rework uses synthetic data to show specification import, stock comparison and buyer-confirmed substitutions.
 
-### [Vet Clinic OS](https://kanarev.com/work/vet-clinic)
+### [Agent Ops Console](https://kanarev.com/work/agent-ops/)
 
-Veterinary SaaS - 44-screen sitemap - 2 weeks
+2026 rework
 
-A 13-screen prototype with 31 edge cases, grounded in research and Veterinary Doctor domain expertise.
+Designed the Shift Board review flow for tracing an AI agent’s commitment to its source and recording a verdict.
+
+### [TRASSIR Learn](https://kanarev.com/work/learn/)
+
+2026 rework
+
+Reworked the navigation, interface and prototype to connect on-site troubleshooting with structured technical training.
 
 ## Skills
 

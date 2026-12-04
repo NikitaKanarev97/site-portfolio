@@ -10,8 +10,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     question: t('Why isn’t the camera showing up?', 'Почему камера не появляется в списке?'),
     role: t(
-      'At DSSL I worked on the redesign of the customer learning platform. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
-      'В DSSL я работал над редизайном платформы обучения клиентов. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
+      'At DSSL I proposed design solutions for the customer learning platform based on the product manager’s plan and requirements. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
+      'В DSSL я предлагал дизайн-решения для платформы обучения клиентов, опираясь на план и требования менеджера продукта. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
     ),
     homeLabel: t('Home', 'Главная'),
     homeCaption: t(

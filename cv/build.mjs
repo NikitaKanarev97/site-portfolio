@@ -12,6 +12,7 @@
  * - output/pdf/Nikita_Kanarev_Product_Designer_ATS.pdf
  * - output/pdf/Nikita_Kanarev_Product_Designer_Resume.txt
  * - public/cv.pdf
+ * - cv/Nikita-Kanarev-Product-Designer-CV.pdf
  */
 import {
   copyFileSync,
@@ -115,8 +116,8 @@ function workItems(mode) {
       return `<article class="work">
   <h3>${anchor({ label: work.title, href: work.href }, work.title)}${titleSuffix}</h3>
   <p class="work-meta">${escapeHtml(meta)}</p>
-  <p class="work-desc">${escapeHtml(work.description)}</p>
-  ${mode === 'ats' ? `<a class="work-link" href="${escapeHtml(work.href)}">${escapeHtml(work.href)}</a>` : ''}
+  <p class="work-desc">${escapeHtml(work.description)}</p>${mode === 'ats' ? `
+  <a class="work-link" href="${escapeHtml(work.href)}">${escapeHtml(work.href)}</a>` : ''}
 </article>`;
     })
     .join('');
@@ -390,6 +391,7 @@ writeFileSync(textResume, plainText(), 'utf8');
 printPdf(brandedSource, brandedPdf);
 printPdf(atsSource, atsPdf);
 copyFileSync(brandedPdf, join(root, 'public', 'cv.pdf'));
+copyFileSync(brandedPdf, join(here, 'Nikita-Kanarev-Product-Designer-CV.pdf'));
 
 console.log(`Branded PDF: ${brandedPdf}`);
 console.log(`ATS PDF: ${atsPdf}`);
