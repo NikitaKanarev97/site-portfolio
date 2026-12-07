@@ -31,7 +31,10 @@ const [onSelect, onConfirm] = story.decision.options;
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
   <article class="portfolio-width procurement" data-composition="procurement">
     <section class="procurement__opening" aria-labelledby="portal-cover">
-      <PortfolioCaseHeader {copy} title={p.title} lead={story.premise} id="portal-cover" />
+      <div class="procurement__stage-copy">
+        <PortfolioCaseHeader {copy} title={p.title} id="portal-cover" />
+        {story.summary.map((paragraph) => <p class="portfolio-prose portfolio-muted">{paragraph}</p>)}
+      </div>
       <PortfolioContext items={story.facts} compact />
       <PortfolioMedia {copy} asset={s10(`pp-cover-${locale}-desktop`)} narrow={s10(`pp-cover-${locale}-mobile`)}
         label={p.catalog} alt={p.catalogAlt} sourceLabel={story.source} unavailable={p.localeUnavailable} eager />
