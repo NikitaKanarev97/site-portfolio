@@ -23,10 +23,10 @@ export function learnCaseCopy(locale: Locale) {
       'Главная пусконаладки с выбором задачи и инструкцией по диагностике ONVIF.',
     ),
     readerLink: t('See the answer', 'Посмотреть инструкцию'),
-    readerTitle: t('Check the network first', 'Сначала проверить сеть'),
+    readerTitle: t('One guide for the site and the program', 'Один материал для объекта и программы'),
     readerBody: t(
-      'The Reader puts a quick diagnostic next to the software version. If TRASSIR can’t discover the ONVIF camera, check the network path before changing camera settings. The same guide is step 02 in the troubleshooting program.',
-      'В начале материала видны краткий порядок действий и версия ПО. Если TRASSIR не обнаруживает камеру по ONVIF, сначала проверяем сетевой путь до неё. Этот же материал входит в программу разбора отказов как шаг 02.',
+      'When TRASSIR can’t discover an ONVIF camera, the guide puts the network check first and shows which software version it applies to. The reference library and the programs use the same material. For example, the archive retention guide also serves as step 04 of the commissioning program.',
+      'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. В справочнике и программах используются одни и те же материалы. Например, инструкция по глубине архива также входит в программу пусконаладки как шаг 04.',
     ),
     readerLabel: t('Material Reader', 'Страница материала'),
     readerAlt: t(
@@ -35,15 +35,15 @@ export function learnCaseCopy(locale: Locale) {
     ),
     programTitle: t('Pick up at the next step', 'Продолжить со следующего шага'),
     programBody: t(
-      'In a separate demo training session, the engineer has completed two of six units. The Program overview puts progress and Continue beside the curriculum. Opening a guide records a read. Completing it in the Player advances the program.',
-      'В отдельной демонстрационной сессии инженер уже завершил две единицы из шести. На странице программы видны прогресс, кнопка «Продолжить» и состав. При открытии инструкции сохраняется факт просмотра. Прогресс программы меняется после завершения шага в плеере.',
+      'For signed-in learners, opening an available guide records a visit. The player remembers the current step, and “Complete and continue” counts it once toward progress. Partner-only guides show a preview until the company is verified.',
+      'У вошедшего пользователя открытие доступного материала сохраняется в истории. Плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз. До подтверждения компании материалы для партнёров доступны во фрагменте.',
     ),
     programLabel: t('Program · in progress', 'Начатая программа'),
     programAlt: t(
       'Troubleshooting program with two of six units complete and Continue from step 3.',
       'Программа разбора отказов: завершено две единицы из шести, можно продолжить с шага 3.',
     ),
-    clipLabel: t('Completing step 03', 'Завершение шага 03'),
+    clipLabel: t('Troubleshooting · completing step 03', 'Разбор отказов · завершение шага 03'),
     clipCaption: t(
       '“Complete and continue” opens step 04. Back in the program, 3/6 means three units have been completed.',
       '«Завершить и далее» открывает шаг 04. При возврате в программу счётчик 3/6 показывает три завершённые единицы.',
@@ -64,8 +64,8 @@ export function learnCaseCopy(locale: Locale) {
       'Гостевой паспорт программы проектирования после правки. Кнопка старта и условие входа видны целиком.',
     ),
     outcome: t(
-      'The assessment checks the program’s requirements. Passing it produces a demo completion document valid within the prototype only.',
-      'Зачёт проверяет знания по программе. После сдачи выдаётся демонстрационный документ о прохождении, действительный только в прототипе.',
+      'In the demo, passing the assessment issues a completion document. The flow shows how an installer can find an answer on site, then return to a saved step and finish the program.',
+      'В демонстрации Learn выдаёт документ о прохождении после сдачи зачёта. Монтажник может найти ответ на объекте, а позже вернуться к сохранённому шагу и закончить программу.',
     ),
   };
 }
