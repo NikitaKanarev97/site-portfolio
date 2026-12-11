@@ -743,3 +743,5 @@ Stage 10.4.3 · PortfolioPlayer uses the same native button for pointer activati
 Stage 11.4. Мобильное превью с исходной пропорцией ограничено по ширине. Явный запуск раскрывает видео с нативными контролами. Выбранный при запуске источник сохраняется при смене ширины. Возврат к превью освобождает источник, восстанавливает фокус и позволяет в следующий раз выбрать запись для текущей ширины.
 
 Stage 11.6 · Creative work uses an opt-in PortfolioPlayer dialog with its source ratio, native controls, Escape, Close and focus return. The preview itself activates the single named launch button. The EN/RU button displays the duration for the file selected by the viewport. Partner Portal reuses PortfolioMedia with lazy, proportionate, non-interactive frames for the two masked 2024 images in its context. The former private three-generation viewer remains documented in the prior review package.
+
+Stage 13.1-L.1 · PortfolioMedia uses `nativeSize` with `pixelRatio={1}` for new evidence captured at CSS scale. The default 2× calculation remains applicable to the Stage 10 stills. Native narrow sources retain their own proportions.
