@@ -11,7 +11,9 @@ const origin = new URL(process.env.PORTFOLIO_ORIGIN ?? 'http://127.0.0.1:4322').
 const browser = await chromium.launch({ headless: true });
 const failures = [];
 const reports = [];
-const ctaChecks = [];
+const caseChecks = [];
+const previewChecks = [];
+const deepLinkChecks = [];
 const productRoutes = ['/home', '/search?q=ONVIF', '/catalog', '/material/onvif-not-found', '/trajectory/proekt', '/my', '/login', '/verify', '/practice?trajectoryId=proekt', '/assessment/intro?trajectoryId=proekt', '/history'];
 
 const casePath = (lang) => lang === 'ru' ? '/ru/work/learn/' : '/work/learn/';
@@ -23,7 +25,31 @@ function hasDestination(url, pathname, language) {
     (language ? languages.length === 1 && languages[0] === language : languages.length === 0);
 }
 
-async function readCaseCtas(page, lang) {
+async function verifyCaseCta(page, lang, width) {
+  const source = new URL(casePath(lang), origin);
+  const cta = page.locator('main a[href="#material"]');
+  assert.equal(await cta.count(), 1, 'Expected one material CTA in the published case');
+  assert.equal(await page.locator('main a[href^="/prototypes/learn/"], main a[href^="/prototypes/learn-landing/"]').count(), 0,
+    'Published case exposes a technical preview CTA');
+  await cta.focus();
+  await cta.press('Enter');
+  source.hash = 'material';
+  await page.waitForURL(source.href);
+  await page.waitForFunction(() => document.activeElement?.id === 'material');
+  const material = page.locator('main #material');
+  assert(await material.getByRole('heading', { level: 2 }).isVisible(), 'Material chapter is missing');
+  assert.equal((await page.reload({ waitUntil: 'networkidle' })).status(), 200);
+  assert.equal(page.url(), source.href, 'Case reload lost the material fragment');
+  assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Case fragment reload lost locale');
+
+  const portalPath = lang === 'ru' ? '/ru/work/partner-portal/' : '/work/partner-portal/';
+  await page.locator(`main nav a[href="${portalPath}"]`).click();
+  await page.waitForURL(new URL(portalPath, origin).href);
+  assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Next case lost locale');
+  caseChecks.push({ lang, width, material: source.href, next: page.url() });
+}
+
+async function readPreviewCtas(page, lang) {
   const anchors = await page.locator('main a[href^="/prototypes/learn/"], main a[href^="/prototypes/learn-landing/"]').all();
   const destinations = [
     { id: 'product', pathname: '/prototypes/learn/home', language: lang },
@@ -45,7 +71,7 @@ async function readCaseCtas(page, lang) {
   }));
 }
 
-async function verifyCaseClicks(lang, width) {
+async function verifyPreviewClicks(lang, width) {
   const mobile = width === 390;
   const viewport = { width, height: mobile ? 844 : 1000 };
   const context = await browser.newContext({
@@ -66,9 +92,9 @@ async function verifyCaseClicks(lang, width) {
     assert.equal((await page.goto(source, { waitUntil: 'networkidle' })).status(), 200);
     assert.equal(page.url(), source, 'Case left the preview origin');
     assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Case locale');
-    const ctas = await readCaseCtas(page, lang);
+    const ctas = await readPreviewCtas(page, lang);
     const check = { source, lang, viewport, mobile, ctas: [], browserErrors };
-    ctaChecks.push(check);
+    previewChecks.push(check);
     for (const { id, anchor, href, target, pathname, finalPathname, language } of ctas) {
       const [popup, response] = await Promise.all([
         page.waitForEvent('popup'),
@@ -112,6 +138,7 @@ async function inspect(page, url, lang, width, kind) {
   const brokenImages = await verifyImages(page);
   const data = await page.evaluate(() => ({
     lang: document.documentElement.lang,
+    robots: document.querySelector('meta[name=robots]')?.getAttribute('content'),
     overflow: document.documentElement.scrollWidth - innerWidth,
     text: document.body.innerText,
     links: [...document.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')),
@@ -120,6 +147,7 @@ async function inspect(page, url, lang, width, kind) {
   const label = `${lang} ${width}px ${url}`;
   if (response?.status() !== 200) failures.push(`${label}: HTTP ${response?.status()}`);
   if (data.lang !== lang) failures.push(`${label}: lang=${data.lang}`);
+  if (kind === 'product' && data.robots !== 'noindex') failures.push(`${label}: robots=${data.robots}`);
   if (data.overflow > 1) failures.push(`${label}: overflow ${data.overflow}px`);
   if (errors.length) failures.push(`${label}: ${errors.join(' | ')}`);
   if (brokenImages.length) failures.push(`${label}: missing images ${brokenImages.join(', ')}`);
@@ -141,7 +169,7 @@ try {
   for (const lang of ['en', 'ru']) {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    for (const width of [360, 768, 1440]) {
+    for (const width of [360, 390, 768, 1440]) {
       await inspect(page, lang === 'ru' ? '/ru/' : '/', lang, width, 'home');
       const learnCard = page.locator(`main a[data-case-link][href="${casePath(lang)}"]`);
       assert.equal(await learnCard.count(), 1, 'Expected one Learn card link on Home');
@@ -151,6 +179,11 @@ try {
       await learnCard.click();
       await page.waitForURL(new URL(casePath(lang), origin).href);
       await inspect(page, casePath(lang), lang, width, 'case');
+      try {
+        await verifyCaseCta(page, lang, width);
+      } catch (error) {
+        failures.push(`${lang} ${width}px case CTA: ${error.message}`);
+      }
       for (const route of productRoutes) {
         const url = new URL(`/prototypes/learn${route}`, origin);
         url.searchParams.set('lang', lang);
@@ -158,13 +191,29 @@ try {
       }
       await inspect(page, `/prototypes/learn-landing/?lang=${lang}`, lang, width, 'landing');
     }
+    const rootQuery = `?lang=${lang}&from=portfolio%20qa#screens`;
     for (const suffix of ['', '/', '/index.html']) {
-      const expected = `/prototypes/learn/?lang=${lang}#screens`;
-      await page.goto(`${origin}/prototypes/learn${suffix}?lang=${lang}#screens`);
-      await page.waitForURL(new URL(expected, origin).href);
+      const source = `${origin}/prototypes/learn${suffix}${rootQuery}`;
+      const response = await page.goto(source);
+      assert.equal(response.status(), 200, 'Learn root entry must resolve over HTTP');
+      await page.waitForURL(url => url.pathname === '/prototypes/learn/');
       await page.locator('#root h1').first().waitFor();
+      const destination = new URL(page.url());
+      assert.deepEqual([...destination.searchParams], [...new URL(source).searchParams], 'Product root lost query values');
+      assert.equal(destination.hash, '#screens', 'Product root lost fragment');
       assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Product root lost locale');
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+      deepLinkChecks.push({ source, destination: page.url(), lang, status: response.status() });
+    }
+    const deepLink = `${origin}/prototypes/learn/search?lang=${lang}&q=ONVIF#results`;
+    for (const [action, open] of [['open', () => page.goto(deepLink)], ['reload', () => page.reload()]]) {
+      const response = await open();
+      assert.equal(response.status(), 200, 'Learn search entry must resolve over HTTP');
+      await page.locator('#root h1').first().waitFor();
+      assert.equal(page.url(), deepLink, 'Learn search lost query or fragment');
+      assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Learn search lost locale');
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+      deepLinkChecks.push({ action, source: deepLink, destination: page.url(), lang, status: response.status() });
     }
     // A link used inside the product must retain locale and survive refresh.
     await page.goto(`${origin}/prototypes/learn/home?lang=${lang}`, { waitUntil: 'networkidle' });
@@ -182,9 +231,9 @@ try {
     await context.close();
     for (const width of [1440, 390]) {
       try {
-        await verifyCaseClicks(lang, width);
+        await verifyPreviewClicks(lang, width);
       } catch (error) {
-        failures.push(`${lang} ${width}px CTA clicks: ${error.message}`);
+        failures.push(`${lang} ${width}px preview CTA clicks: ${error.message}`);
       }
     }
   }
@@ -198,9 +247,9 @@ try {
   await browser.close();
 }
 await mkdir('.tmp/learn', { recursive: true });
-await writeFile('.tmp/learn/integration-report.json', JSON.stringify({ chromium: browser.version(), reports, ctaChecks, failures }, null, 2));
-const clickCount = ctaChecks.reduce((total, check) => total + check.ctas.length, 0);
-console.log(`${reports.length} page/locale/viewport checks, ${clickCount} CTA clicks and reloads; ${failures.length} failures.`);
+await writeFile('.tmp/learn/integration-report.json', JSON.stringify({ chromium: browser.version(), reports, caseChecks, previewChecks, deepLinkChecks, failures }, null, 2));
+const clickCount = previewChecks.reduce((total, check) => total + check.ctas.length, 0);
+console.log(`${reports.length} page/locale/viewport checks, ${caseChecks.length} published case flows, ${clickCount} preview CTA clicks and reloads, ${deepLinkChecks.length} direct entry/reload checks; ${failures.length} failures.`);
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;
