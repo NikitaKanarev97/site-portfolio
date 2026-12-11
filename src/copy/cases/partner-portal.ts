@@ -22,7 +22,6 @@ export const partnerPortalStory = defineStory({
     { term: 'Work', value: 'Commercial redesign · shipped; portfolio reconstruction shown' },
     { term: 'Role', value: 'Product designer · UX/UI, IA and design system' },
     { term: 'Period', value: '2024–2026' },
-    { term: 'Prototype', value: 'Explore the interactive product', href: 'https://b2b-partner-portal-five.vercel.app/' },
   ],
   blocks: [
 
@@ -144,7 +143,6 @@ export const partnerPortalStory = defineStory({
       },
     },
   ],
-  prototype: { label: 'Open the interactive product', href: 'https://b2b-partner-portal-five.vercel.app/' },
 });
 
 const YEAR = '2024–2026';

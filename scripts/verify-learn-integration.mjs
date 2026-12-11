@@ -15,6 +15,7 @@ const ctaChecks = [];
 const productRoutes = ['/home', '/search?q=ONVIF', '/catalog', '/material/onvif-not-found', '/trajectory/proekt', '/my', '/login', '/verify', '/practice?trajectoryId=proekt', '/assessment/intro?trajectoryId=proekt', '/history'];
 
 const casePath = (lang) => lang === 'ru' ? '/ru/work/learn/' : '/work/learn/';
+const previewPath = (lang) => `/preview/learn-rebuild/${lang}/`;
 
 function hasDestination(url, pathname, language) {
   const languages = url.searchParams.getAll('lang');
@@ -23,13 +24,17 @@ function hasDestination(url, pathname, language) {
 }
 
 async function readCaseCtas(page, lang) {
-  const anchors = await page.locator('#learn-cover .learn-cover__authorship a[href], #outcome .learn-outcome__links a[href]').all();
+  const anchors = await page.locator('main a[href^="/prototypes/learn/"], main a[href^="/prototypes/learn-landing/"]').all();
   const destinations = [
-    { id: 'product-cover', pathname: '/prototypes/learn/home', language: lang },
-    { id: 'product-outcome', pathname: '/prototypes/learn/home', language: lang },
-    { id: 'landing-outcome', pathname: lang === 'en' ? '/prototypes/learn-landing/en/' : '/prototypes/learn-landing/' },
+    { id: 'product', pathname: '/prototypes/learn/home', language: lang },
+    {
+      id: 'landing',
+      pathname: '/prototypes/learn-landing/',
+      finalPathname: lang === 'en' ? '/prototypes/learn-landing/en/' : '/prototypes/learn-landing/',
+      language: lang,
+    },
   ];
-  assert.equal(anchors.length, destinations.length, 'Expected two product CTAs and one landing CTA');
+  assert.equal(anchors.length, destinations.length, 'Expected a product CTA and a landing CTA in the Learn preview');
   return Promise.all(destinations.map(async (destination, index) => {
     const anchor = anchors[index];
     const { href, target } = await anchor.evaluate((link) => ({ href: link.href, target: link.target }));
@@ -57,14 +62,14 @@ async function verifyCaseClicks(lang, width) {
 
   try {
     const page = await context.newPage();
-    const source = new URL(casePath(lang), origin).href;
+    const source = new URL(previewPath(lang), origin).href;
     assert.equal((await page.goto(source, { waitUntil: 'networkidle' })).status(), 200);
     assert.equal(page.url(), source, 'Case left the preview origin');
     assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Case locale');
     const ctas = await readCaseCtas(page, lang);
     const check = { source, lang, viewport, mobile, ctas: [], browserErrors };
     ctaChecks.push(check);
-    for (const { id, anchor, href, target, pathname, language } of ctas) {
+    for (const { id, anchor, href, target, pathname, finalPathname, language } of ctas) {
       const [popup, response] = await Promise.all([
         page.waitForEvent('popup'),
         context.waitForEvent('response', {
@@ -77,7 +82,7 @@ async function verifyCaseClicks(lang, width) {
         const url = new URL(popup.url());
         const htmlLang = await popup.locator('html').getAttribute('lang');
         assert.equal(status, 200, `${id}: HTTP status`);
-        assert(hasDestination(url, pathname, language), `${id}: unexpected page ${url.href}`);
+        assert(hasDestination(url, finalPathname ?? pathname, language), `${id}: unexpected page ${url.href}`);
         assert.equal(htmlLang, lang, `${id}: HTML language`);
         return { url: url.href, httpStatus: status, htmlLang };
       };
@@ -127,11 +132,6 @@ async function inspect(page, url, lang, width, kind) {
     if (!data.links.some((href) => hasDestination(new URL(href, page.url()), alternateCase))) {
       failures.push(`${label}: missing same-origin locale link ${alternateCase}`);
     }
-    try {
-      await readCaseCtas(page, lang);
-    } catch (error) {
-      failures.push(`${label}: ${error.message}`);
-    }
   }
   reports.push({ url: page.url(), lang, width, overflow: data.overflow, kind });
   return data;
@@ -143,8 +143,8 @@ try {
     const page = await context.newPage();
     for (const width of [360, 768, 1440]) {
       await inspect(page, lang === 'ru' ? '/ru/' : '/', lang, width, 'home');
-      const learnCard = page.locator('main .portfolio-support li').getByRole('link', { name: 'TRASSIR Learn', exact: true });
-      assert.equal(await learnCard.count(), 1, 'Expected one Learn card link in Home supporting work');
+      const learnCard = page.locator(`main a[data-case-link][href="${casePath(lang)}"]`);
+      assert.equal(await learnCard.count(), 1, 'Expected one Learn card link on Home');
       assert(await learnCard.isVisible(), 'Learn card link is hidden');
       const href = await learnCard.evaluate((link) => link.href);
       assert(hasDestination(new URL(href), casePath(lang)), 'Learn card points to the wrong case or locale');
@@ -158,9 +158,17 @@ try {
       }
       await inspect(page, `/prototypes/learn-landing/?lang=${lang}`, lang, width, 'landing');
     }
+    for (const suffix of ['', '/', '/index.html']) {
+      const expected = `/prototypes/learn/?lang=${lang}#screens`;
+      await page.goto(`${origin}/prototypes/learn${suffix}?lang=${lang}#screens`);
+      await page.waitForURL(new URL(expected, origin).href);
+      await page.locator('#root h1').first().waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'), lang, 'Product root lost locale');
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+    }
     // A link used inside the product must retain locale and survive refresh.
     await page.goto(`${origin}/prototypes/learn/home?lang=${lang}`, { waitUntil: 'networkidle' });
-    const productLink = page.locator('a[href*="/catalog"]').first();
+    const productLink = page.locator('a[href*="/catalog"]:visible').first();
     await productLink.click();
     await page.waitForURL(/catalog/);
     assert.equal(new URL(page.url()).searchParams.get('lang'), lang, 'Product navigation lost locale');

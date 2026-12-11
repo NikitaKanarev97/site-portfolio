@@ -25,8 +25,6 @@ import { NAME_RU } from './ru/site.ts';
 import { homeRu } from './ru/home.ts';
 import { aboutRu } from './ru/about.ts';
 import { casesRu } from './ru/cases/index.ts';
-import { vetCaseEn } from './cases/vet-v2';
-import { vetCaseRu } from './ru/cases/vet-v2';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -56,8 +54,6 @@ const BYLINE_RU = `${NAME_RU} — продуктовый дизайнер`;
 export const OG_CARDS: readonly OgCard[] = [
   { id: 'work-agent-ops', eyebrow: 'Case', title: agentCaseCopy.en.title, footnote: BYLINE },
   { id: 'work-agent-ops-ru', eyebrow: 'Кейс', title: agentCaseCopy.ru.title, footnote: BYLINE_RU },
-  { id: 'work-vet-clinic-v2', eyebrow: vetCaseEn.eyebrow, title: vetCaseEn.title, footnote: BYLINE },
-  { id: 'work-vet-clinic-v2-ru', eyebrow: vetCaseRu.eyebrow, title: vetCaseRu.title, footnote: BYLINE_RU },
   {
     id: 'default',
     eyebrow: `${NAME} · ${home.hero.role}`,
@@ -119,10 +115,6 @@ export const OG_FEATURES: Record<string, { title: string; description: string; s
     title: 'B2B Partner Portal',
     description: 'Ordering on a legacy backend at DSSL',
     status: 'Shipped',
-  },
-  'work-vet-clinic': {
-    title: 'Vet Clinic OS',
-    description: 'One visit. Three connected roles.',
   },
 };
 

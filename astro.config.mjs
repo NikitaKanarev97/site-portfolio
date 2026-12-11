@@ -1,4 +1,5 @@
 // @ts-check
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import customMedia from 'postcss-custom-media';
 import breakpoints from './scripts/postcss-breakpoints.mjs';
@@ -27,8 +28,27 @@ function portfolioIntegration() {
           }
         }
       },
-      'astro:build:done'({ dir }) {
+      async 'astro:build:done'({ dir }) {
         writeCandidateMedia(assets, dir);
+
+        // The embedded Learn export is regenerated from its product repository.
+        // Set the portfolio's indexing policy on the emitted HTML.
+        const learn = new URL('prototypes/learn/', dir);
+        const files = await readdir(learn, { recursive: true });
+        await Promise.all(files.filter(file => file.endsWith('.html')).map(async file => {
+          const page = new URL(file.replaceAll('\\', '/'), learn);
+          const html = await readFile(page, 'utf8');
+          let head = '<head>\n    <meta name="robots" content="noindex" />';
+          if (file === 'index.html') {
+            // The product router's basename includes the trailing slash.
+            head += `\n    <script>
+      if (location.pathname === '/prototypes/learn' || location.pathname === '/prototypes/learn/index.html') {
+        location.replace('/prototypes/learn/' + location.search + location.hash);
+      }
+    </script>`;
+          }
+          await writeFile(page, html.replace('<head>', head));
+        }));
       },
     },
   };

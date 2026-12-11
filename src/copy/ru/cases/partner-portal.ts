@@ -23,7 +23,6 @@ export const partnerPortalStoryRu = russianFrames(defineStory({
     { term: 'Проект', value: 'Коммерческий редизайн внедрён; показана портфолио-реконструкция' },
     { term: 'Роль', value: 'Продуктовый дизайнер · UX/UI, IA и дизайн-система' },
     { term: 'Период', value: '2024–2026' },
-    { term: 'Прототип', value: 'Изучить интерактивный продукт', href: 'https://b2b-partner-portal-five.vercel.app/ru' },
   ],
   blocks: [
 
@@ -145,7 +144,6 @@ export const partnerPortalStoryRu = russianFrames(defineStory({
       },
     },
   ],
-  prototype: { label: 'Открыть интерактивный продукт', href: 'https://b2b-partner-portal-five.vercel.app/ru' },
 }));
 
 const base = withRussianMedia(
