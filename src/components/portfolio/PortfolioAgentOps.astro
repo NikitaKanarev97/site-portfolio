@@ -1,11 +1,13 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
+import PortfolioPlayer from './PortfolioPlayer.astro';
 import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { agentCaseCopy } from '../../copy/agent-ops-case';
-import productComplexityEvidence from '../../data/product-complexity-evidence.json';
+import { stage10Asset } from '../../lib/portfolio-review';
+import shots from '../../data/agent-ops-media.json';
 
 import type { Locale } from '../../copy/routes';
 
@@ -13,7 +15,18 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const c = agentCaseCopy[locale];
-const frames = productComplexityEvidence[locale].agentOps;
+// Owner permit 11.12.2026: every Shift Board material may be shown. Recordings and Run Detail come from
+// Stage 10 (Agent-ops-console 1f18f04); the queue and Action Approvals stills are 2× captures of the same
+// commit by scripts/stage-13-2/capture-agent-ops.mjs. All data is synthetic.
+const s10 = (id: string) => stage10Asset(id);
+const clip = (scene: string) => ({
+  clip: s10(`ao-${scene}-${locale}-desktop`), poster: s10(`ao-${scene}-${locale}-desktop-poster`),
+  narrowClip: s10(`ao-${scene}-${locale}-mobile`), narrowPoster: s10(`ao-${scene}-${locale}-mobile-poster`),
+});
+const shot = (scene: string) => ({
+  asset: (shots as Record<string, { src: string; width: number; height: number }>)[`ao-${scene}-${locale}-desktop`],
+  narrow: (shots as Record<string, { src: string; width: number; height: number }>)[`ao-${scene}-${locale}-mobile`],
+});
 ---
 <PortfolioLayout {copy} title={c.title} description={c.meta} ogCard={locale === 'ru' ? 'work-agent-ops-ru' : 'work-agent-ops'}>
   <article class="portfolio-width agent-case" data-composition="agent-ops" data-h="case">
@@ -24,43 +37,50 @@ const frames = productComplexityEvidence[locale].agentOps;
         <h2 class="ds-section-portfolio" id="queue-title">{c.queueTitle}</h2>
         <p class="agent-case__note ds-body-base">{c.data}</p>
       </div>
-      <div class="agent-case__stack">
-        <p class="portfolio-prose">{c.queueBody}</p>
-        <a class="portfolio-link portfolio-link--accent agent-case__jump" href="#evidence">
-          {c.queueLink}<IconArrow size="small" />
-        </a>
+      <p class="portfolio-prose" id="queue-description">{c.queueBody}</p>
+      <div class="agent-case__frame">
+        <PortfolioMedia {copy} {...shot('queue')} viewer {...c.queueFrame} eager />
       </div>
       <div class="agent-case__frame">
-        <PortfolioMedia {copy} {...frames.queue} {...c.queueFrame} nativeSize pixelRatio={1} />
+        <PortfolioPlayer {copy} {...clip('source')} label={c.queueClip} caption={c.queueCaption} descriptionId="queue-description" />
       </div>
     </section>
 
     <section class="agent-case__chapter" id="evidence" tabindex="-1" data-portfolio-anchor aria-labelledby="evidence-title">
       <h2 class="ds-section-portfolio" id="evidence-title">{c.evidenceTitle}</h2>
-      <div class="agent-case__stack">
-        <p class="portfolio-prose">{c.evidenceBody}</p>
-        <dl class="agent-case__comparison">
-          <div>
-            <dt class="ds-body-base">{c.replyLabel}</dt>
-            <dd class="portfolio-prose"><q>{c.reply}</q></dd>
-          </div>
-          <div>
-            <dt class="ds-body-base">{c.sourceLabel}</dt>
-            <dd class="portfolio-prose">{c.source}</dd>
-          </div>
-        </dl>
-        <PortfolioMedia {copy} {...frames.source} {...c.sourceFrame} nativeSize pixelRatio={1} />
-        <a class="portfolio-link portfolio-link--accent agent-case__jump" href="#verdict">
-          {c.evidenceLink}<IconArrow size="small" />
-        </a>
+      <p class="portfolio-prose">{c.evidenceBody}</p>
+      <div class="agent-case__frame agent-case__desktop">
+        <PortfolioMedia {copy} asset={s10(`ao-evidence-${locale}-desktop`)} viewer
+          label={c.evidenceLabel} caption={c.evidenceCaption} alt={c.evidenceAlt} />
+      </div>
+      <div class="agent-case__frame agent-case__mobile agent-case__pair">
+        <PortfolioMedia {copy} asset={s10(`ao-reply-${locale}-mobile`)} nativeSize label={c.replyLabel} alt={c.replyAlt} />
+        <PortfolioMedia {copy} asset={s10(`ao-excerpt-${locale}-mobile`)} nativeSize label={c.sourceLabel} alt={c.sourceAlt} />
       </div>
     </section>
 
     <section class="agent-case__chapter" id="verdict" tabindex="-1" data-portfolio-anchor aria-labelledby="verdict-heading">
       <h2 class="ds-section-portfolio" id="verdict-heading">{c.verdictTitle}</h2>
-      <p class="portfolio-prose">{c.verdictBody}</p>
+      <div class="agent-case__stack">
+        <p class="portfolio-prose" id="verdict-description">{c.verdictBody}</p>
+        <p class="portfolio-prose portfolio-muted">{c.verdictWhy}</p>
+      </div>
       <div class="agent-case__frame">
-        <PortfolioMedia {copy} {...frames.verdict} {...c.verdictFrame} nativeSize pixelRatio={1} />
+        <PortfolioPlayer {copy} {...clip('verdict')} label={c.verdictClip} caption={c.verdictCaption} descriptionId="verdict-description" />
+      </div>
+    </section>
+
+    <section class="agent-case__chapter" id="approvals" tabindex="-1" data-portfolio-anchor aria-labelledby="approvals-heading">
+      <h2 class="ds-section-portfolio" id="approvals-heading">{c.approvalsTitle}</h2>
+      <div class="agent-case__stack">
+        <p class="portfolio-prose">{c.approvalsBody}</p>
+        <p class="portfolio-prose portfolio-muted">{c.approvalsWhy}</p>
+      </div>
+      <div class="agent-case__frame">
+        <PortfolioMedia {copy} {...shot('approvals')} viewer {...c.approvalsFrame} />
+      </div>
+      <div class="agent-case__frame agent-case__final">
+        <PortfolioMedia {copy} {...shot('final-check')} nativeSize {...c.finalFrame} />
       </div>
     </section>
 
@@ -89,30 +109,18 @@ const frames = productComplexityEvidence[locale].agentOps;
   .agent-case__chapter h2 { overflow-wrap: break-word; hyphens: manual; text-wrap: balance; }
   .agent-case__note { margin-block-start: var(--space-2); color: var(--text-subtle); }
   .agent-case__stack { display: grid; justify-items: start; gap: var(--space-4); min-inline-size: 0; }
-  .agent-case__jump :global(svg) { transform: rotate(90deg); }
-  .agent-case__comparison {
-    inline-size: 100%;
-    margin: 0;
-    border-block: var(--border-width) solid var(--border-default);
-  }
-  .agent-case__comparison div { padding-block: var(--space-4); }
-  .agent-case__comparison div + div {
-    border-block-start: var(--border-width) solid var(--border-default);
-  }
-  .agent-case__comparison dt { font-weight: var(--weight-medium); }
-  .agent-case__comparison dd { margin-block-start: var(--space-2); }
-  .agent-case__comparison dd { margin-inline-start: 0; }
+  .agent-case__frame + .agent-case__frame { margin-block-start: var(--space-4); }
+  .agent-case__pair { display: grid; gap: var(--space-4); }
+  .agent-case__desktop { display: none; }
   .agent-case__exit { display: flex; justify-content: flex-end; }
   .agent-case__exit a { justify-content: space-between; gap: var(--space-4); }
 
+  @media (--bp-md) {
+    .agent-case__desktop { display: block; }
+    .agent-case__mobile { display: none; }
+  }
   @media (--bp-lg) {
     .agent-case__chapter { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); align-items: baseline; }
     .agent-case__frame { grid-column: 1 / -1; }
-    .agent-case__comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-    .agent-case__comparison div + div {
-      border-block-start: 0;
-      border-inline-start: var(--border-width) solid var(--border-default);
-      padding-inline-start: var(--space-4);
-    }
   }
 </style>
