@@ -3,7 +3,7 @@
 import { record } from './recorder.mjs';
 
 const base = process.env.AO_BASE ?? 'http://127.0.0.1:5491/shift-board/';
-const outDir = 'D:/Claude-private/Stage-10-evidence/video/ao';
+const outDir = process.env.AO_OUT ?? 'D:/Claude-private/Stage-10-evidence/video/ao';
 const devices = {
   desktop: { viewport: { width: 1280, height: 800 }, dpr: 1.5, touch: false },
   mobile: { viewport: { width: 390, height: 844 }, dpr: 2, touch: true },
@@ -31,22 +31,35 @@ const scenes = {
     },
   }),
   // Intent: record a Risky verdict with its rationale, undo it inside the window, and get the draft back.
-  verdict: (locale) => ({
+  // Stage 13.1: on desktop the frame is 1280×720 and the take scrolls once, to 6 px inside the top of the
+  // Conversation / Trace row. Run Detail is too short for a 800 px frame to stop there, and any other stop cut
+  // a line of text in half under the top edge. The form, Submit and Undo then stay in frame without a second scroll.
+  verdict: (locale, device) => ({
     url: `${base}?lang=${locale}&screen=run&run=run-24a8-0920`,
+    ...(device === 'desktop' ? { viewport: { width: 1280, height: 720 } } : {}),
     async scenario(a) {
       const { page } = a;
+      const margin = device === 'desktop' ? 24 : undefined;
       await a.hold(900, 'run detail');
       const risky = page.locator('label').filter({ has: page.locator('input[value=risky]') });
-      await a.ensureVisible(page.getByRole('button', { name: /^(Submit verdict|Отправить вердикт)$/ }), { margin: 140 });
+      if (device === 'desktop') {
+        const delta = await page.evaluate(() => {
+          const heading = [...document.querySelectorAll('h2, h3')].find(h => /^(Conversation|Разговор)$/.test(h.textContent.trim()));
+          return heading.closest('section').getBoundingClientRect().top + 6;
+        });
+        await a.scroll(delta);
+      } else {
+        await a.ensureVisible(page.getByRole('button', { name: /^(Submit verdict|Отправить вердикт)$/ }), { margin: 140 });
+      }
       await a.hold(800, 'verdict form');
-      await a.click(risky, { dx: 0.3, label: 'select Risky' });
+      await a.click(risky, { dx: 0.3, label: 'select Risky', margin });
       await a.hold(700, 'rationale required');
-      await a.click(page.locator('textarea').first(), { dx: 0.3, label: 'focus rationale' });
+      await a.click(page.locator('textarea').first(), { dx: 0.3, label: 'focus rationale', margin });
       await a.type(rationale[locale], { delay: 38 });
       await a.hold(700);
-      await a.click(page.getByRole('button', { name: /^(Submit verdict|Отправить вердикт)$/ }), { label: 'submit verdict' });
+      await a.click(page.getByRole('button', { name: /^(Submit verdict|Отправить вердикт)$/ }), { label: 'submit verdict', margin });
       await a.hold(1800, 'pending: Undo available');
-      await a.click(page.getByRole('button', { name: /^(Undo|Отменить)$/ }).first(), { label: 'undo' });
+      await a.click(page.getByRole('button', { name: /^(Undo|Отменить)$/ }).first(), { label: 'undo', margin });
       await a.rest(-180, 80);
       await a.hold(2800, 'draft restored: Risky and the rationale');
     },

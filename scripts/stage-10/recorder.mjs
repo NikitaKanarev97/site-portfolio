@@ -5,7 +5,7 @@
 //   its own timestamp and encoded at constant frame rate. Nothing is staged with screenshots or DOM swaps.
 // - All input goes through Playwright mouse/touchscreen/keyboard, so the app receives real events.
 // - The drawn pointer only listens to those events (pointermove/pointerdown/pointerup) and never handles input.
-import { chromium } from 'file:///D:/Claude-projects/Agent-ops-console-g71/node_modules/playwright/index.mjs';
+import { chromium } from 'file:///D:/Claude-projects/Agent-ops-console/node_modules/playwright/index.mjs';
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -132,10 +132,40 @@ export async function record({ name, url, viewport, dpr = 1.5, touch = false, lo
       const vh = viewport.height;
       if (b.y >= margin && b.y + b.height <= vh - margin) return;
       const delta = b.y < margin ? b.y - margin : b.y + b.height - (vh - margin);
-      await api.scroll(delta);
+      const clean = await api.cleanDelta(delta, b);
+      if (clean) await api.scroll(clean);
     },
-    async hover(target, { dx = 0.5, dy = 0.5, pause = 220, label = '' } = {}) {
-      await api.ensureVisible(target);
+    // Stage 13.1: a scroll never stops with a line of text under the frame's top edge (and, if it can,
+    // the bottom edge). Picks the nearest delta within ±160 px that leaves a clear gap at the edge while
+    // the target stays inside the frame.
+    async cleanDelta(delta, b) {
+      const vh = viewport.height;
+      const { lines, y, max } = await page.evaluate(() => {
+        const out = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        const pinned = el => { for (let e = el; e; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (!n.textContent.trim() || !n.parentElement || pinned(n.parentElement)) continue;
+          range.selectNodeContents(n);
+          for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) out.push([r.top, r.bottom]);
+        }
+        return { lines: out, y: scrollY, max: document.documentElement.scrollHeight - innerHeight };
+      });
+      const gapTop = touch ? 6 : 3, gapBottom = touch ? 4 : 2, keep = 16;
+      const cuts = (edge, gap) => lines.filter(([t, bt]) => t < edge + gap && bt > edge - gap).length;
+      let best = { d: delta, cost: Infinity };
+      for (let d = Math.round(delta) - 160; d <= Math.round(delta) + 160; d++) {
+        if (y + d < 0 || y + d > max) continue;
+        if (b.y - d < keep || b.y + b.height - d > vh - keep) continue;
+        const cost = cuts(d, gapTop) * 1000 + cuts(d + vh, gapBottom) * 200 + Math.abs(d - delta);
+        if (cost < best.cost) best = { d, cost };
+      }
+      if (best.cost >= 1000) mark('note', `no clean top edge near ${Math.round(delta)} px`);
+      return best.cost === Infinity ? delta : best.d;
+    },
+    async hover(target, { dx = 0.5, dy = 0.5, pause = 220, label = '', margin } = {}) {
+      await api.ensureVisible(target, { margin });
       // Phones have no hover: keep the beat (reading time) without moving a mouse.
       if (touch) { mark('read', label || String(target)); await sleep(pause); return; }
       const b = await api.box(target);
@@ -143,15 +173,15 @@ export async function record({ name, url, viewport, dpr = 1.5, touch = false, lo
       mark('hover', label || String(target));
       await sleep(pause);
     },
-    async click(target, { dx = 0.5, dy = 0.5, pause = 260, label = '' } = {}) {
-      if (touch) return api.tap(target, { dx, dy, pause, label });
-      await api.hover(target, { dx, dy, pause: 200, label });
+    async click(target, { dx = 0.5, dy = 0.5, pause = 260, label = '', margin } = {}) {
+      if (touch) return api.tap(target, { dx, dy, pause, label, margin });
+      await api.hover(target, { dx, dy, pause: 200, label, margin });
       await page.mouse.down(); await sleep(95); await page.mouse.up();
       mark('click', label || String(target));
       await sleep(pause);
     },
-    async tap(target, { dx = 0.5, dy = 0.5, pause = 300, label = '' } = {}) {
-      await api.ensureVisible(target);
+    async tap(target, { dx = 0.5, dy = 0.5, pause = 300, label = '', margin } = {}) {
+      await api.ensureVisible(target, { margin });
       // Wait until touch scrolling (including momentum) has settled before tapping.
       let b = await api.box(target);
       for (let i = 0; i < 20; i++) {
@@ -197,6 +227,10 @@ export async function record({ name, url, viewport, dpr = 1.5, touch = false, lo
           // The page did not move (the target lives in a fixed sheet or the page end is reached): stop dragging.
           if (Math.abs(goal - (await page.evaluate(() => scrollY)) - left) < 4) break;
         }
+        // Stage 13.1: the drags stop within 8 px of the goal; a wheel tick (real input, invisible on a phone)
+        // lands the last pixels, so the stop chosen by cleanDelta holds exactly.
+        const rest = Math.round(goal - (await page.evaluate(() => scrollY)));
+        if (rest && Math.abs(rest) < 8) { await page.mouse.wheel(0, rest); await sleep(120); }
         return;
       }
       const steps = Math.max(10, Math.round(time / 16));
