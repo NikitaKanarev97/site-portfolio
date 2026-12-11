@@ -44,7 +44,7 @@ import path from 'node:path';
 import type { APIRoute } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
-import { OG_CARDS, OG_FEATURES, OG_HEIGHT, OG_WIDTH, ogCard } from '../../copy/og.ts';
+import { OG_CARDS, OG_FEATURES, OG_HEIGHT, OG_WIDTH, ogCard, ogSuffix } from '../../copy/og.ts';
 import { px, role, token } from '../../lib/tokens.ts';
 
 const fontFile = (name: string) => fs.readFileSync(path.join(process.cwd(), 'scripts', 'og-fonts', name));
@@ -70,11 +70,12 @@ function titleSize(title: string): number {
 }
 
 export function getStaticPaths() {
-  return OG_CARDS.flatMap((card) => [card.id, `${card.id}-onest`].map((id) => ({ params: { card: id } })));
+  const ids = OG_CARDS.flatMap((card) => [card.id, `${card.id}-onest`, `${card.id}-${ogSuffix(card.id)}`]);
+  return [...new Set(ids)].map((id) => ({ params: { card: id } }));
 }
 
 export const GET: APIRoute = async ({ params }) => {
-  const card = ogCard(params.card!.replace(/-onest$/, ''));
+  const card = ogCard(params.card!.replace(/-onest(-r\d+)?$/, ''));
   const feature = OG_FEATURES[card.id];
 
   if (feature) {

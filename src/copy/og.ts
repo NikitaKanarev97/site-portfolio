@@ -109,18 +109,33 @@ export function ogCard(id: string): OgCard {
  * пикселей; внешние заголовок, описание и статус собирает в Onest.
  * Новые -onest URL обходят immutable-кэш прежних карточек. Старые PNG
  * остаются исходниками изображения, метаданные на них больше не ссылаются.
+ *
+ * С 11.12.2026 список пуст: последняя запись (Partner Portal) снята по NEW-01,
+ * см. OG_REVISION ниже. Механизм оставлен для карточки с настоящим кадром.
  */
-export const OG_FEATURES: Record<string, { title: string; description: string; status?: string }> = {
-  'work-partner-portal': {
-    title: 'B2B Partner Portal',
-    description: 'Ordering on a legacy backend at DSSL',
-    status: 'Shipped',
-  },
-};
+export const OG_FEATURES: Record<string, { title: string; description: string; status?: string }> = {};
+
+/**
+ * Ревизия URL карточки поверх суффикса -onest (11.12.2026, NEW-01).
+ *
+ * Документальная карточка Partner Portal подписывала синтетический экран
+ * 2026 года статусом «Shipped» — демо выглядело внедрённым. Решение
+ * владельца 11.12.2026, вариант a: у кейса типографская карточка, как у
+ * Agent Ops и Learn. LinkedIn и Telegram держат прежний PNG под
+ * immutable-кэшем, поэтому у изменённой карточки новый адрес.
+ */
+const OG_REVISION: Record<string, string> = { 'work-partner-portal': 'r2' };
+
+/** Суффикс файла карточки: -onest и, если есть, ревизия. */
+export function ogSuffix(id: string): string {
+  const revision = OG_REVISION[id];
+  return revision ? `onest-${revision}` : 'onest';
+}
 
 /** Путь картинки маршрута. Служебные страницы берут карточку default. */
 export function ogImage(id: string): string {
-  return `/og/${ogCard(id).id}-onest.png`;
+  const card = ogCard(id);
+  return `/og/${card.id}-${ogSuffix(card.id)}.png`;
 }
 
 /**
@@ -131,5 +146,7 @@ export function ogImageAlt(id: string): string {
   const card = ogCard(id);
   const feature = OG_FEATURES[card.id];
   if (feature) return `${feature.title} — ${feature.description}.${feature.status ? ` ${feature.status}.` : ''}`;
-  return `${card.eyebrow}: ${card.title}${card.accent ? ` ${card.accent}` : ''}. ${card.footnote}`;
+  const heading = `${card.title}${card.accent ? ` ${card.accent}` : ''}`;
+  // Заголовок главной сам кончается точкой — вторую не ставим (FIX-03).
+  return `${card.eyebrow}: ${heading}${/[.!?]$/.test(heading) ? '' : '.'} ${card.footnote}`;
 }

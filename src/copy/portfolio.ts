@@ -3,6 +3,7 @@ import { homeRu } from './ru/home';
 import { site } from './site';
 import { siteRu } from './ru/site';
 import type { Locale } from './routes';
+import { PORTAL_INTRO } from './portal-intro';
 
 export function portfolioCopy(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
@@ -35,7 +36,7 @@ export function portfolioCopy(locale: Locale) {
       title: 'B2B Partner Portal',
       href: prefix + '/work/partner-portal/',
       meta: t('DSSL · commercial redesign 2024–2025 · rework 2026', 'DSSL · коммерческий редизайн 2024–2025 · переработка 2026'),
-      intro: t('A dealer portal for buyers comparing equipment, checking stock and preparing orders.', 'Кабинет дилера для сравнения оборудования, проверки остатков и подготовки заказов.'),
+      intro: t(PORTAL_INTRO.en, PORTAL_INTRO.ru),
       cta: t('Read the Partner Portal case', 'Читать кейс Partner Portal'),
       catalog: t('Catalog', 'Каталог'),
       catalogAlt: t('Equipment catalog with model, technical specifications, stock and quantity controls.', 'Каталог оборудования с моделями, характеристиками, остатками и выбором количества.'),

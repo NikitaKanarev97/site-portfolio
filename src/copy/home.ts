@@ -44,7 +44,7 @@ export const home = {
   meta: {
     title: `${NAME} — Product Designer`,
     description:
-      "Product designer for B2B systems: AI oversight, procurement and shared workflows. Based in Armenia, available remotely.",
+      "Product designer for B2B systems: procurement, operations and technical learning. Based in Armenia, available remotely.",
   },
 
   hero: {
