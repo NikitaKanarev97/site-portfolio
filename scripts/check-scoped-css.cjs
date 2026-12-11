@@ -28,8 +28,6 @@ const pages = {
   '/work/partner-portal': 'dist/work/partner-portal/index.html',
   '/work/agent-ops': 'dist/work/agent-ops/index.html',
   '/work/learn': 'dist/work/learn/index.html',
-  '/work/vet-clinic': 'dist/work/vet-clinic/index.html',
-  '/work/pawly': 'dist/work/pawly/index.html',
   '/ru/': 'dist/ru/index.html',
   '/ru/about': 'dist/ru/about/index.html',
   '/ru/work/partner-portal': 'dist/ru/work/partner-portal/index.html',
