@@ -31,7 +31,7 @@ const cases = [
   {
     id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, hook: learn.homeHook,
     cover: stage10Asset(`learn-reader-${locale}-desktop`), narrow: stage10Asset(`learn-reader-${locale}-mobile`),
-    alt: learn.readerAlt, field: '#f5f6f8',
+    alt: learn.readerAlt, field: '#f8fafb',
   },
 ];
 const [flagship, ...more] = cases;
@@ -203,7 +203,11 @@ const [flagship, ...more] = cases;
     .case-card--flagship { grid-column: 1 / -1; }
     /* Cards in one row share a height: text on top, covers aligned on one line at the bottom. */
     .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto auto; }
-    .case-card--agent .case-card__cover img { object-fit: cover; object-position: center top; }
+    /* 7:3 is the Learn reader's own ratio, and it ends the Agent Ops crop on the empty field
+       under the divider: a 2:1 frame cut through the Finding row, in both locales. */
+    .case-card:not(.case-card--flagship) .case-card__cover { aspect-ratio: 7 / 3; }
+    .case-card:not(.case-card--flagship) .case-card__cover img { object-position: center top; }
+    .case-card--agent .case-card__cover img { object-fit: cover; }
   }
   @media (prefers-reduced-motion: reduce) {
     .case-card, .case-card__cover img, .case-card__cue :global(svg) { transition: none; }
