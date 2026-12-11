@@ -4,13 +4,19 @@ import type { Locale } from './routes';
 export function partnerPortalFlagship(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
   return {
-    premise: t(
-      'Equipment buyers need to compare models, check stock and turn a list of parts into an order.',
-      'Закупщики оборудования сравнивают модели, проверяют остатки и собирают заказ по списку позиций.',
-    ),
+    summary: [
+      t(
+        'The department director commissioned the redesign through my manager. Buyers struggled to scan equipment and stock in a catalog that scrolled sideways, and the home page was hard to navigate.',
+        'Директор отдела поручил редизайн через моего менеджера. В каталоге было сложно быстро найти нужное оборудование и проверить остатки. Таблица прокручивалась по горизонтали, а на главной было трудно ориентироваться.',
+      ),
+      t(
+        'I designed most of the dealer portal, drawing on buyer conversations, user testing, surveys, feedback forms, competitor analysis and input from colleagues. After launch, feedback pointed to easier product selection and ordering.',
+        'Я спроектировал бо́льшую часть дилерского кабинета. Опирался на разговоры с закупщиками, пользовательские тесты, опросы, формы обратной связи, анализ конкурентов и отзывы коллег. После запуска в отзывах отмечали, что выбирать товары и оформлять заказ стало проще.',
+      ),
+    ],
     facts: [
       { term: t('My role', 'Моя роль'), value: t('Product Designer at DSSL', 'Продуктовый дизайнер в DSSL') },
-      { term: t('Team', 'Команда'), value: t('Product designer, frontend and backend developers', 'Продуктовый дизайнер, фронтенд- и бэкенд-разработчики') },
+      { term: t('Worked with', 'С кем работал'), value: t('Manager and developers, mainly frontend', 'Менеджер и разработчики, в основном фронтенд') },
       { term: t('Commercial redesign', 'Коммерческий редизайн'), value: t('2024–2025 · Shipped', '2024–2025 · В проде') },
     ],
     source: t('2026 rework · synthetic data', 'Переработка 2026 · синтетические данные'),
@@ -20,8 +26,8 @@ export function partnerPortalFlagship(locale: Locale) {
         step: t('1 · The portal before me · 2024', '1 · Кабинет до меня · 2024'),
         title: t('What slowed buyers down', 'Что мешало закупке'),
         text: t(
-          'In my 2024 review, I found that buyers had to identify equipment by text and scan a separate column for each warehouse. The product names and warehouse columns gave buyers separate places to look for one purchasing decision.',
-          'В разборе 2024 года я заметил, что товары приходилось различать по тексту, а остатки искать в отдельных колонках складов. Информация о товаре и его наличии была разбросана по таблице.',
+          'In the 2024 catalog, buyers identified equipment by name and checked a separate stock column for each warehouse.',
+          'В каталоге 2024 года закупщики различали товары по названиям, а остатки искали в отдельной колонке каждого склада.',
         ),
       },
       {
@@ -29,11 +35,11 @@ export function partnerPortalFlagship(locale: Locale) {
         step: t('2 · Commercial redesign · in production since 2025', '2 · Коммерческий редизайн · в проде с 2025'),
         title: t('How I redesigned it', 'Как я делал редизайн'),
         text: t(
-          'I designed most of the dealer portal. I worked through wireframes and alternatives with the frontend and backend developers. Existing functions had to stay, and every change had to be argued and agreed. Order tracking gained named steps. Comparing technical characteristics still meant opening individual product pages.',
-          'Я спроектировал большую часть дилерского кабинета. С фронтенд- и бэкенд-разработчиками мы обсуждали черновые схемы и варианты интерфейса. Действующие функции нужно было сохранить, а каждое изменение обосновать и согласовать. У этапов заказа появились названия. Для сравнения характеристик всё ещё приходилось открывать карточки.',
+          'I reviewed wireframes with my manager and frontend developers, and we shipped the agreed flow for unavailable items, where buyers confirmed any replacement. Existing functionality had to stay in place, and any changes required agreement. Order tracking gained named steps. Comparing technical specs still meant opening individual product pages.',
+          'Я обсудил каркасы интерфейса с менеджером и фронтенд-разработчиками, и в прод ушёл согласованный сценарий, в котором закупщик сам подтверждал замену недоступного товара. Действующие функции нужно было сохранить, а изменения согласовывать. У этапов заказа появились названия. Для сравнения характеристик всё ещё приходилось открывать карточки товаров.',
         ),
         // C04: two documented decisions. Sources: Figma СХЕМЫ 9390:32888 (F-S1, purchase rules are DSSL business rules),
-        // АРХИВ 9716:55239 (F-C3, five stock layouts). Why one stock column shipped is not documented, so it is not claimed.
+        // АРХИВ 9716:55239 (F-C3, five stock layouts). The stock layout rationale comes from the owner's Stage B statement.
         decisions: [
           {
             term: t('The row action follows the purchase rule', 'Действие в строке следует правилу покупки'),
@@ -45,22 +51,26 @@ export function partnerPortalFlagship(locale: Locale) {
           {
             term: t('Five ways to show stock', 'Пять способов показать остатки'),
             value: t(
-              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version has one Available column and a separate warehouse setting. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
-              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: колонки складов с прокруткой, основной склад и региональные, одну колонку с деталями в боковой панели или всплывающем окне. В прод ушли одна колонка «Доступно» и отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
+              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version used one Available column for quick stock checks and a separate setting for warehouse detail. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
+              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: колонки складов с прокруткой, основной склад и региональные, одну колонку с деталями в боковой панели или всплывающем окне. В проде для быстрой проверки остатков служила одна колонка «Доступно», а для детализации — отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
             ),
           },
         ],
       },
     ],
     inherited: {
-      title: t('The inherited interface', 'Исходный интерфейс'),
+      title: t('The original catalog and cart', 'Исходный каталог и корзина'),
       catalog: {
         label: t('Original catalog · 2024', 'Исходный каталог · 2024'),
+        caption: t('Quantity comes first, with a stock column for each warehouse. Warehouse names and counts are masked.',
+          'Сначала счётчик количества, затем отдельная колонка остатков на каждый склад. Названия складов и остатки скрыты.'),
         alt: t('A dense catalog table with quantity controls, product names and five warehouse columns. Warehouse names and counts are masked.',
           'Плотная таблица каталога со счётчиками, названиями товаров и пятью колонками складов. Названия складов и остатки скрыты.'),
       },
       cart: {
         label: t('Original cart · 2024', 'Исходная корзина · 2024'),
+        caption: t('The buyer could open a suggested replacement from a cart item. Product codes and quantities are masked.',
+          'Закупщик мог раскрыть предложенную замену в позиции корзины. Коды товаров и количество скрыты.'),
         alt: t('The dealer cart with product rows and an expanded suggested replacement. Item identifiers and quantities are masked.',
           'Корзина дилера со списком товаров и раскрытой рекомендацией по замене. Коды товаров и количество скрыты.'),
       },
@@ -112,15 +122,16 @@ export function partnerPortalFlagship(locale: Locale) {
       ),
       wide: t('Desktop row', 'На большом экране'),
       narrow: t('Narrow row', 'На узком экране'),
-      wideCaption: t('Specifications, price, stock, quantity and the action in one row.', 'Характеристики, цена, остаток, количество и действие в одной строке.'),
+      wideCaption: t('4 MP object-detect bullet camera. Compare resolution and lens type, then set the quantity and choose Add to cart.',
+        'Цилиндрическая камера 4 Мп с распознаванием объектов. Сравните разрешение и объектив, задайте количество и нажмите «В корзину».'),
       wideAlt: t('Desktop catalog row with specifications, price and stock in columns, then the quantity stepper next to Add to cart.', 'Строка каталога на широком экране: характеристики, цена и остаток по колонкам, затем счётчик рядом с кнопкой «В корзину».'),
       narrowAlt: t('The same camera shows its specifications, then availability and the quantity and Add to cart controls.', 'У той же камеры сначала идут характеристики, затем наличие, счётчик количества и кнопка «В корзину».'),
     },
     outcome: {
       title: t('Outcome and limits', 'Итог и границы проверки'),
       text: t(
-        'The commercial redesign shipped in 2025. I verified the three 2026 buying flows in a browser with synthetic data. Buying time and conversion were unmeasured.',
-        'Коммерческий редизайн вышел в 2025 году. Три сценария 2026 года я проверил в браузере на синтетических данных. Время закупки и конверсию не измерял.',
+        'By 2025, the commercial redesign was in production. Post-launch feedback described choosing products and placing orders as easier. Purchase time and conversion were not measured. I tested the three flows in the separate 2026 rework in a browser with synthetic data.',
+        'К 2025 году коммерческий редизайн работал в проде. По отзывам после запуска выбирать товары и оформлять заказы стало проще. Время закупки и конверсию не измерял. Три сценария отдельной переработки 2026 года я проверил в браузере на синтетических данных.',
       ),
     },
     next: t('Next case', 'Следующий кейс'),
