@@ -50,7 +50,10 @@ const specification = productComplexityEvidence[locale].portal;
                 <p class="procurement__step ds-body-sm">{step}</p>
                 <h2 class="ds-section-portfolio" id={id + '-title'}>{title}</h2>
               </header>
-              <p class="portfolio-prose">{text}</p>
+              <div>
+                <p class="portfolio-prose">{text}</p>
+                {id === 'process' && <p class="procurement__commercial-evidence ds-body-sm portfolio-muted">{story.commercialEvidence}</p>}
+              </div>
             </div>
             {decisions && (
               <dl class="procurement__why">
@@ -63,10 +66,7 @@ const specification = productComplexityEvidence[locale].portal;
 
       <section class="procurement__inherited" aria-labelledby="inherited-title">
         <h2 class="ds-heading-2xl" id="inherited-title">{inherited.title}</h2>
-        <div class="procurement__inherited-frames">
-          <PortfolioMedia {copy} asset={historyCatalog} nativeSize {...inherited.catalog} />
-          <PortfolioMedia {copy} asset={historyCart} nativeSize {...inherited.cart} />
-        </div>
+        <PortfolioMedia {copy} asset={historyCart} nativeSize {...inherited.cart} />
       </section>
     </div>
 
@@ -115,7 +115,12 @@ const specification = productComplexityEvidence[locale].portal;
         <h2 class="ds-section-portfolio" id="design-system-title">{story.system.title}</h2>
         <p class="portfolio-prose">{story.system.text}</p>
       </div>
+      <div class="procurement__chapter-copy" id="catalog-comparison">
+        <h3 class="ds-heading-2xl">{story.system.comparisonTitle}</h3>
+        <p class="portfolio-prose">{story.system.comparisonText}</p>
+      </div>
       <div class="procurement__specimens">
+        <PortfolioMedia {copy} asset={historyCatalog} nativeSize {...inherited.catalog} />
         <div class="procurement__wide-row">
           <PortfolioMedia {copy} asset={s10(`pp-row-${locale}-wide`)} nativeSize viewer
             label={story.system.wide} alt={story.system.wideAlt} caption={story.system.wideCaption} />
@@ -158,7 +163,8 @@ const specification = productComplexityEvidence[locale].portal;
   .procurement__stage-copy > * + * { margin-block-start: var(--space-2); }
   .procurement__stage-intro h2 { margin-block-start: var(--space-2); }
   .procurement__step { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-  .procurement__inherited, .procurement__inherited-frames { display: grid; gap: var(--space-4); }
+  .procurement__inherited, .procurement__specimens { display: grid; gap: var(--space-4); }
+  .procurement__commercial-evidence { margin-block-start: var(--space-2); }
   .procurement__rework, .procurement__system, .procurement__closing {
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);
@@ -191,7 +197,7 @@ const specification = productComplexityEvidence[locale].portal;
     .procurement__opening { gap: var(--space-6); }
   }
   @media (--bp-lg) {
-    .procurement__inherited-frames { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+    .procurement__inherited { inline-size: 55%; }
     .procurement__chapter-copy { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--portfolio-lane); align-items: baseline; }
     .procurement__chapter-copy > * + * { margin-block-start: 0; }
     .procurement__why { grid-template-columns: repeat(2, minmax(0, 1fr)); }

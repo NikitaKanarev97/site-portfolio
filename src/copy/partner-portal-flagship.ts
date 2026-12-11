@@ -58,10 +58,14 @@ export function partnerPortalFlagship(locale: Locale) {
         ],
       },
     ],
+    commercialEvidence: t(
+      'The commercial redesign was in production by 2025. The archival images on this page show the previous portal.',
+      'К 2025 году коммерческий редизайн работал в проде. Архивные кадры на этой странице показывают прежний кабинет.',
+    ),
     inherited: {
-      title: t('The original catalog and cart', 'Исходный каталог и корзина'),
+      title: t('The original cart', 'Исходная корзина'),
       catalog: {
-        label: t('Original catalog · 2024', 'Исходный каталог · 2024'),
+        label: t('Original catalog, 2024', 'Исходный каталог, 2024'),
         caption: t('Quantity comes first, with a stock column for each warehouse. Warehouse names and counts are masked.',
           'Сначала счётчик количества, затем отдельная колонка остатков на каждый склад. Названия складов и остатки скрыты.'),
         alt: t('A dense catalog table with quantity controls, product names and five warehouse columns. Warehouse names and counts are masked.',
@@ -139,11 +143,16 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'Columns on a wide screen. Stock sits below specs in the narrow row. Quantity and Add to cart stay together.',
-        'На широком экране — колонки. В узкой строке наличие под характеристиками. Счётчик и «В корзину» остаются рядом.',
+        'I chose the Procurement Workspace direction and set the scope for its design system and catalog pilot. The reusable Availability component keeps stock status separate from changes to price or delivery terms. On narrow screens, stock moves below the specifications and quantity stays beside Add to cart.',
+        'Я выбрал направление Procurement Workspace и определил объём работ по дизайн-системе и пилотному каталогу. Компонент Availability показывает наличие отдельно от изменений цены и срока поставки. На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину».',
       ),
-      wide: t('Desktop row', 'На большом экране'),
-      narrow: t('Narrow row', 'На узком экране'),
+      comparisonTitle: t('The same buying task in 2024 and 2026', 'Одна задача закупщика в 2024 и 2026 годах'),
+      comparisonText: t(
+        'Find a product, check stock and choose a quantity. In 2024, the quantity control came first and stock was split across warehouse columns. In 2026, the row puts specifications and availability next to the buying action.',
+        'Найти товар, проверить наличие и выбрать количество. В 2024 году строка начиналась со счётчика, а остатки были разнесены по складам. В 2026 году характеристики и наличие видны в той же строке, где закупщик добавляет товар.',
+      ),
+      wide: t('Catalog rework, 2026', 'Переработка каталога, 2026'),
+      narrow: t('Catalog rework, 2026', 'Переработка каталога, 2026'),
       wideCaption: t('4 MP object-detect bullet camera. Compare resolution and lens type, then set the quantity and choose Add to cart.',
         'Цилиндрическая камера 4 Мп с распознаванием объектов. Сравните разрешение и объектив, задайте количество и нажмите «В корзину».'),
       wideAlt: t('Desktop catalog row with specifications, price and stock in columns, then the quantity stepper next to Add to cart.', 'Строка каталога на широком экране: характеристики, цена и остаток по колонкам, затем счётчик рядом с кнопкой «В корзину».'),

@@ -10,8 +10,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     question: t('Why isn’t the camera showing up?', 'Почему камера не появляется в списке?'),
     role: t(
-      'At DSSL I proposed design solutions for the customer learning platform based on the product manager’s plan and requirements. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
-      'В DSSL я предлагал дизайн-решения для платформы обучения клиентов, опираясь на план и требования менеджера продукта. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
+      'At DSSL I worked on the customer learning platform, proposing design solutions based on the product manager’s requirements. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
+      'В DSSL я работал над платформой обучения клиентов и предлагал дизайн-решения с учётом требований менеджера продукта. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
     ),
     homeLabel: t('Home', 'Главная'),
     homeCaption: t(
@@ -50,8 +50,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     comparison: t('Compare the mobile overview before and after', 'Сравнить мобильный обзор до и после'),
     comparisonText: t(
-      'In the separate System Design program, the guest overview shrank from 451 to 365 px at a 390 px viewport. The Start button and sign-in note both fit in the first screen.',
-      'В отдельной программе «Проектирование» высота гостевого паспорта при ширине экрана 390 px уменьшилась с 451 до 365 px. Кнопка старта и условие входа теперь видны на первом экране.',
+      'In the revised System Design overview shown here, the guest view is 365 px tall at a 390 px viewport, down from 451 px. The Start button and sign-in note both fit on the first screen.',
+      'На кадре после правки гостевой экран программы «Проектирование» при ширине 390 px занимает 365 px вместо 451 px. Кнопка старта и условие входа помещаются на первом экране.',
     ),
     before: t('Before', 'До'),
     beforeAlt: t(
@@ -64,8 +64,8 @@ export function learnCaseCopy(locale: Locale) {
       'Гостевой паспорт программы проектирования после правки. Кнопка старта и условие входа видны целиком.',
     ),
     outcome: t(
-      'In the demo, passing the assessment issues a completion document. The flow shows how an installer can find an answer on site, then return to a saved step and finish the program.',
-      'В демонстрации Learn выдаёт документ о прохождении после сдачи зачёта. Монтажник может найти ответ на объекте, а позже вернуться к сохранённому шагу и закончить программу.',
+      'Learn issues a completion document after the assessment is passed. The flow shows how an installer can find an answer on site, then return to a saved step and finish the program.',
+      'Learn выдаёт документ о прохождении после сдачи зачёта. Монтажник может найти ответ на объекте, а позже вернуться к сохранённому шагу и закончить программу.',
     ),
   };
 }

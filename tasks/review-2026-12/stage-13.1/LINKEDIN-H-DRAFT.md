@@ -1,0 +1,13 @@
+# LinkedIn · готовый текст EN/RU
+
+Кандидат к ручному обновлению. Публичный профиль недоступен для сверки 11.12.2026. Эти блоки предназначены для соответствующих полей, когда владелец сверит их с текущим текстом профиля.
+
+| Поле | EN | RU |
+| --- | --- | --- |
+| Headline | Product Designer · B2B workflows and interactive prototypes | Продуктовый дизайнер · B2B-интерфейсы и интерактивные прототипы |
+| About | I design tools for procurement, operations and technical learning. At DSSL I designed catalog, stock and ordering workflows for a dealer portal redesign that shipped in 2025. I use interactive prototypes to check workflows and component states. I’m looking to join a product team as a Product Designer. | Проектирую интерфейсы для закупок, операционных задач и технического обучения. В DSSL спроектировал сценарии работы с каталогом, остатками и заказами для редизайна кабинета дилера, который вышел в 2025 году. Проверяю сценарии и состояния компонентов на интерактивных прототипах. Ищу постоянную работу продуктовым дизайнером в продуктовой команде. |
+| Experience · DSSL (Sep 2023 to Mar 2026 / сентябрь 2023 — март 2026) | I designed catalog, stock and ordering workflows for the 2024–2025 Partner Portal redesign. I reviewed wireframes with my manager and frontend developers. The redesign shipped with a flow in which buyers confirm substitutes for unavailable products. | Спроектировал сценарии работы с каталогом, остатками и заказами для редизайна Partner Portal в 2024–2025 годах. Обсудил каркасы с менеджером и фронтенд-разработчиками. В прод вышел сценарий, в котором закупщик сам подтверждает замену недоступного товара. |
+| Selected Project · Partner Portal 2026 · ADD-LI-SPEC | In my self-directed 2026 Partner Portal rework, I demonstrated how a buyer reviews a prepared specification, compares catalog candidates and confirms a match. The demo uses synthetic procurement data. | В самостоятельной переработке Partner Portal 2026 года показал, как закупщик проверяет подготовленную спецификацию, сравнивает варианты из каталога и подтверждает соответствие. В демо используются синтетические данные закупки. |
+| Current activity · ADD-LI-WORK | Since leaving DSSL I have continued to take freelance client projects while developing my own projects and portfolio and learning web development and AI tools. I’m looking for a permanent Product Designer role. | После DSSL продолжаю брать коммерческие заказы на фрилансе, развиваю собственные проекты и портфолио, изучаю веб-разработку и инструменты ИИ. Ищу постоянную работу продуктовым дизайнером. |
+
+Для датированного поля Experience подходит подтверждённый период DSSL. Текущую деятельность можно описать в About, где не нужно указывать дату начала отдельной позиции или формат занятости.

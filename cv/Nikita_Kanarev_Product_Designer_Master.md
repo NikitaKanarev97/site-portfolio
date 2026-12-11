@@ -8,7 +8,7 @@ Armenia (UTC+4) - Open to relocation
 
 ## Professional Summary
 
-Product Designer with 3+ years of design experience across B2B products and client work. At DSSL I designed most of its dealer portal and worked with engineers on the redesign shipped in 2025. I use working prototypes to test workflows in the browser.
+Product Designer focused on B2B workflows and interactive prototypes. At DSSL I designed catalog, stock and ordering workflows and worked with engineers on the dealer portal redesign that shipped in 2025.
 
 ## Experience
 
@@ -16,27 +16,27 @@ Product Designer with 3+ years of design experience across B2B products and clie
 
 Sep 2023 - Mar 2026 - Remote
 
-Video-surveillance developer and distributor with 19 offices and 20+ warehouses; partner presence across Russia, the CIS, Europe and Asia.
+Video-surveillance developer and distributor.
 
-- Designed most of the B2B Partner Portal, including catalog, stock and ordering workflows. Worked with frontend and backend developers on the commercial redesign, shipped in 2025.
-- Proposed design solutions for TRASSIR Learn, the customer learning platform, based on the product manager’s plan and requirements.
-- Designed corporate-site sections and product landing pages, and supported engineering handoff and UI QA.
+- Designed catalog, stock and ordering workflows for the 2024–2025 B2B Partner Portal redesign. Reviewed wireframes with my manager and frontend developers. The redesign shipped with a flow where buyers confirm substitutions for unavailable items.
+- Spoke with buyers and took part in user testing during the Partner Portal redesign.
+- Worked on TRASSIR Learn, the customer learning platform, within the product manager’s plan and requirements.
 
-### Product Designer - client work - Independent
+### Freelance product design - Independent
 
-Jan 2023 - Present - Remote
+Remote
 
-Paid client engagements: full-time before DSSL, alongside it from Sep 2023. Most recent contract closed in spring 2026.
+Ongoing freelance work includes paid client projects.
 
-- Designed a veterinary clinic operations system from domain research with a practising veterinarian through to a working prototype.
+- I also develop my own projects and portfolio and study web development and AI tools.
 
-### Selected independent projects - Self-directed
+### Independent projects and Webflow - Independent practice
 
 Remote
 
 Product design, design systems and interactive prototypes for my own projects.
 
-- Designed and built four live Webflow demo builds end to end, including visual design, responsive implementation, interactions and QA.
+- Designed and built four Webflow sites. The portfolio features Synk, Common and Scrib3.
 
 ## Selected Work
 
@@ -44,7 +44,7 @@ Product design, design systems and interactive prototypes for my own projects.
 
 DSSL redesign shipped in 2025
 
-My 2026 rework uses synthetic data to show specification import, stock comparison and buyer-confirmed substitutions.
+In my self-directed 2026 rework, I showed how a buyer reviews a prepared specification, compares catalog matches and confirms a choice.
 
 ### [Agent Ops Console](https://kanarev.com/work/agent-ops/)
 
@@ -56,17 +56,17 @@ Designed the Shift Board review flow for tracing an AI agent’s commitment to i
 
 2026 rework
 
-Reworked the navigation, interface and prototype to connect on-site troubleshooting with structured technical training.
+Reworked navigation and content around a shared material that installers can open on site or use inside a program. Program progress requires completing a step.
 
 ## Skills
 
-- **Product:** Product design, Information architecture, Complex workflows, B2B SaaS, Responsive design, Design systems, Component architecture, Prototyping, Handoff and QA
+- **Product:** Product design, Information architecture, B2B workflows, Responsive design, Design systems, Prototyping, Developer collaboration
 
-- **Research:** User interviews, Workflow analysis, Competitive research, Cognitive walkthroughs, Usability testing, Agent-driven prototype QA
+- **Research:** Buyer conversations and user testing (Partner Portal), Workflow analysis, Competitive research
 
-- **Tools:** Figma, Storybook, Webflow, Git and GitHub, Claude Code
+- **Tools:** Figma, Webflow, Git and GitHub, Claude Code
 
-- **Technical:** HTML and CSS, JavaScript and TypeScript (working knowledge), React, Design tokens, Component systems, Accessibility fundamentals
+- **Technical:** HTML and CSS, AI-assisted React and TypeScript prototyping, Design tokens, Accessibility fundamentals
 
 ## Education
 
@@ -84,5 +84,5 @@ English - professional working proficiency | Russian - Native
 
 ## Availability
 
-Open to relocation - Available for international remote work - Available immediately
+Interested in permanent Product Designer roles on product teams. Open to international remote work and relocation.
 

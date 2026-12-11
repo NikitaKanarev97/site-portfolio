@@ -38,7 +38,10 @@ const chapters = [
     <AuthorPortrait src={about.portrait.src} srcMobile={about.portrait.srcMobile} alt={about.portrait.alt}
       lines={about.profile.headline} action={{ href: about.profile.cvHref, label: about.profile.cv }}
       class="intro__profile" />
-    <ProseBlock variant="lead" class="intro__lead"><p>{about.intro.lead}</p></ProseBlock>
+    <ProseBlock variant="lead" class="intro__lead">
+      <p>{about.intro.lead}</p>
+      <p class="ds-body-sm">{about.intro.experience}</p>
+    </ProseBlock>
   </section>
 
   {chapters.map(chapter => <section id={chapter.id} tabindex="-1" data-portfolio-anchor class="portfolio-width chapter" data-motion="cascade">
