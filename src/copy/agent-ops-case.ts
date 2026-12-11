@@ -11,7 +11,7 @@ export const agentCaseCopy = {
   en: {
     title: 'Agent Ops Console',
     meta: 'How I designed Shift Board so support reviewers can check an AI agent’s promises against the source and record a verdict.',
-    supporting: 'Review an AI agent’s commitments, check the source, and record a verdict.',
+    homeHook: 'Can the source back up the agent’s refund promise?',
     homeMeta: 'Product design · 2026 · synthetic data',
     role: 'Product design',
     lead: 'Shift Board is where support teams review promises made by AI agents. In 2026 I designed the reviewer’s workflow from selecting a run in the queue to checking its source and recording a verdict.',
@@ -41,7 +41,7 @@ export const agentCaseCopy = {
   ru: {
     title: 'Agent Ops Console',
     meta: 'Как я спроектировал Shift Board для проверки обещаний ИИ-агента по источнику и записи вердикта.',
-    supporting: 'Проверка обещаний ИИ-агента по источнику и запись вердикта.',
+    homeHook: 'Подтверждает ли источник обещание вернуть деньги?',
     homeMeta: 'Продуктовый дизайн · 2026 · синтетические данные',
     role: 'Продуктовый дизайн',
     lead: 'Shift Board помогает командам поддержки проверять обещания ИИ-агентов. В 2026 году я спроектировал путь проверяющего от выбора запуска в очереди до сверки с источником и записи вердикта.',

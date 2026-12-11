@@ -117,8 +117,8 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'Columns on a wide screen. Stock sits below specs in the narrow row. Quantity and Add to cart stay together.',
-        'На широком экране — колонки. В узкой строке наличие под характеристиками. Счётчик и «В корзину» остаются рядом.',
+        'I chose the Procurement Workspace direction and set the scope for its design system and catalog pilot. The reusable Availability component keeps stock status separate from changes to price or delivery terms. On narrow screens, stock moves below the specifications and quantity stays beside Add to cart.',
+        'Я выбрал направление Procurement Workspace и определил объём работ по дизайн-системе и пилотному каталогу. Компонент Availability показывает наличие отдельно от изменений цены и срока поставки. На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину».',
       ),
       wide: t('Desktop row', 'На большом экране'),
       narrow: t('Narrow row', 'На узком экране'),

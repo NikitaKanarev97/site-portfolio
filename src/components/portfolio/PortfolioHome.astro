@@ -24,14 +24,14 @@ const cases = [
     alt: portal.catalogAlt, field: '#f6f5f1',
   },
   {
-    id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, text: agent.supporting,
-    cover: stage10Asset(`ao-cover-run-${locale}`), narrow: stage10Asset(`ao-cover-run-${locale}-mobile`),
+    id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, hook: agent.homeHook,
+    cover: stage10Asset(`ao-cover-run-${locale}-mobile`),
     alt: agent.coverAlt, field: '#f5f6f8',
   },
   {
-    id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, text: learn.intro,
-    cover: stage10Asset(`learn-home-${locale}-desktop`), narrow: stage10Asset(`learn-home-${locale}-mobile`),
-    alt: learn.homeAlt, field: '#172c4b',
+    id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, hook: learn.homeHook,
+    cover: stage10Asset(`learn-reader-${locale}-desktop`), narrow: stage10Asset(`learn-reader-${locale}-mobile`),
+    alt: learn.readerAlt, field: '#f5f6f8',
   },
 ];
 const [flagship, ...more] = cases;
@@ -58,13 +58,13 @@ const [flagship, ...more] = cases;
     <h2 class="portfolio-work__label ds-body-sm" id="portfolio-work-heading">{copy.work}</h2>
     <ul class="case-grid" role="list">
       {[flagship, ...more].map(item => (
-        <li class:list={['case-card', item.flagship && 'case-card--flagship']} data-case-card style={`--case-field:${item.field}`}>
+        <li class:list={['case-card', item.flagship && 'case-card--flagship', item.id === 'agent' && 'case-card--agent']} data-case-card style={`--case-field:${item.field}`}>
           <div class="case-card__text">
             <p class="case-card__meta ds-body-sm">{item.meta}</p>
             <h3 class:list={[item.flagship ? 'ds-section-portfolio' : 'ds-heading-2xl', 'case-card__title']}>
               <a class="case-card__link" href={item.href} data-case-link>{item.title}</a>
             </h3>
-            <p class="portfolio-prose portfolio-muted case-card__lead">{item.text}</p>
+            {item.text && <p class="portfolio-prose portfolio-muted">{item.text}</p>}
             <span class="case-card__cue" aria-hidden="true">{copy.readCase}<IconArrow size="small" /></span>
           </div>
           {item.cover && (
@@ -76,6 +76,7 @@ const [flagship, ...more] = cases;
               </picture>
             </div>
           )}
+          {item.hook && <p class="case-card__hook portfolio-prose">{item.hook}</p>}
         </li>
       ))}
     </ul>
@@ -177,6 +178,7 @@ const [flagship, ...more] = cases;
     box-shadow: 0 0 0 var(--border-width) var(--border-default);
     background: var(--case-field);
   }
+  .case-card__hook { color: var(--text-default); }
   .case-card__cover picture, .case-card__cover img { display: block; inline-size: 100%; block-size: 100%; }
   .case-card__cover img { object-fit: contain; transition: transform var(--duration-fast) ease-out; }
   .case-card--flagship .case-card__cover { aspect-ratio: auto; }
@@ -200,7 +202,8 @@ const [flagship, ...more] = cases;
     .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--portfolio-lane); row-gap: var(--space-8); }
     .case-card--flagship { grid-column: 1 / -1; }
     /* Cards in one row share a height: text on top, covers aligned on one line at the bottom. */
-    .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto; }
+    .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto auto; }
+    .case-card--agent .case-card__cover img { object-fit: cover; object-position: center top; }
   }
   @media (prefers-reduced-motion: reduce) {
     .case-card, .case-card__cover img, .case-card__cue :global(svg) { transition: none; }

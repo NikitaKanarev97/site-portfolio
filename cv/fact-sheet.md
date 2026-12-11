@@ -1,6 +1,6 @@
 # Nikita Kanarev - CV Fact Sheet
 
-Updated: 2026-10-28
+Updated: 2026-12-11 · Stage 13.1 H. Candidate base: \`4f8af5a3\` (OD-16).
 
 Public editorial rule: [CONTENT-RULES.md](../CONTENT-RULES.md) supersedes earlier project-status wording in this fact sheet. Describe the author's completed work without Concept or equivalent labels. Keep client work and own projects distinct in employment history, and do not invent human research, launch or business results.
 
@@ -21,29 +21,29 @@ Status legend:
 | Open to relocation | VERIFIED | Owner decision in `src/copy/about.ts` and current CV. |
 | Visa sponsorship required for relocation | VERIFIED, OMIT FROM MASTER CV | Owner decision in `src/copy/about.ts`. Disclose in application forms or a cover note; do not place it in the general CV because it acts as an early hard filter. |
 | Available for international remote work | VERIFIED | `src/copy/about.ts`. |
-| Available immediately | VERIFIED AS CURRENT APPLICATION STATUS | Added on 2026-08-27 while no active employment is listed. Reconfirm if availability changes. |
+| Start date for a permanent role | TO DISCUSS | The owner confirmed active job search on 11.12.2026. A specific date for starting a new role is left to application discussions. |
 | Email: nikita.kanarev.dev@outlook.com | VERIFIED | Owner-confirmed value in `src/copy/site.ts`; current CV mail link. |
 | LinkedIn: linkedin.com/in/nikita-kanarev | VERIFIED | Owner-confirmed value in `src/copy/site.ts`; current CV link annotation. |
-| Phone: 8970120621 | NEEDS FORMAT CONFIRMATION; OMIT FROM CV | Supplied by the owner on 2026-08-27 as a Kazakhstan number. It contains 10 digits including the leading `8`, so it cannot be safely normalised to the usual international `+7` format without another digit. Do not publish an unusable contact number. |
+| Phone | OMIT FROM CV | A complete international number has not been confirmed for publication. |
 | Portfolio URL: kanarev.com/#work | VERIFIED | Custom domain connected by the owner on 2026-08-27 and set as `site` in `astro.config.mjs`. Root, `/#work` and all four case-study routes returned HTTP 200 over HTTPS. Replaces the temporary Vercel URL. |
 
 ## Positioning and career narrative
 
 | Fact | Status | Evidence / permitted wording |
 |---|---|---|
-| 3+ years of product-design experience | VERIFIED | Independent work starts Jan 2023; DSSL runs Sep 2023-Mar 2026. Use `3+ years`, not a higher rounded number. |
+| Total product-design tenure | OMIT FROM CV | The confirmed DSSL period is Sep 2023 to Mar 2026. Other client work and independent projects have separate evidence and scope. |
 | B2B and complex workflows | VERIFIED | DSSL partner portal, Agent Ops Console, and Vet Clinic OS case sources. |
-| Nearly three years as the sole designer in a cross-functional team | VERIFIED | DSSL Sep 2023-Mar 2026; current CV and partner-portal case. |
-| End-to-end ownership from research through systems, handoff and QA | VERIFIED | Current CV; DSSL and portfolio case process sections. |
+| DSSL role | VERIFIED | Product Designer, Sep 2023 to Mar 2026. The redesign case documents concrete collaboration with frontend developers and a manager. |
+| Product-design scope | VERIFIED WITH QUALIFIER | Catalog, stock and order flows, and explicit buyer confirmation of substitutions in the commercial redesign. See PP-06 and PP-17. |
 | Strong Figma / design-systems practice | VERIFIED | Portfolio cases document Figma systems, semantic tokens, component matrices, and Storybook parity. |
-| Technical implementation literacy | VERIFIED | React prototypes, Storybook catalogues, HTML/CSS, repository delivery and QA are evidenced across the portfolio projects. |
-| Work carried through to a deployed working build | VERIFIED WITH QUALIFIER | Owner decision 2026-08-31, `PLAYBOOK-upwork-positioning.md` §4. Evidenced by deployed prototypes (Pawly, Vet Clinic OS, the partner-portal reconstruction), the four live Webflow demo builds and `kanarev.com` itself. Permitted wording: `a deployed working build`, `a live URL`. **Do not extend it** to a production system under load, work inside a client's existing repository, backend, auth or payments — none of those are evidenced. |
-| Senior Product Designer | DO NOT CLAIM | The requested positioning is mid-level / Product Designer, and no senior title is documented. |
+| Technical implementation literacy | VERIFIED WITH QUALIFIER | AI-assisted React and TypeScript prototyping. F/G connects documented product choices to working UI. Git records Claude as co-author and Codex implemented and tested the closed review build. Specific historical code, stories and QA are not attributed to the owner. |
+| From design to working builds | VERIFIED WITH QUALIFIER | DSSL redesign shipped in 2025. The three selected Webflow sites are published builds. Partner Portal 2026 is an independent rework with synthetic data. Its closed technical review has a separate audience and link policy. |
+| Public title | OWNER DECISION 2026-12-11 | Product Designer, without a grade. |
 | Design Engineer as primary identity | DO NOT CLAIM | Technical fluency is a differentiator, not the role. |
 
 Recommended narrative:
 
-> Product Designer with 3+ years of experience designing complex B2B products, including nearly three years as the sole designer in a cross-functional product team, with end-to-end ownership from research and system design through handoff and QA.
+> Product Designer focused on B2B workflows and interactive prototypes. At DSSL I designed catalog, stock and ordering workflows and worked with engineers on the dealer portal redesign that shipped in 2025.
 
 ## Experience - DSSL
 
@@ -53,15 +53,15 @@ Recommended narrative:
 | Title: Product Designer | VERIFIED | Current CV and partner-portal case. |
 | Dates: Sep 2023-Mar 2026 | VERIFIED | Current CV; explicitly repeated in the partner-portal source. |
 | Work mode: Remote | VERIFIED | Current CV. |
-| Company scale: 19 offices and 20+ warehouses; partner presence across Russia, the CIS, Europe and Asia | VERIFIED COMPANY CONTEXT | Current official DSSL partner pages and company pages reviewed 2026-08-27. This describes company reach, not portal user count or Nikita's impact. |
+| Company domain | VERIFIED | DSSL develops and distributes video-surveillance systems. Company reach is outside the claims used in the CV. |
 | Sole / primary designer | VERIFIED | Current CV and partner-portal case (`Sole designer`). |
 | Cross-functional team of 6-10 | VERIFIED | Current CV. Roles named: frontend, backend, product manager, QA, team lead. |
 | Worked across three products | VERIFIED | Current CV: B2B partner portal, internal video learning platform, corporate site / product landings. |
-| Scope: research, IA, flows, prototyping, design systems, handoff and QA | VERIFIED | Current CV; portfolio case process. |
-| B2B partner portal commercial redesign shipped in full | VERIFIED | Portfolio disclosure says the commercial redesign shipped in full, every page. |
+| DSSL scope used in the CV | VERIFIED WITH QUALIFIER | Catalog, stock and order flows, buyer conversations and user testing on Partner Portal, and collaboration with developers. See PP-06/17 and CV-09/10. |
+| B2B Partner Portal commercial redesign shipped in 2025 | VERIFIED | DIRECTION §8 and PP-09. The buyer-confirmed substitution shipped, per OD-13. |
 | Current portfolio screens are the exact shipped portal | DO NOT CLAIM | Portfolio disclosure says the case is a later rebuild from the original product and research, using synthetic data. |
-| Partner portal redesigned around legacy pricing, stock and specification workflows | VERIFIED | Partner-portal case context, reframe and disclosure. |
-| Internal learning platform: learner and authoring workflows, course catalogue, lessons, progress, tests, certificates, responsive use | VERIFIED | Current CV. No adoption or learning-outcome metrics are available. |
+| Partner Portal specification scope | VERIFIED WITH QUALIFIER | PP-12: a file-upload design exists. PP-17: buyer confirmation of substitutes shipped. PP-20 / EV-L-PP-SPEC: the independent 2026 rework demonstrates a buyer reviewing prepared rows, comparing catalog candidates and confirming a match. Commercial server import of arbitrary XLS is unverified. |
+| TRASSIR Learn at DSSL | VERIFIED WITH QUALIFIER | Worked on the customer learning platform within the product manager’s requirements. The separate 2026 work documents a shared material, distinct view history, player position and completion, and access limits in the client prototype. See LRN-01–03/07–09. |
 | Corporate site sections and product launch pages | VERIFIED | Current CV. |
 | Business impact metrics | DO NOT CLAIM | Results are under NDA and the portfolio states that no baseline is available. |
 | Revenue, conversion, adoption, user growth, percentage improvements or time saved | DO NOT CLAIM | No supporting evidence. |
@@ -70,18 +70,18 @@ Recommended narrative:
 
 | Fact | Status | Evidence / permitted wording |
 |---|---|---|
-| Start date: Jan 2023 | VERIFIED | Current CV; owner chronology records web-design project work from January 2023 to September 2023, before DSSL. |
-| Present status | RESOLVED BY SPLIT 2026-08-28 | The scope note is no longer carried by wording inside one row: client work and self-directed work are now two entries (finding `L3-6`). `Product Designer - client work, Jan 2023-Present` holds paid engagements only and says the most recent contract closed in spring 2026; `Selected independent projects, 2026` holds Pawly and the portal reconstruction. **Portfolio concepts must never sit under an employment row again** — that was the defect: `3+ years` could be read as including personal projects. |
-| Agent Ops Console - NDA B2B SaaS client project | VERIFIED | Portfolio source and owner decision recorded in `src/copy/home.ts`. Work ended with a tested prototype accepted by the client; implementation was the client's responsibility. |
-| Agent Ops Console scale: three roles, 35 scoped artboards, delivery within one month | VERIFIED | Published case source. Use as project-scope evidence; do not convert it into post-launch business impact. |
-| Agent Ops Console shipped into production | DO NOT CLAIM | Case disclosure explicitly says the work ended at accepted prototype and claims no shipped result. |
-| Vet Clinic OS - real private clinic, NDA, research + design system + working prototype | VERIFIED | Portfolio case. Not taken into production. |
+| Independent work history | HISTORICAL · OMIT EXACT START FROM CV | The older CV began the independent row in Jan 2023. The current record does not establish a start date for continuous paid engagements. |
+| Current activity after DSSL | OWNER STATEMENT 2026-12-07, confirmed 2026-12-11 | Ongoing freelance work includes commercial projects. Also developing own projects and portfolio, studying web development and AI tools, and seeking a permanent role. Exact client dates, hours and continuous full-time status are not claimed. Source: OS-POST-DSSL. |
+| Agent Ops Console | NDA BOUNDARY | Public scope: 2026 Shift Board review design, source check and verdict (AO-01/02). Review Queue and Approvals are separate. Fixture counts are synthetic. Commercial material follows AO-03/04 and explicit permissions. |
+| Agent Ops Console review volume | SYNTHETIC SCENARIOS | AO-05 distinguishes Review Queue runs from Approvals action requests. No real shift volumes are claimed. |
+| Agent Ops Console production | DO NOT CLAIM IN PUBLIC CV | Public scope is the 2026 design. Client outcomes stay outside that scope. |
+| Vet Clinic OS | OUTSIDE CURRENT CV | Existing prototype is separate from the current three-case portfolio. Commercial classification and research role for CV require a primary source (CV-04). |
 | Vet Clinic OS scale: two weeks, 44-screen sitemap, 13-screen prototype, 31 edge cases | VERIFIED | Published case source. These are design-scope facts, not user or adoption metrics. |
 | Vet Clinic OS production SaaS | DO NOT CLAIM | Case disclosure explicitly says it was not taken into production. |
 | Pawly - product design, design system and working prototype | VERIFIED | Portfolio case. Research used secondary sources and a simulated interview; QA used synthetic runs. No bookings, users, revenue, conversion or retention data. |
 | Pawly production marketplace / live service | DO NOT CLAIM | Delivery evidence covers design and a prototype, without operational or business results. |
 | RUUN | DO NOT CLAIM in the master CV | The project was removed from the portfolio and has no current case-study proof. |
-| Four live Webflow demo builds | VERIFIED | Common, Synk, Scrib3 and Bloomlex. Present as independent published work, separate from paid client engagements; no commercial launch or business results claimed. |
+| Three Webflow sites selected for this portfolio | VERIFIED | Common, Synk and Scrib3 are designed and built by the owner and published. DIRECTION §7 also lists Bloomlex. §12 and Stage 11.6 define the selected three. |
 | Webflow role: design and build, end to end | VERIFIED | Explicit owner decisions dated 2026-08-25 and 2026-08-27. Use `designed and built`. |
 | Webflow production results or conversion metrics | DO NOT CLAIM | No evidence. Keep the work secondary to Product Design. |
 
@@ -89,9 +89,9 @@ Recommended narrative:
 
 | Work | Classification | Status / disclosure |
 |---|---|---|
-| Agent Ops Console | Commercial client work; prototype delivery | VERIFIED. Tested with current/future users and accepted by the client; not shipped by Nikita. |
+| Agent Ops Console | Shift Board review design, 2026 | See AO-01/02. |
 | B2B Partner Portal at DSSL | Commercial shipped redesign + later portfolio reconstruction | VERIFIED. CV experience may state the commercial redesign shipped; Selected Work must state that the published case revisits the problem. |
-| Vet Clinic OS | Client-informed independent prototype under NDA | VERIFIED. Research and working prototype; not production. |
+| TRASSIR Learn | DSSL contribution and separate 2026 rework | See LRN-01/02 and the scope above. |
 | Pawly | Own product design project | VERIFIED. Research and QA methods must be described accurately; no live-service outcomes. |
 | RUUN | Removed / insufficient current proof | DO NOT CLAIM in master CV. |
 
@@ -111,19 +111,19 @@ Recommended narrative:
 
 ### Product
 
-- `VERIFIED`: Product design; information architecture; complex B2B workflows; responsive design; design systems; design tokens; component architecture; prototyping; handoff; QA.
+- `VERIFIED`: Product design; information architecture; complex B2B workflows; responsive design; design systems; design tokens; component architecture; prototyping; developer collaboration.
 - `VERIFIED`: Product framing; requirements and scope; interaction states and edge cases.
 
 ### Research
 
-- `VERIFIED`: User interviews; workflow analysis; competitive research; cognitive walkthroughs; usability testing on prototypes.
+- `VERIFIED`: Buyer conversations and user testing during the Partner Portal redesign (OD-15, CV-09/10). Also workflow analysis and competitive research. A documented method-to-decision episode is unavailable.
 - `VERIFIED WITH QUALIFIER`: Synthetic agent QA. It tests prototype behaviour, not user demand or adoption.
 - `DO NOT CLAIM AS HUMAN RESEARCH`: Simulated interviews in concept work.
 
 ### Tools and technical
 
-- `VERIFIED`: Figma; Storybook; React; HTML; CSS; Git/GitHub; Webflow; design tokens; component systems.
-- `VERIFIED, USE CAREFULLY`: JavaScript / TypeScript - technical implementation literacy, not frontend-engineer positioning.
+- `VERIFIED`: Figma, HTML, CSS, Git/GitHub, Webflow, design tokens. Storybook is a verified project artifact; personal authorship is unverified.
+- `VERIFIED, USE CAREFULLY`: AI-assisted React and TypeScript prototyping. The documented price rule and its demo implementation are described in About.
 - `NEEDS CONFIRMATION`: FigJam as an interview-defensible daily tool; it is requested in the brief but not evidenced in the reviewed sources.
 - `VERIFIED, PHRASE AS FUNDAMENTALS`: Accessibility fundamentals. Do not claim formal WCAG certification.
 
@@ -150,8 +150,6 @@ Recommended narrative:
 - Pawly as a live company or marketplace.
 - `Senior Product Designer`, `Design Engineer`, `Webflow Developer`, or `AI specialist` as the primary identity.
 
-## Remaining external actions before first application
+## External profile
 
-1. Bring the public LinkedIn headline, About and Experience into line with Product Designer positioning and add DSSL. This is a public-profile edit and requires owner confirmation at the moment of change.
-2. Replace the temporary Vercel portfolio address with a custom domain, then update `resume-data.json` and rebuild the bundle.
-3. A phone number is optional. If it is restored later, provide a complete international `+7` number first; the current incomplete digits must remain unpublished.
+LinkedIn public verification of specification scope and current activity remains separately tracked as ADD-LI-SPEC and ADD-LI-WORK in 13.1-H. Profile edits require separate permission.

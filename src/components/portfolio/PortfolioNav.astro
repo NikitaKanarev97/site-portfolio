@@ -19,7 +19,8 @@ const home = copy.prefix + '/';
   <nav aria-label={copy.site.navigation.label}>
     {copy.site.nav.map(item => (
       <a
-        class:list={['portfolio-link', { 'portfolio-nav__about': item.href.endsWith('/about') }]}
+        class="portfolio-link"
+        aria-current={Astro.url.pathname.replace(/\/$/, '') === item.href ? 'page' : undefined}
         data-contact-nav={item.href.endsWith('#contact') ? '' : undefined}
         href={item.href}
       >{item.label}</a>
@@ -112,7 +113,9 @@ const home = copy.prefix + '/';
   }
 
   @media (--below-bp-md) {
-    .portfolio-nav nav .portfolio-nav__about { display: none; }
+    .portfolio-nav nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-1); }
+    .portfolio-nav nav a { min-inline-size: var(--space-6); padding-inline: 0; }
+    .portfolio-nav__languages a { min-inline-size: var(--space-8); }
   }
 
   @media (--bp-md) {

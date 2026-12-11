@@ -9,6 +9,7 @@ export const about = {
     heading: 'How I work',
     headline: ['Understand first.', 'Then design.'],
     lead: 'I’m a product designer. I design tools people use at work, from choosing equipment and preparing orders to finding technical instructions on site.',
+    experience: 'Product Designer at DSSL · September 2023 to March 2026',
     principle: 'I start with the task and the system it depends on. For the Partner Portal rework, I put key specs, stock levels and quantity controls in the same row so buyers can compare equipment and prepare an order in one place.',
   },
   approach: { heading: 'Working with constraints' },
@@ -22,7 +23,7 @@ export const about = {
   evidence: {
     heading: 'From design to code',
     body: [
-      'I build interactive prototypes to check the workflow and the components in a browser. I also design and build sites in Webflow.',
+      'At DSSL I reviewed the substitution flow with my manager and frontend developers. The redesign shipped with an explicit buyer confirmation. In my own projects, I use browser prototypes to check how components behave across a workflow.',
     ],
   },
   catalogLink: 'See the Partner Portal catalog',
@@ -41,7 +42,7 @@ export const about = {
   ai: {
     heading: 'AI in practice',
     body: [
-      'I use AI to review comparable products and spot failure points in a flow. I verify those findings against the working interface.',
+      'I decide how the product should behave and use AI tools to help implement and test prototypes. In the Partner Portal rework, I chose to block direct purchase when the price could not be confirmed. The React and TypeScript demo enforces that rule in the catalog and keeps unpriced lines out of the cart subtotal.',
     ],
   },
 };
