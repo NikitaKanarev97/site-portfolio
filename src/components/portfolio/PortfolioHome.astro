@@ -8,6 +8,7 @@ import { portfolioCopy } from '../../copy/portfolio';
 import type { Locale } from '../../copy/routes';
 import { stage10Asset } from '../../lib/portfolio-review';
 import { token } from '../../lib/tokens';
+import aoShots from '../../data/agent-ops-media.json';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -15,6 +16,10 @@ const copy = portfolioCopy(locale);
 const { site, portal, learn } = copy;
 const cv = site.contact.links.find(link => !link.external);
 const agent = agentCaseCopy[locale];
+// Stage 13.1: the Agent Ops cover is the Review Queue (scripts/stage-13-1/ao-home-cover.mjs): agent promises with
+// their findings and the money at risk, the screen the case opens on. The single quote it replaces said nothing
+// about the product.
+const aoShot = (key: string) => (aoShots as Record<string, { src: string; width: number; height: number }>)[key];
 // Stage 10 (H01/H02): three covers from one system. Each cover sits on the product's own background colour,
 // so `contain` never shows a seam; the flagship is wider, the other two share one ratio.
 const cases = [
@@ -25,8 +30,8 @@ const cases = [
   },
   {
     id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, hook: agent.homeHook,
-    cover: stage10Asset(`ao-cover-run-${locale}-mobile`),
-    alt: agent.coverAlt, field: '#f5f6f8',
+    cover: aoShot(`ao-home-cover-${locale}-desktop`), narrow: aoShot(`ao-home-cover-${locale}-mobile`),
+    alt: agent.queueFrame.alt, field: '#f5f6f8',
   },
   {
     id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, hook: learn.homeHook,
@@ -58,7 +63,7 @@ const [flagship, ...more] = cases;
     <h2 class="portfolio-work__label ds-body-sm" id="portfolio-work-heading">{copy.work}</h2>
     <ul class="case-grid" role="list">
       {[flagship, ...more].map(item => (
-        <li class:list={['case-card', item.flagship && 'case-card--flagship', item.id === 'agent' && 'case-card--agent']} data-case-card style={`--case-field:${item.field}`}>
+        <li class:list={['case-card', item.flagship && 'case-card--flagship']} data-case-card style={`--case-field:${item.field}`}>
           <div class="case-card__text">
             <p class="case-card__meta ds-body-sm">{item.meta}</p>
             <h3 class:list={[item.flagship ? 'ds-section-portfolio' : 'ds-heading-2xl', 'case-card__title']}>
@@ -203,11 +208,9 @@ const [flagship, ...more] = cases;
     .case-card--flagship { grid-column: 1 / -1; }
     /* Cards in one row share a height: text on top, covers aligned on one line at the bottom. */
     .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto auto; }
-    /* 7:3 is the Learn reader's own ratio, and it ends the Agent Ops crop on the empty field
-       under the divider: a 2:1 frame cut through the Finding row, in both locales. */
+    /* 7:3 is the Learn reader's own ratio; the Agent Ops queue cover is cut to it. */
     .case-card:not(.case-card--flagship) .case-card__cover { aspect-ratio: 7 / 3; }
     .case-card:not(.case-card--flagship) .case-card__cover img { object-position: center top; }
-    .case-card--agent .case-card__cover img { object-fit: cover; }
   }
   @media (prefers-reduced-motion: reduce) {
     .case-card, .case-card__cover img, .case-card__cue :global(svg) { transition: none; }
