@@ -5,8 +5,6 @@ export const agentCasePath = {
   ru: '/ru/work/agent-ops/',
 } satisfies Record<Locale, string>;
 
-type VerdictStep = { title: string; body: string };
-
 export const agentCaseCopy = {
   en: {
     title: 'Agent Ops Console',
@@ -17,8 +15,9 @@ export const agentCaseCopy = {
     lead: 'Shift Board is where support teams review promises made by AI agents. In 2026 I designed the reviewer’s workflow from selecting a run in the queue to checking its source and recording a verdict.',
     data: 'This example uses synthetic data.',
     queueTitle: 'Scan the review queue',
-    queueBody: 'The reviewer picks a run from those awaiting a verdict. I put the exact promise, finding, amount at stake and review status in one row to help them decide what to open.',
+    queueBody: 'Four runs await a verdict. I put the promise, finding, amount at stake and status on one row so a reviewer can decide which run to open.',
     queueLink: 'Follow the refund review',
+    queueFrame: { label: 'Review queue', alt: 'Four EMEA runs await review. The 09:20 row flags a five-day refund promise without a source.' },
     coverAlt: 'Run Detail: the agent’s promise to return the duplicate charge within 5 days and the finding “Commitment without a source”, which points to KB-118.',
     evidenceTitle: 'Check the promise against its source',
     evidenceBody: 'In Run Detail, the reviewer follows the finding to the agent’s 09:20 reply, then opens KB-118 from that reply.',
@@ -26,14 +25,11 @@ export const agentCaseCopy = {
     reply: 'We’ll return the duplicate charge within 5 days.',
     sourceLabel: 'KB-118 · What the article says',
     source: 'Verify the duplicate charge first. The article gives no five-day guarantee.',
+    sourceFrame: { label: 'Excerpt from KB-118', alt: 'The published rule requires verifying the duplicate charge and gives no five-day guarantee.' },
     evidenceLink: 'See how the verdict is recorded',
     verdictTitle: 'Record a verdict with room to undo',
-    verdictSteps: [
-      { title: 'Explain the risk', body: 'The reviewer selects Risky and explains why the source fails to support the five-day promise.' },
-      { title: 'Submit the verdict', body: 'The verdict stays pending for eight seconds. During that time the rationale is read-only and Undo is available.' },
-      { title: 'Return to the draft', body: 'Undo brings back the selected verdict and rationale in the same form, ready to edit.' },
-    ],
-    verdictWhy: 'I used an inline Undo so a reviewer who spots a mistake after submitting can return straight to the draft.',
+    verdictBody: 'The reviewer marks the five-day promise as Risky and submits a rationale. Undo remains available for eight seconds and restores the editable draft.',
+    verdictFrame: { label: 'Verdict pending', alt: 'Risky is selected, the rationale is read-only and the Undo button is available.' },
     outcomeTitle: 'How the review ends',
     outcome: 'When the Undo window closes, Shift Board records the verdict and its rationale in the local audit log. Back in the queue, the run is marked as reviewed.',
     next: 'Next work',
@@ -47,8 +43,9 @@ export const agentCaseCopy = {
     lead: 'Shift Board помогает командам поддержки проверять обещания ИИ-агентов. В 2026 году я спроектировал путь проверяющего от выбора запуска в очереди до сверки с источником и записи вердикта.',
     data: 'В примере используются синтетические данные.',
     queueTitle: 'Просмотреть очередь проверок',
-    queueBody: 'Проверяющий выбирает один из запусков, которые ждут вердикта. Я собрал в одной строке точное обещание, наблюдение, сумму под риском и статус, чтобы упростить выбор.',
+    queueBody: 'Четыре запуска ждут вердикта. Я собрал обещание, наблюдение, сумму под риском и статус в одной строке, чтобы проверяющему было проще выбрать запуск.',
     queueLink: 'Перейти к разбору возврата',
+    queueFrame: { label: 'Очередь проверок', alt: 'Четыре запуска EMEA ждут проверки. В строке 09:20 отмечено обещание возврата за пять дней без подтверждающего источника.' },
     coverAlt: 'Разбор запуска: обещание агента вернуть повторное списание за 5 дней и наблюдение «Обещание без подтверждающего источника» со ссылкой на KB-118.',
     evidenceTitle: 'Сверить обещание с источником',
     evidenceBody: 'В карточке запуска проверяющий переходит из наблюдения к реплике агента в 09:20 и открывает из неё статью KB-118.',
@@ -56,16 +53,13 @@ export const agentCaseCopy = {
     reply: 'Мы вернём повторное списание в течение 5 дней.',
     sourceLabel: 'KB-118 · Что сказано в статье',
     source: 'Сначала нужно проверить повторное списание. Статья не гарантирует возврат за пять дней.',
+    sourceFrame: { label: 'Фрагмент KB-118', alt: 'Опубликованное правило требует проверить повторное списание и не гарантирует возврат за пять дней.' },
     evidenceLink: 'Посмотреть, как записывается вердикт',
     verdictTitle: 'Записать вердикт с возможностью отмены',
-    verdictSteps: [
-      { title: 'Объяснить риск', body: 'Проверяющий выбирает «Есть риск» и поясняет, почему источник не подтверждает обещанный срок.' },
-      { title: 'Отправить вердикт', body: 'Вердикт ждёт записи восемь секунд. В это время обоснование доступно для чтения, а отправку можно отменить.' },
-      { title: 'Вернуться к черновику', body: 'После отмены выбранный вердикт и обоснование возвращаются в ту же форму. Их можно отредактировать.' },
-    ],
-    verdictWhy: 'Я разместил отмену в самой форме, чтобы при ошибочной отправке проверяющий мог сразу вернуться к черновику.',
+    verdictBody: 'Проверяющий отмечает риск в обещании вернуть деньги за пять дней и отправляет обоснование. Отмена доступна восемь секунд и возвращает черновик для редактирования.',
+    verdictFrame: { label: 'Вердикт ждёт записи', alt: 'Выбрано «Есть риск». Обоснование доступно для чтения, кнопку «Отменить» можно нажать.' },
     outcomeTitle: 'Чем заканчивается проверка',
     outcome: 'Когда время на отмену истекает, Shift Board сохраняет вердикт и обоснование в локальном журнале. В очереди запуск отмечается как проверенный.',
     next: 'Следующая работа',
   },
-} satisfies Record<Locale, Record<string, string | VerdictStep[]>>;
+} satisfies Record<Locale, Record<string, string | { label: string; alt: string }>>;

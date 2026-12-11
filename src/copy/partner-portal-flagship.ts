@@ -88,21 +88,43 @@ export function partnerPortalFlagship(locale: Locale) {
     },
     decision: {
       title: t('Let the buyer confirm the replacement', 'Закупщик подтверждает замену'),
+      source: t('2026 rework · synthetic data', 'Переработка 2026 года · синтетические данные'),
       text: t(
-        'Two recorders fit line 19 of the specification. Both have eight channels and PoE, but only one detects objects. I kept the original request and its two-unit quantity visible while the buyer checks which recorder will replace it.',
-        'Строке 19 спецификации соответствуют два регистратора. У обоих восемь каналов и PoE, но только один распознаёт объекты. Я оставил исходный запрос и количество — две единицы — рядом со сравнением моделей.',
+        'I separated choosing a model from applying it. The buyer can compare two matches and check the original request before committing a replacement.',
+        'Я разделил выбор модели и её применение. Закупщик может сравнить два совпадения и сверить исходный запрос перед подтверждением замены.',
       ),
-      chosen: t('My choice for 2026', 'Мой выбор в 2026 году'),
+      // The private specimen still shows the original comparison and recording.
       options: [
         { term: t('Apply on selection', 'Применить при выборе'), value: t('One action. Choosing a model immediately replaces the original line.', 'Одно действие. Выбор модели сразу заменяет исходную позицию.') },
         { term: t('Select, then Apply', 'Выбрать и нажать «Применить»'), value: t('One extra click gives the buyer a chance to check the model before replacing the line.', 'Ещё одно нажатие даёт закупщику время сверить модель перед заменой.') },
       ],
       label: t('Specification resolution', 'Замена в спецификации'),
       caption: t('On the poster, KX-7608NXI-K2 is selected and Apply is enabled; line 19 still shows two units. The recording goes from the review table to the cart with all four lines.', 'На постере выбран KX-7608NXI-K2 и активно «Применить», в строке 19 по-прежнему две единицы. Запись идёт от таблицы проверки до корзины со всеми четырьмя строками.'),
-      sequence: [
-        { term: t('Parse', 'Разбор'), value: t('The file has four lines. Three match exactly and line 19 needs review.', 'В файле четыре строки. Три совпали точно, строку 19 нужно проверить.') },
-        { term: t('Confirm', 'Подтверждение'), value: t('The buyer selects the recorder with object detection and clicks Apply. The receipt confirms all four lines.', 'Закупщик выбирает регистратор с распознаванием и нажимает «Применить». Сводка подтверждает все четыре строки.') },
-        { term: t('Review the Cart', 'Проверка корзины'), value: t('The Cart receives four lines, including two units of the selected recorder.', 'В корзину переходят четыре позиции, в том числе две единицы выбранного регистратора.') },
+      evidence: [
+        {
+          key: 'parse' as const,
+          label: t('Start from the parse result', 'Начать с результата разбора'),
+          caption: t('The prepared result contains four rows. Three are already confirmed and one needs review.', 'В подготовленном результате четыре строки. Три уже подтверждены, одну нужно проверить.'),
+          alt: t('The receipt for site_access_phase1.xlsx lists four rows read and one to review.', 'Сводка по site_access_phase1.xlsx показывает четыре считанные строки и одну на проверку.'),
+        },
+        {
+          key: 'ambiguous' as const,
+          label: t('Inspect line 19', 'Проверить строку 19'),
+          caption: t('Two catalog items match “nvr 8ch poe”. The original request for two units stays visible.', 'Запросу «nvr 8ch poe» соответствуют два товара. Исходное количество — две штуки — остаётся в строке.'),
+          alt: t('Line 19 is marked Ambiguous, with a choice between two candidates.', 'Строка 19 отмечена как неоднозначная, на выбор два варианта.'),
+        },
+        {
+          key: 'compare' as const,
+          label: t('Choose the recorder with detection', 'Выбрать регистратор с распознаванием'),
+          caption: t('Both have eight channels and two drive bays. KX-7608NXI-K2 adds object detection on every channel. The buyer selects it, then clicks Apply.', 'У обеих моделей восемь каналов и два дисковых отсека. У KX-7608NXI-K2 есть распознавание объектов на всех каналах. Закупщик выбирает его и нажимает «Применить».'),
+          alt: t('Side-by-side comparison with KX-7608NXI-K2 selected and Apply to line 19 available.', 'Две модели рядом. Выбран KX-7608NXI-K2, доступна кнопка «Применить к строке 19».'),
+        },
+        {
+          key: 'confirmed' as const,
+          label: t('Keep the original request beside the match', 'Сохранить исходный запрос рядом с выбранным товаром'),
+          caption: t('All four rows are confirmed. Line 19 keeps the original wording, two units and the buyer’s choice.', 'Подтверждены все четыре строки. В строке 19 сохранены исходная формулировка, две штуки и выбор закупщика.'),
+          alt: t('The confirmed record shows the source text and quantity beside the selected SKU.', 'В подтверждённой записи видны исходный текст, количество и выбранный артикул.'),
+        },
       ],
     },
     purchase: {

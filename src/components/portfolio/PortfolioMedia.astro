@@ -14,6 +14,7 @@ interface Props {
   original?: ReviewAsset;
   viewer?: boolean;
   nativeSize?: boolean;
+  pixelRatio?: 1 | 2;
   label: string;
   alt: string;
   caption?: string;
@@ -23,12 +24,12 @@ interface Props {
 }
 
 const {
-  copy, asset, narrow, narrowUntil = 'bp-md', original, viewer = false, nativeSize = false,
+  copy, asset, narrow, narrowUntil = 'bp-md', original, viewer = false, nativeSize = false, pixelRatio = 2,
   label, alt, caption, sourceLabel, unavailable, eager = false,
 } = Astro.props;
 const fullAsset = viewer ? original ?? asset : undefined;
-// Stage 10 stills are 2× captures: nativeSize caps the frame at the CSS size so nothing is upscaled.
-const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / 2);
+// Use the original CSS size for captures taken at either 1× or 2×.
+const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / pixelRatio);
 ---
 {asset ? (
   <portfolio-image class="portfolio-image">

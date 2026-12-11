@@ -1,9 +1,11 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { agentCaseCopy } from '../../copy/agent-ops-case';
+import productComplexityEvidence from '../../data/product-complexity-evidence.json';
 
 import type { Locale } from '../../copy/routes';
 
@@ -11,12 +13,13 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = portfolioCopy(locale);
 const c = agentCaseCopy[locale];
+const frames = productComplexityEvidence[locale].agentOps;
 ---
 <PortfolioLayout {copy} title={c.title} description={c.meta} ogCard={locale === 'ru' ? 'work-agent-ops-ru' : 'work-agent-ops'}>
   <article class="portfolio-width agent-case" data-composition="agent-ops" data-h="case">
     <PortfolioCaseHeader {copy} title={c.title} label={c.role} lead={c.lead} id="agent-ops-cover" />
 
-    <section class="agent-case__chapter agent-case__opening" aria-labelledby="queue-title">
+    <section class="agent-case__chapter agent-case__opening" id="queue" aria-labelledby="queue-title">
       <div>
         <h2 class="ds-section-portfolio" id="queue-title">{c.queueTitle}</h2>
         <p class="agent-case__note ds-body-base">{c.data}</p>
@@ -26,6 +29,9 @@ const c = agentCaseCopy[locale];
         <a class="portfolio-link portfolio-link--accent agent-case__jump" href="#evidence">
           {c.queueLink}<IconArrow size="small" />
         </a>
+      </div>
+      <div class="agent-case__frame">
+        <PortfolioMedia {copy} {...frames.queue} {...c.queueFrame} nativeSize pixelRatio={1} />
       </div>
     </section>
 
@@ -43,6 +49,7 @@ const c = agentCaseCopy[locale];
             <dd class="portfolio-prose">{c.source}</dd>
           </div>
         </dl>
+        <PortfolioMedia {copy} {...frames.source} {...c.sourceFrame} nativeSize pixelRatio={1} />
         <a class="portfolio-link portfolio-link--accent agent-case__jump" href="#verdict">
           {c.evidenceLink}<IconArrow size="small" />
         </a>
@@ -51,16 +58,9 @@ const c = agentCaseCopy[locale];
 
     <section class="agent-case__chapter" id="verdict" tabindex="-1" data-portfolio-anchor aria-labelledby="verdict-heading">
       <h2 class="ds-section-portfolio" id="verdict-heading">{c.verdictTitle}</h2>
-      <div class="agent-case__stack">
-        <ol class="agent-case__sequence">
-          {c.verdictSteps.map(({ title, body }) => (
-            <li>
-              <strong class="ds-body-base">{title}</strong>
-              <p class="portfolio-prose">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="portfolio-prose">{c.verdictWhy}</p>
+      <p class="portfolio-prose">{c.verdictBody}</p>
+      <div class="agent-case__frame">
+        <PortfolioMedia {copy} {...frames.verdict} {...c.verdictFrame} nativeSize pixelRatio={1} />
       </div>
     </section>
 
@@ -90,26 +90,24 @@ const c = agentCaseCopy[locale];
   .agent-case__note { margin-block-start: var(--space-2); color: var(--text-subtle); }
   .agent-case__stack { display: grid; justify-items: start; gap: var(--space-4); min-inline-size: 0; }
   .agent-case__jump :global(svg) { transform: rotate(90deg); }
-  .agent-case__comparison, .agent-case__sequence {
+  .agent-case__comparison {
     inline-size: 100%;
     margin: 0;
     border-block: var(--border-width) solid var(--border-default);
   }
-  .agent-case__comparison div, .agent-case__sequence li { padding-block: var(--space-4); }
-  .agent-case__comparison div + div, .agent-case__sequence li + li {
+  .agent-case__comparison div { padding-block: var(--space-4); }
+  .agent-case__comparison div + div {
     border-block-start: var(--border-width) solid var(--border-default);
   }
   .agent-case__comparison dt { font-weight: var(--weight-medium); }
-  .agent-case__comparison dd, .agent-case__sequence p { margin-block-start: var(--space-2); }
+  .agent-case__comparison dd { margin-block-start: var(--space-2); }
   .agent-case__comparison dd { margin-inline-start: 0; }
-  .agent-case__sequence { list-style: decimal; padding-inline-start: var(--space-6); }
-  .agent-case__sequence li { padding-inline-start: var(--space-2); }
-  .agent-case__sequence li::marker { color: var(--text-subtle); }
   .agent-case__exit { display: flex; justify-content: flex-end; }
   .agent-case__exit a { justify-content: space-between; gap: var(--space-4); }
 
   @media (--bp-lg) {
     .agent-case__chapter { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); align-items: baseline; }
+    .agent-case__frame { grid-column: 1 / -1; }
     .agent-case__comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
     .agent-case__comparison div + div {
       border-block-start: 0;

@@ -8,6 +8,7 @@ import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
+import productComplexityEvidence from '../../data/product-complexity-evidence.json';
 import { stage10Asset } from '../../lib/portfolio-review';
 import type { Locale } from '../../copy/routes';
 
@@ -26,7 +27,7 @@ const history = story.stages;
 const inherited = story.inherited;
 const historyCatalog = { src: '/media/partner-portal/history-l1-catalog.webp', width: 2690, height: 1005 };
 const historyCart = { src: '/media/partner-portal/history-l1-cart.webp', width: 2130, height: 1185 };
-const [onSelect, onConfirm] = story.decision.options;
+const specification = productComplexityEvidence[locale].portal;
 ---
 <PortfolioLayout {copy} {title} {description} ogCard={locale === 'ru' ? 'work-partner-portal-ru' : 'work-partner-portal'}>
   <article class="portfolio-width procurement" data-composition="procurement">
@@ -87,25 +88,16 @@ const [onSelect, onConfirm] = story.decision.options;
       <section class="procurement__chapter procurement__decision" id="decision" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-decision-title">
         <div class="procurement__chapter-copy">
           <h3 class="ds-heading-3xl" id="portal-decision-title">{story.decision.title}</h3>
-          <p class="portfolio-prose">{story.decision.text}</p>
+          <div class="procurement__decision-intro">
+            <p class="ds-body-sm portfolio-muted">{story.decision.source}</p>
+            <p class="portfolio-prose">{story.decision.text}</p>
+          </div>
         </div>
-        <dl class="procurement__options">
-          <div>
-            <dt>{onSelect.term}</dt>
-            <dd>{onSelect.value}</dd>
-          </div>
-          <div class="procurement__chosen">
-            <dt>{onConfirm.term}<span class="ds-body-sm">{story.decision.chosen}</span></dt>
-            <dd>{onConfirm.value}</dd>
-          </div>
-        </dl>
-        <dl class="procurement__sequence" id="specification-sequence">
-          {story.decision.sequence.map(({ term, value }) => (
-            <div><dt>{term}</dt><dd>{value}</dd></div>
+        <ol class="procurement__specification" id="specification-sequence" role="list">
+          {story.decision.evidence.map(({ key, ...description }) => (
+            <li><PortfolioMedia {copy} {...specification[key]} {...description} nativeSize pixelRatio={1} /></li>
           ))}
-        </dl>
-        <PortfolioPlayer {copy} {...clip('resolution')} descriptionId="specification-sequence"
-          label={story.decision.label} caption={story.decision.caption} />
+        </ol>
       </section>
 
       <section class="procurement__chapter" id="purchase" tabindex="-1" data-portfolio-anchor aria-labelledby="portal-purchase-title">
@@ -174,30 +166,19 @@ const [onSelect, onConfirm] = story.decision.options;
   .procurement__chapter-copy > * + * { margin-block-start: var(--space-2); }
   .procurement__period { display: grid; gap: var(--space-2); margin-block-end: var(--space-6); }
   .procurement__chapter + .procurement__chapter { margin-block-start: var(--portfolio-section); }
-  .procurement__options {
-    display: grid;
-    gap: var(--space-4) var(--portfolio-lane);
-  }
-  .procurement__options > div {
-    border-block-start: var(--focus-ring-width) solid var(--border-default);
-    padding-block-start: var(--space-2);
-  }
-  .procurement__options .procurement__chosen { border-color: var(--text-link); }
-  .procurement__options dt, .procurement__sequence dt, .procurement__why dt { font-weight: var(--weight-semibold); }
-  /* C04: documented decisions of the shipped redesign, one short paragraph each. */
+  /* Documented decisions of the shipped redesign. */
   .procurement__why { display: grid; gap: var(--space-4) var(--portfolio-lane); }
   .procurement__why > div { border-block-start: var(--border-width) solid var(--border-default); padding-block-start: var(--space-2); }
+  .procurement__why dt { font-weight: var(--weight-semibold); }
   .procurement__why dd { margin-block-start: var(--space-1); color: var(--text-subtle); }
-  .procurement__options dt span {
-    display: block;
-    font-weight: var(--weight-medium);
-    color: var(--text-link);
+  .procurement__decision-intro { display: grid; gap: var(--space-2); }
+  .procurement__specification {
+    display: grid;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
-  .procurement__options dd, .procurement__sequence dd {
-    margin-block-start: var(--space-1);
-    color: var(--text-subtle);
-  }
-  .procurement__sequence { display: grid; gap: var(--space-3) var(--portfolio-lane); }
   .procurement__wide-row { display: none; }
   .procurement__closing {
     display: flex;
@@ -208,8 +189,6 @@ const [onSelect, onConfirm] = story.decision.options;
   }
   @media (--bp-md) {
     .procurement__opening { gap: var(--space-6); }
-    .procurement__options, .procurement__sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .procurement__sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (--bp-lg) {
     .procurement__inherited-frames { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }

@@ -473,3 +473,7 @@ Case-scoped composition: `screens/case-vet-v2.md`. Split editorial heads use 3:9
 ## Stage 4.2 · A+ compositions
 
 Home follows author → flagship → supporting work → contact. Partner Portal places purchase evidence on the main page axis. Learn alternates a question-led opening spread and a narrower reading chapter. See [portfolio-shell](screens/portfolio-shell.md).
+
+## Stage 13.1-L.1 · Product decision evidence
+
+Partner Portal places four ordered PortfolioMedia frames within the existing decision chapter. Each caption connects the prepared parse, source line, chosen SKU or confirmation to the buyer’s action. Agent Ops places responsive PortfolioMedia in the current queue, source and verdict chapters. Both use the existing typography, dividers and spacing, with native 1× assets for the narrow layouts where the product has a separate mobile capture.
