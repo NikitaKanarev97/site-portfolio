@@ -33,7 +33,7 @@ const home = copy.prefix + '/';
           href={localePaths?.[locale] ?? localeSwitchPath(Astro.url.pathname, locale)}
           hreflang={locale}
           lang={locale}
-          aria-label={languages[locale]}
+          aria-label={`${locale.toUpperCase()} · ${languages[locale]}`}
           aria-current={locale === copy.locale ? 'page' : undefined}
         >{locale.toUpperCase()}</a>
       ))}

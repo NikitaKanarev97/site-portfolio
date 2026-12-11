@@ -32,6 +32,7 @@ const split = variants.length > 1;
     {sourceLabel && <p class="portfolio-player__source ds-body-sm portfolio-muted">{sourceLabel}</p>}
     {variants.map(({ key, clip, poster }) => {
       const duration = clipDuration(clip);
+      const durationSuffix = duration ? ` · ${duration}` : '';
       return (
         <portfolio-player class:list={['portfolio-player', split && `portfolio-player--${key}`, creative && 'portfolio-player--creative']}
           data-src={clip.src} data-loading={copy.loading} data-creative={creative ? '' : undefined}
@@ -53,9 +54,9 @@ const split = variants.length > 1;
             {/* C01: the launch control is its own row under the picture, so it never covers product data at any width. */}
             <div class="portfolio-player__bar" data-video-bar hidden>
               <button class="portfolio-player__play" type="button" data-video-play aria-haspopup={creative ? 'dialog' : undefined}
-                data-start-name={`${copy.play}: ${label}`} data-retry-name={`${copy.videoRetry}: ${label}`}
-                aria-label={`${copy.play}: ${label}${duration ? ` · ${duration}` : ''}`}
-                data-retry-label={`${copy.videoRetry}: ${label}${duration ? ` · ${duration}` : ''}`}>
+                data-start-name={copy.play} data-retry-name={copy.videoRetry} data-video-name={label}
+                aria-label={`${copy.play}${durationSuffix}: ${label}`}
+                data-retry-label={`${copy.videoRetry}${durationSuffix}: ${label}`}>
                 <span class="portfolio-player__glyph" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
                 </span>
@@ -116,7 +117,8 @@ const split = variants.length > 1;
         const duration = narrow?.matches ? this.dataset.narrowDuration : this.dataset.wideDuration;
         const suffix = duration ? ` · ${duration}` : '';
         if (durationText) durationText.textContent = suffix;
-        play.setAttribute('aria-label', (retry ? play.dataset.retryName : play.dataset.startName) + suffix);
+        const action = retry ? play.dataset.retryName : play.dataset.startName;
+        play.setAttribute('aria-label', `${action}${suffix}: ${play.dataset.videoName}`);
       };
       const showAction = () => {
         const retry = Boolean(error.textContent);

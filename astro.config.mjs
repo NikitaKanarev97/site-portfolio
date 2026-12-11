@@ -1,8 +1,9 @@
 // @ts-check
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import customMedia from 'postcss-custom-media';
 import breakpoints from './scripts/postcss-breakpoints.mjs';
+import retiredVideos from './src/data/retired-portfolio-videos.json' with { type: 'json' };
 import { readCandidateMedia, reviewMediaMetadata, serveReviewMedia, writeCandidateMedia } from './scripts/portfolio-review.mjs';
 
 /** @returns {import('astro').AstroIntegration} */
@@ -30,6 +31,10 @@ function portfolioIntegration() {
       },
       async 'astro:build:done'({ dir }) {
         writeCandidateMedia(assets, dir);
+
+        // These files have no consumer on the retained routes. Keep the originals
+        // in their source archives and omit them only from the published build.
+        await Promise.all(retiredVideos.map(file => rm(new URL(file, dir), { force: true })));
 
         // The embedded Learn export is regenerated from its product repository.
         // Set the portfolio's indexing policy on the emitted HTML.
