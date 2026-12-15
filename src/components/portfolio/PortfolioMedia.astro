@@ -15,7 +15,8 @@ interface Props {
   viewer?: boolean;
   nativeSize?: boolean;
   pixelRatio?: 1 | 2;
-  label: string;
+  /** Omit only where the source label and alt already name the frame (case covers). */
+  label?: string;
   alt: string;
   caption?: string;
   sourceLabel?: string;
@@ -52,14 +53,14 @@ const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / pixelRatio);
         </picture>
         <p class="portfolio-image__error" data-image-error hidden role="status">{copy.imageError}</p>
       </div>
-      <figcaption class="portfolio-image__caption ds-body-sm">
-        <span><strong>{label}.</strong>{caption && [' ', caption]}</span>
-        {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent portfolio-image__zoom" data-image-open aria-haspopup="dialog" aria-label={`${copy.open}: ${label}`}>
+      {(label || caption || fullAsset) && <figcaption class="portfolio-image__caption ds-body-sm">
+        <span>{label && <strong>{label}.</strong>}{caption && [label ? ' ' : '', caption]}</span>
+        {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent portfolio-image__zoom" data-image-open aria-haspopup="dialog" aria-label={`${copy.open}: ${label ?? alt}`}>
           {copy.open}<IconArrow direction="up-right" size="small" />
         </a>}
-      </figcaption>
+      </figcaption>}
     </figure>
-    {fullAsset && <dialog aria-label={label} class="portfolio-image__dialog">
+    {fullAsset && <dialog aria-label={label ?? alt} class="portfolio-image__dialog">
       <form method="dialog" class="portfolio-image__close-form">
         <button class="portfolio-image__close" type="submit" aria-label={copy.close} autofocus>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -67,13 +68,13 @@ const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / pixelRatio);
       </form>
       <figure class="portfolio-image__full">
         <img alt={alt} data-image-full width={fullAsset.width} height={fullAsset.height} />
-        <figcaption class="ds-body-sm"><strong>{label}.</strong>{caption && [' ', caption]}</figcaption>
+        <figcaption class="ds-body-sm">{label && <strong>{label}.</strong>}{caption && [label ? ' ' : '', caption]}</figcaption>
       </figure>
     </dialog>}
   </portfolio-image>
 ) : (
   <div class="portfolio-media-unavailable">
-    <p><strong>{label}</strong></p>
+    <p><strong>{label ?? alt}</strong></p>
     <p class="portfolio-muted">{unavailable ?? copy.unavailable}</p>
   </div>
 )}

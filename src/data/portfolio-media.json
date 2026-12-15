@@ -1,12 +1,12 @@
 {
   "bundle": {
-    "bytes": 39658617,
-    "sha256": "d8630353ae3b1c24a7e4464499fe79e5c49b1c1911e1686a8c0149237e927f55"
+    "bytes": 39923835,
+    "sha256": "fca3b4ba46092a1896be9241c99016c78e4d46b5eaa5f8b6db323f7929438567"
   },
   "archives": {
     "stage10": {
-      "name": "STAGE-13-1-MEDIA.zip",
-      "sha256": "c365ec5d085abc0fa44bd63a666e85537fbe15b3ecfa726a60c2d51c150daa2f"
+      "name": "STAGE-14-1-MEDIA.zip",
+      "sha256": "007d08e3e0e60690513e749aed1e658a4118bc794ab5c5db021da713ad28e230"
     }
   },
   "assets": {
@@ -431,6 +431,34 @@
       "sha256": "0f62f28a6e77f4a54809a0ee62401be2b5aca10d8b502b18c3f5505b23d0da1a",
       "width": 780,
       "height": 1584
+    },
+    "s10-pp-history-cart-detail": {
+      "archive": "stage10",
+      "member": "stage10/pp-history-cart-detail.webp",
+      "sha256": "7720c9b1046222eb227420712ebacec1d0ad554994ccbdd17d18f397ddd8115d",
+      "width": 960,
+      "height": 575
+    },
+    "s10-pp-prod-cart": {
+      "archive": "stage10",
+      "member": "stage10/pp-prod-cart.webp",
+      "sha256": "67dfa3ae9871ea30e3e3e6183038a5b022b16f469d78b9fcbeaf59c121e1ddfd",
+      "width": 1130,
+      "height": 770
+    },
+    "s10-pp-prod-catalog": {
+      "archive": "stage10",
+      "member": "stage10/pp-prod-catalog.webp",
+      "sha256": "8d9b48b162e7cd30f4a7f324857330deee0347ae3a630183a3dd0971d8ac092f",
+      "width": 1425,
+      "height": 850
+    },
+    "s10-pp-prod-product": {
+      "archive": "stage10",
+      "member": "stage10/pp-prod-product.webp",
+      "sha256": "2371221a156159c04f4763d82cc6ae18d5ec60d5ba275e07d3ee254b63d96c9e",
+      "width": 723,
+      "height": 900
     },
     "s10-pp-purchase-en-desktop": {
       "archive": "stage10",

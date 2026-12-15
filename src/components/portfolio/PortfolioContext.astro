@@ -1,9 +1,10 @@
 ---
 interface Item { term: string; value: string }
-interface Props { items: Item[]; comparison?: boolean; compact?: boolean }
-const { items, comparison = false, compact = false } = Astro.props;
+// role: the case role line (Role · Scope · Year · Team), one form for every case (Stage 14, B6).
+interface Props { items: Item[]; comparison?: boolean; compact?: boolean; role?: boolean }
+const { items, comparison = false, compact = false, role = false } = Astro.props;
 ---
-<dl class:list={['portfolio-context', { 'portfolio-context--comparison': comparison, 'portfolio-context--compact': compact }]}>
+<dl class:list={['portfolio-context', { 'portfolio-context--comparison': comparison, 'portfolio-context--compact': compact, 'portfolio-context--role': role }]}>
   {items.map(item => (
     <div>
       <dt>{item.term}</dt>
@@ -29,6 +30,9 @@ const { items, comparison = false, compact = false } = Astro.props;
   }
   @media (--bp-md) {
     .portfolio-context { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .portfolio-context--comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .portfolio-context--comparison, .portfolio-context--role { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (--bp-lg) {
+    .portfolio-context--role { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>

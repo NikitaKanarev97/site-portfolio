@@ -6,29 +6,56 @@ export function partnerPortalFlagship(locale: Locale) {
   return {
     summary: [
       t(
-        'The department director commissioned the redesign through my manager. Buyers struggled to scan equipment and stock in a catalog that scrolled sideways, and the home page was hard to navigate.',
-        'Директор отдела поручил редизайн через моего менеджера. В каталоге было сложно быстро найти нужное оборудование и проверить остатки. Таблица прокручивалась по горизонтали, а на главной было трудно ориентироваться.',
+        'Dealers order DSSL security equipment through its partner portal: find a product, check stock, order. In 2024 the catalog scrolled sideways and the home page was hard to navigate. The department director commissioned the redesign through my manager.',
+        'Дилеры закупают оборудование DSSL через партнёрский кабинет: найти товар, проверить остатки, заказать. В 2024 году каталог прокручивался по горизонтали, а на главной было трудно ориентироваться. Редизайн поручил директор отдела через моего менеджера.',
       ),
       t(
         'I designed most of the dealer portal, drawing on buyer conversations, user testing, surveys, feedback forms, competitor analysis and input from colleagues. After launch, feedback pointed to easier product selection and ordering.',
         'Я спроектировал бо́льшую часть дилерского кабинета. Опирался на разговоры с закупщиками, пользовательские тесты, опросы, формы обратной связи, анализ конкурентов и отзывы коллег. После запуска в отзывах отмечали, что выбирать товары и оформлять заказ стало проще.',
       ),
     ],
+    // B6: the role line every case repeats — Role · Scope · Year · Team.
     facts: [
-      { term: t('My role', 'Моя роль'), value: t('Product Designer at DSSL', 'Продуктовый дизайнер в DSSL') },
-      { term: t('Worked with', 'С кем работал'), value: t('Manager and developers, mainly frontend', 'Менеджер и разработчики, в основном фронтенд') },
-      { term: t('Commercial redesign', 'Коммерческий редизайн'), value: t('2024–2025 · Shipped', '2024–2025 · В проде') },
+      { term: t('Role', 'Роль'), value: t('Product Designer at DSSL', 'Продуктовый дизайнер в DSSL') },
+      { term: t('Scope', 'Объём'), value: t('Most of the dealer portal; 2026 rework', 'Бо́льшая часть дилерского кабинета; переработка 2026') },
+      { term: t('Year', 'Год'), value: t('2024–2025, shipped · rework 2026', '2024–2025, в проде · переработка 2026') },
+      { term: t('Team', 'Команда'), value: t('Manager and developers, mainly frontend', 'Менеджер и разработчики, в основном фронтенд') },
     ],
     source: t('2026 rework · synthetic data', 'Переработка 2026 · синтетические данные'),
     stages: [
       {
         id: 'before',
         step: t('1 · The portal before me · 2024', '1 · Кабинет до меня · 2024'),
-        title: t('What slowed buyers down', 'Что мешало закупке'),
+        title: t('What I found in the old portal', 'Что я нашёл в старом кабинете'),
         text: t(
-          'In the 2024 catalog, buyers identified equipment by name and checked a separate stock column for each warehouse.',
-          'В каталоге 2024 года закупщики различали товары по названиям, а остатки искали в отдельной колонке каждого склада.',
+          'In 2024, buyers told equipment apart by name and checked stock warehouse by warehouse.',
+          'В 2024 году закупщики различали товары по названиям и проверяли остатки склад за складом.',
         ),
+        // B2: the owner's own audit (Проблемы.txt, December 2024), not attributed to buyers. Each fix shows in the production frames of stage 2.
+        audit: {
+          label: t('My audit of the old portal, December 2024', 'Мой аудит старого кабинета, декабрь 2024'),
+          fix: t('In the redesign', 'В редизайне'),
+          items: [
+            {
+              found: t('Catalog list: no images, items hard to tell apart; stock in another city meant clicking through warehouse columns.',
+                'Каталог списком: нет изображений, товары трудно различить; остатки в другом городе — листать колонки складов кнопками.'),
+              fix: t('Photo and type in every row; one Available column, warehouses in a setting.',
+                'Фото и тип в каждой строке; одна колонка «Доступно», склады — в настройке.'),
+            },
+            {
+              found: t('Catalog cards and product page: no availability status and no button for the next step.',
+                'Каталог карточками и карточка товара: нет статусов доступности и кнопки целевого действия.'),
+              fix: t('Status tags and one purchase-rule action in the row and the product window.',
+                'Теги статуса и одно действие по правилу покупки — в строке и в окне товара.'),
+            },
+            {
+              found: t('Cart: no main action and no summary of quantity, price or discount.',
+                'Корзина: нет кнопки целевого действия и сводки по количеству, цене и скидке.'),
+              fix: t('Item count, discount and total beside one checkout button.',
+                'Количество, скидка и итог рядом с одной кнопкой оформления.'),
+            },
+          ],
+        },
       },
       {
         id: 'process',
@@ -51,32 +78,69 @@ export function partnerPortalFlagship(locale: Locale) {
           {
             term: t('Five ways to show stock', 'Пять способов показать остатки'),
             value: t(
-              'The old table had a column for each of five warehouses. I compared five layouts: warehouse columns with scrolling, the main warehouse plus regional ones, and a single column with details in a side panel or popover. The shipped version used one Available column for quick stock checks and a separate setting for warehouse detail. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
-              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: колонки складов с прокруткой, основной склад и региональные, одну колонку с деталями в боковой панели или всплывающем окне. В проде для быстрой проверки остатков служила одна колонка «Доступно», а для детализации — отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
+              'The old table had a column for each of five warehouses. I compared five layouts, from a column per warehouse to a single column with details on demand. The shipped version used one Available column for quick stock checks and a separate setting for warehouse detail. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
+              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: от колонки на каждый склад до одной колонки с деталями по запросу. В проде для быстрой проверки остатков служила одна колонка «Доступно», а для детализации — отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
             ),
           },
         ],
       },
     ],
+    // DIRECTION §8, confirmed by the owner 18.11.2026.
     commercialEvidence: t(
-      'The commercial redesign was in production by 2025. The archival images on this page show the previous portal.',
-      'К 2025 году коммерческий редизайн работал в проде. Архивные кадры на этой странице показывают прежний кабинет.',
+      'Designed in autumn 2024, in production since 2025 and still running unchanged.',
+      'Спроектировал осенью 2024-го, в проде с 2025-го, работает без изменений.',
     ),
+    // B1: three masked production frames, captured 18.11.2026; owner permission 15.12.2026 (DIRECTION §14).
+    shipped: {
+      catalog: {
+        label: t('Catalog, in production since 2025', 'Каталог, в проде с 2025'),
+        caption: t('Captured in November 2026. The user name is masked.',
+          'Снято в ноябре 2026 года. Имя пользователя скрыто.'),
+        alt: t('Production catalog of video recorders: each row has a Request button, photo, name, code and type, status tags, prices shown as dashes and “On request” in the Available column.',
+          'Каталог видеорегистраторов в проде: в каждой строке кнопка «Запрос», фото, название, код и тип, теги статуса, прочерки вместо цен и «Под запрос» в колонке «Доступно».'),
+      },
+      product: {
+        label: t('Product window, in production since 2025', 'Окно товара, в проде с 2025'),
+        caption: t('Same tags and Request action as the row, plus full specs. Retail price masked.',
+          'Те же теги и «Запрос», что в строке, и все характеристики. Розничная цена скрыта.'),
+        alt: t('Product window for a TRASSIR video recorder with status tags, a Request button, a description and a two-column list of specifications.',
+          'Окно видеорегистратора TRASSIR: теги статуса, кнопка «Запрос», описание и характеристики в две колонки.'),
+      },
+      cart: {
+        label: t('Cart, in production since 2025', 'Корзина, в проде с 2025'),
+        caption: t('Prices and the buyer are masked.',
+          'Цены и покупатель скрыты.'),
+        alt: t('Production cart with one camera, a summary panel with a Proceed to checkout button and a list of recommended products. Prices are blurred.',
+          'Корзина в проде: одна камера, сводка с кнопкой «Перейти к оформлению» и список рекомендованных товаров. Цены размыты.'),
+      },
+    },
+    // PP06: a redrawn schema of the five variants in the Figma archive (F-C3), not the original mockups.
+    stockSchema: {
+      label: t('Schema', 'Схема'),
+      caption: t('Redrawn for this page, not the original mockups.',
+        'Перерисовано для этой страницы, это не исходные макеты.'),
+      items: [
+        t('A column per warehouse, scrolling sideways', 'Колонка на каждый склад, прокрутка вбок'),
+        t('Main warehouse and a regional total', 'Основной склад и сумма по регионам'),
+        t('One column: main / other', 'Одна колонка: основной / остальные'),
+        t('One column, details in a side panel', 'Одна колонка, детали в боковой панели'),
+        t('One column, details in a popover', 'Одна колонка, детали во всплывающем окне'),
+      ],
+    },
     inherited: {
-      title: t('The original cart', 'Исходная корзина'),
       catalog: {
         label: t('Original catalog, 2024', 'Исходный каталог, 2024'),
-        caption: t('Quantity comes first, with a stock column for each warehouse. Warehouse names and counts are masked.',
-          'Сначала счётчик количества, затем отдельная колонка остатков на каждый склад. Названия складов и остатки скрыты.'),
+        caption: t('Quantity first, a stock column per warehouse. Warehouse names and counts are masked.',
+          'Сначала счётчик, затем колонка остатков на каждый склад. Названия складов и остатки скрыты.'),
         alt: t('A dense catalog table with quantity controls, product names and five warehouse columns. Warehouse names and counts are masked.',
           'Плотная таблица каталога со счётчиками, названиями товаров и пятью колонками складов. Названия складов и остатки скрыты.'),
       },
       cart: {
-        label: t('Original cart · 2024', 'Исходная корзина · 2024'),
-        caption: t('The buyer could open a suggested replacement from a cart item. Product codes and quantities are masked.',
-          'Закупщик мог раскрыть предложенную замену в позиции корзины. Коды товаров и количество скрыты.'),
-        alt: t('The dealer cart with product rows and an expanded suggested replacement. Item identifiers and quantities are masked.',
-          'Корзина дилера со списком товаров и раскрытой рекомендацией по замене. Коды товаров и количество скрыты.'),
+        label: t('Original cart, 2024, enlarged fragment', 'Исходная корзина, 2024, увеличенный фрагмент'),
+        caption: t('“Best alternative” opens a suggested replacement for an out-of-stock item. Codes are masked.',
+          '«Лучшая альтернатива» раскрывает замену для отсутствующего товара. Коды скрыты.'),
+        alt: t('Two rows of the old cart: an out-of-stock card reader with a Best alternative toggle, and the expanded replacement with a green in-stock dot and its advantages.',
+          'Две строки старой корзины: отсутствующий считыватель с переключателем «Лучшая альтернатива» и раскрытая замена с зелёной точкой наличия и преимуществами.'),
       },
     },
     reworkStep: t('3 · 2026 rework · synthetic data', '3 · Переработка 2026 · синтетические данные'),
@@ -143,16 +207,11 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'I chose the Procurement Workspace direction and set the scope for its design system and catalog pilot. The reusable Availability component keeps stock status separate from changes to price or delivery terms. On narrow screens, stock moves below the specifications and quantity stays beside Add to cart.',
-        'Я выбрал направление Procurement Workspace и определил объём работ по дизайн-системе и пилотному каталогу. Компонент Availability показывает наличие отдельно от изменений цены и срока поставки. На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину».',
+        'I set the scope for the rework’s design system and its catalog pilot. The reusable Availability component keeps stock status separate from changes to price or delivery terms. On narrow screens, stock moves below the specifications and quantity stays beside Add to cart.',
+        'Я определил объём работ по дизайн-системе переработки и пилотному каталогу. Компонент Availability показывает наличие отдельно от изменений цены и срока поставки. На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину».',
       ),
-      comparisonTitle: t('The same buying task in 2024 and 2026', 'Одна задача закупщика в 2024 и 2026 годах'),
-      comparisonText: t(
-        'Find a product, check stock and choose a quantity. In 2024, the quantity control came first and stock was split across warehouse columns. In 2026, the row puts specifications and availability next to the buying action.',
-        'Найти товар, проверить наличие и выбрать количество. В 2024 году строка начиналась со счётчика, а остатки были разнесены по складам. В 2026 году характеристики и наличие видны в той же строке, где закупщик добавляет товар.',
-      ),
-      wide: t('Catalog rework, 2026', 'Переработка каталога, 2026'),
-      narrow: t('Catalog rework, 2026', 'Переработка каталога, 2026'),
+      wide: t('Desktop row, 2026 rework', 'Строка на десктопе, переработка 2026'),
+      narrow: t('Mobile row, 2026 rework', 'Строка на телефоне, переработка 2026'),
       wideCaption: t('4 MP object-detect bullet camera. Compare resolution and lens type, then set the quantity and choose Add to cart.',
         'Цилиндрическая камера 4 Мп с распознаванием объектов. Сравните разрешение и объектив, задайте количество и нажмите «В корзину».'),
       wideAlt: t('Desktop catalog row with specifications, price and stock in columns, then the quantity stepper next to Add to cart.', 'Строка каталога на широком экране: характеристики, цена и остаток по колонкам, затем счётчик рядом с кнопкой «В корзину».'),
@@ -161,8 +220,8 @@ export function partnerPortalFlagship(locale: Locale) {
     outcome: {
       title: t('Outcome and limits', 'Итог и границы проверки'),
       text: t(
-        'By 2025, the commercial redesign was in production. Post-launch feedback described choosing products and placing orders as easier. Purchase time and conversion were not measured. I tested the three flows in the separate 2026 rework in a browser with synthetic data.',
-        'К 2025 году коммерческий редизайн работал в проде. По отзывам после запуска выбирать товары и оформлять заказы стало проще. Время закупки и конверсию не измерял. Три сценария отдельной переработки 2026 года я проверил в браузере на синтетических данных.',
+        'The commercial redesign still runs unchanged. Post-launch feedback described choosing products and placing orders as easier. Purchase time and conversion were not measured. I tested the three flows in the separate 2026 rework in a browser with synthetic data.',
+        'Коммерческий редизайн работает без изменений. По отзывам после запуска выбирать товары и оформлять заказы стало проще. Время закупки и конверсию не измерял. Три сценария отдельной переработки 2026 года я проверил в браузере на синтетических данных.',
       ),
     },
     next: t('Next case', 'Следующий кейс'),
