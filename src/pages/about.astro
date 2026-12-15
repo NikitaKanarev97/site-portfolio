@@ -41,6 +41,7 @@ const chapters = [
     <ProseBlock variant="lead" class="intro__lead">
       <p>{about.intro.lead}</p>
       <p class="ds-body-sm">{about.intro.experience}</p>
+      <p class="ds-body-sm intro__current">{about.intro.current}</p>
     </ProseBlock>
   </section>
 
@@ -59,6 +60,8 @@ const chapters = [
   :global(main:has(> .intro)) { padding-block-start: var(--flow-text); }
   .intro { display: grid; gap: var(--space-4); }
   .intro > :global(*) { margin-block-start: 0; }
+  /* The current-work line belongs to the DSSL line above it, not a new paragraph. */
+  .intro :global(.prose p.intro__current) { margin-block-start: var(--space-2); }
   .intro__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); color: var(--text-meta); }
   .intro__heading { color: var(--text-default); }
   .intro__heading > span { display: block; }

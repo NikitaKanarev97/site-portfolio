@@ -29,12 +29,12 @@ const cases = [
     alt: portal.catalogAlt, field: '#f6f5f1',
   },
   {
-    id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, hook: agent.homeHook,
+    id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, text: agent.homeIntro, hook: agent.homeHook,
     cover: aoShot(`ao-home-cover-${locale}-desktop`), narrow: aoShot(`ao-home-cover-${locale}-mobile`),
     alt: agent.queueFrame.alt, field: '#f5f6f8',
   },
   {
-    id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, hook: learn.homeHook,
+    id: 'learn', href: learn.href, title: learn.title, meta: learn.meta, text: learn.intro, hook: learn.homeHook,
     cover: stage10Asset(`learn-reader-${locale}-desktop`), narrow: stage10Asset(`learn-reader-${locale}-mobile`),
     alt: learn.readerAlt, field: '#f8fafb',
   },

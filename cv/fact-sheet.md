@@ -72,7 +72,7 @@ Recommended narrative:
 |---|---|---|
 | Independent work history | HISTORICAL · OMIT EXACT START FROM CV | The older CV began the independent row in Jan 2023. The current record does not establish a start date for continuous paid engagements. |
 | Current activity after DSSL | OWNER STATEMENT 2026-12-07, confirmed 2026-12-11 | Ongoing freelance work includes commercial projects. Also developing own projects and portfolio, studying web development and AI tools, and seeking a permanent role. Exact client dates, hours and continuous full-time status are not claimed. Source: OS-POST-DSSL. |
-| Agent Ops Console | NDA BOUNDARY | Public scope: 2026 Shift Board review design, source check and verdict (AO-01/02). Review Queue and Approvals are separate. Fixture counts are synthetic. Commercial material follows AO-03/04 and explicit permissions. |
+| Agent Ops Console | NDA BOUNDARY | Public scope: 2026 design of two flows — source check with verdict and Undo (AO-01/02), and Action Approvals with a final check (owner permit 2026-12-11, DIRECTION §13). Review Queue and Approvals are separate. Public name is Agent Ops Console; Shift Board is the internal name of the 2026 art direction and is not used in public copy. Fixture counts are synthetic. Commercial material follows AO-03/04 and explicit permissions. |
 | Agent Ops Console review volume | SYNTHETIC SCENARIOS | AO-05 distinguishes Review Queue runs from Approvals action requests. No real shift volumes are claimed. |
 | Agent Ops Console production | DO NOT CLAIM IN PUBLIC CV | Public scope is the 2026 design. Client outcomes stay outside that scope. |
 | Vet Clinic OS | OUTSIDE CURRENT CV | Existing prototype is separate from the current three-case portfolio. Commercial classification and research role for CV require a primary source (CV-04). |
@@ -89,7 +89,7 @@ Recommended narrative:
 
 | Work | Classification | Status / disclosure |
 |---|---|---|
-| Agent Ops Console | Shift Board review design, 2026 | See AO-01/02. |
+| Agent Ops Console | 2026 product design: review with verdict and Undo, refund approval with a final check | See AO-01/02. Commercial origin is not stated anywhere, letters included (owner decision 2026-11-28, variant B: no confirmation of the order exists). |
 | B2B Partner Portal at DSSL | Commercial shipped redesign + later portfolio reconstruction | VERIFIED. CV experience may state the commercial redesign shipped; Selected Work must state that the published case revisits the problem. |
 | TRASSIR Learn | DSSL contribution and separate 2026 rework | See LRN-01/02 and the scope above. |
 | Pawly | Own product design project | VERIFIED. Research and QA methods must be described accurately; no live-service outcomes. |

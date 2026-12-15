@@ -50,7 +50,7 @@ In my self-directed 2026 rework, I showed how a buyer reviews a prepared specifi
 
 2026 rework
 
-Designed the Shift Board review flow for tracing an AI agent’s commitment to its source and recording a verdict.
+Designed two flows: checking an AI agent’s promise against its source and recording a verdict with Undo, and approving a refund through a final check before money moves.
 
 ### [TRASSIR Learn](https://kanarev.com/work/learn/)
 

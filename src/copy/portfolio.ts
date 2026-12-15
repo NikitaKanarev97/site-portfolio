@@ -50,7 +50,7 @@ export function portfolioCopy(locale: Locale) {
       title: 'TRASSIR Learn',
       href: prefix + '/work/learn/',
       meta: t('Technical learning · 2026 rework', 'Техническое обучение · переработка 2026'),
-      intro: t('Help installers find an answer on site and pick up structured training when they need it.', 'Помочь монтажникам найти ответ на объекте и при необходимости перейти к обучению.'),
+      intro: t('A knowledge base for installers: answers to use on site and training programs built from the same materials.', 'База знаний для монтажников: ответы для работы на объекте и учебные программы из тех же материалов.'),
       homeHook: t('What do you check when a camera isn’t discovered?', 'Что проверить, если камера не находится?'),
       question: t('What would you check first on site?', 'Что проверить первым на объекте?'),
       role: t('I designed the entry by task and the link between reference material and guided training.', 'Я спроектировал вход по рабочей задаче и переход от справочного материала к программе.'),

@@ -10,6 +10,8 @@ export const about = {
     headline: ['Understand first.', 'Then design.'],
     lead: 'I’m a product designer. I design tools people use at work, from choosing equipment and preparing orders to finding technical instructions on site.',
     experience: 'Product Designer at DSSL · September 2023 to March 2026',
+    // cv/fact-sheet.md, OS-POST-DSSL (owner 2026-12-07, confirmed 2026-12-11). No dates or full-time status.
+    current: 'Now: freelance product design, including paid client projects, alongside my own projects.',
     principle: 'I start with the task and the system it depends on. For the Partner Portal rework, I put key specs, stock levels and quantity controls in the same row so buyers can compare equipment and prepare an order in one place.',
   },
   approach: { heading: 'Working with constraints' },
