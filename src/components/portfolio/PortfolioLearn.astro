@@ -3,6 +3,7 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
+import PortfolioLearnSchema from './PortfolioLearnSchema.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { learnCaseCopy } from '../../copy/cases/learn-8b';
@@ -29,12 +30,24 @@ const clip = {
   <article class="portfolio-width learning" data-composition="learning" data-h="case">
     <div class="learning__opening">
       <div class="learning__intro">
-        <PortfolioCaseHeader {copy} title={c.question} label={c.title} lead={c.role} id="learn-cover" />
+        <PortfolioCaseHeader {copy} title={c.question} label={c.title} lead={c.task} id="learn-cover" />
+        <p class="portfolio-prose portfolio-muted learning__role">{c.role}</p>
         <a class="portfolio-link portfolio-link--accent" href="#material">{c.readerLink}<IconArrow direction="down" size="small" /></a>
       </div>
       <div class="learning__cover"><PortfolioMedia {copy} {...still('home')}
         label={c.homeLabel} caption={c.homeCaption} alt={c.homeAlt} eager /></div>
     </div>
+
+    <section class="learning__chapter" id="structure" aria-labelledby="learn-structure-title">
+      <header class="learning__text">
+        <h2 id="learn-structure-title" class="ds-section-portfolio">{c.structureTitle}</h2>
+        <div class="learning__copy">
+          <p class="portfolio-prose">{c.structureBody}</p>
+          <p class="portfolio-prose">{c.structureWhy}</p>
+        </div>
+      </header>
+      <PortfolioLearnSchema {...c.schema} />
+    </section>
 
     <section class="learning__chapter" id="material" tabindex="-1" data-portfolio-anchor aria-labelledby="learn-material-title">
       <header class="learning__text">
@@ -57,16 +70,32 @@ const clip = {
       <div class="learning__motion" id="completion">
         <PortfolioPlayer {copy} {...clip} label={c.clipLabel} caption={c.clipCaption} />
       </div>
-      <details class="learning__comparison">
-        <summary class="portfolio-link portfolio-link--accent">{c.comparison}</summary>
+      <div class="learning__comparison">
+        <h3 class="ds-body-base learning__minor">{c.comparison}</h3>
         <p class="portfolio-prose">{c.comparisonText}</p>
         {/* Stage 10.4.1: the 8B project frames are 1× captures; cap each column at the frame's own width so it is never upscaled. */}
         <div class="learning__pair" style={`--learning-pair-native:${media['project-before'][narrow].width}px`}>
           <PortfolioMedia {copy} asset={media['project-before'][narrow]} label={c.before} alt={c.beforeAlt} />
           <PortfolioMedia {copy} asset={media['project-after'][narrow]} label={c.after} alt={c.afterAlt} />
         </div>
-      </details>
-      <p class="portfolio-prose portfolio-muted learning__outcome">{c.outcome}</p>
+      </div>
+    </section>
+
+    <section class="learning__chapter" id="result" tabindex="-1" data-portfolio-anchor aria-labelledby="learn-result-title">
+      <header class="learning__text">
+        <h2 id="learn-result-title" class="ds-section-portfolio">{c.resultTitle}</h2>
+        <p class="portfolio-prose">{c.resultBody}</p>
+      </header>
+      <div>
+        <PortfolioMedia {copy} {...still('result')} viewer label={c.resultLabel} alt={c.resultAlt} />
+      </div>
+    </section>
+
+    <section class="learning__chapter" id="outcome" aria-labelledby="learn-outcome-title">
+      <header class="learning__text">
+        <h2 id="learn-outcome-title" class="ds-section-portfolio">{c.outcomeTitle}</h2>
+        <p class="portfolio-prose">{c.outcome}</p>
+      </header>
     </section>
   </article>
   <nav class="portfolio-width learning__next" aria-label={copy.more}>
@@ -85,19 +114,20 @@ const clip = {
     padding-block-end: var(--portfolio-rhythm);
     border-block-end: var(--border-width) solid var(--border-default);
   }
+  .learning__role { margin-block-start: var(--space-3); }
   .learning__intro > a { margin-block-start: var(--space-3); }
   .learning__chapter { padding-block-start: var(--portfolio-rhythm); }
   .learning__chapter > * + * { margin-block-start: var(--space-6); }
   .learning__chapter > .learning__motion { margin-block-start: var(--portfolio-rhythm); }
   .learning__chapter + .learning__chapter { margin-block-start: var(--portfolio-rhythm); border-block-start: var(--border-width) solid var(--border-default); }
   .learning__text > * + * { margin-block-start: var(--space-3); }
+  .learning__copy > * + * { margin-block-start: var(--space-3); }
   .learning__cover :global(.portfolio-image__frame) { background: #172c4b; }
-  .learning__comparison { border-block: var(--border-width) solid var(--border-default); }
-  .learning__comparison summary { display: list-item; inline-size: fit-content; padding-block: var(--space-3); cursor: pointer; }
-  .learning__comparison summary::marker { color: currentColor; }
+  /* Stage 14.2 (N4): the comparison is open and says what it compares; no <details>. */
+  .learning__comparison { padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+  .learning__minor { font-weight: var(--weight-semibold); color: var(--text-default); }
   .learning__comparison p { margin-block-start: var(--space-2); }
   .learning__pair { display: grid; grid-template-columns: minmax(0, var(--learning-pair-native, 1fr)); gap: var(--space-4); margin-block: var(--space-4); }
-  .learning__outcome { margin-block-start: var(--space-4); }
   @media (--bp-md) {
     .learning__pair { grid-template-columns: repeat(2, minmax(0, var(--learning-pair-native, 1fr))); }
   }

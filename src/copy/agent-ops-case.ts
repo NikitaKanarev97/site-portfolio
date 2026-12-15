@@ -5,6 +5,7 @@ export const agentCasePath = {
   ru: '/ru/work/agent-ops/',
 } satisfies Record<Locale, string>;
 
+// Stage 14.2 (B8): one "why" sentence in the lead (AO02); the outcome no longer names the audit log, which no frame shows (AO11).
 // Stage 13.2 (owner permit 11.12.2026, all Shift Board materials): the case shows the product again —
 // two recordings, Run Detail at 2×, and Action Approvals, which the page never showed before.
 export const agentCaseCopy = {
@@ -15,7 +16,7 @@ export const agentCaseCopy = {
     homeHook: 'Can the source back up the agent’s refund promise?',
     homeMeta: 'Product design · 2026 · synthetic data',
     role: 'Product design',
-    lead: 'Agent Ops Console is where support teams supervise an AI agent that talks to customers. In 2026 I designed two of its jobs: a reviewer checks what the agent promised against the source, and a shift lead approves a refund before any money moves.',
+    lead: 'Agent Ops Console is where support teams supervise an AI agent that talks to customers. When the agent promises a customer money, the promise becomes the company’s financial risk. In 2026 I designed two of its jobs: a reviewer checks what the agent promised against the source, and a shift lead approves a refund before any money moves.',
     data: 'All examples use synthetic data.',
     queueTitle: 'Start with the commitment',
     queueBody: 'Each row carries the finding, the agent’s exact words, the amount at stake and the review status. The reviewer sees which promise is in question before opening the run.',
@@ -42,7 +43,7 @@ export const agentCaseCopy = {
     approvalsFrame: { label: 'Action approvals', alt: 'Shift queue with two overdue and seven waiting requests. The selected $1,450 refund for Brightpath Media shows the agent rationale, Refund cap v5, two confirmed pieces of evidence, the proposed account impact and customer message, and the shift lead’s decision.' },
     finalFrame: { label: 'Final check', alt: 'Final check dialog: $1,450 refund to the card ending 4921 and the customer message, with Back and Confirm $1,450 refund.' },
     outcomeTitle: 'How the review ends',
-    outcome: 'When the Undo window closes, the console records the verdict and its rationale in the audit log, and the run is marked as reviewed in the queue. An approved refund is applied only after the final check is confirmed.',
+    outcome: 'When the Undo window closes, the console records the verdict and its rationale, and the run is marked as reviewed in the queue. An approved refund is applied only after the final check is confirmed.',
     next: 'Next work',
   },
   ru: {
@@ -52,7 +53,7 @@ export const agentCaseCopy = {
     homeHook: 'Подтверждает ли источник обещание вернуть деньги?',
     homeMeta: 'Продуктовый дизайн · 2026 · синтетические данные',
     role: 'Продуктовый дизайн',
-    lead: 'Agent Ops Console — место, где команда поддержки следит за ИИ-агентом, который общается с клиентами. В 2026 году я спроектировал две его задачи: проверяющий сверяет обещание агента с источником, а руководитель смены одобряет возврат до того, как деньги уйдут.',
+    lead: 'Agent Ops Console — место, где команда поддержки следит за ИИ-агентом, который общается с клиентами. Если агент обещает клиенту деньги, это обещание становится финансовым риском компании. В 2026 году я спроектировал две его задачи: проверяющий сверяет обещание агента с источником, а руководитель смены одобряет возврат до того, как деньги уйдут.',
     data: 'Во всех примерах синтетические данные.',
     queueTitle: 'Начать с обещания',
     queueBody: 'В строке — наблюдение, точные слова агента, сумма под риском и статус проверки. Проверяющий видит, какое обещание под вопросом, ещё до открытия запуска.',
@@ -79,7 +80,7 @@ export const agentCaseCopy = {
     approvalsFrame: { label: 'Одобрение действий', alt: 'Очередь смены: два просроченных и семь ожидающих запросов. У выбранного возврата 1 450 USD для Brightpath Media видны обоснование агента, правило Refund cap v5, два подтверждённых доказательства, предлагаемые изменения по счёту, письмо клиенту и решение руководителя смены.' },
     finalFrame: { label: 'Финальная проверка', alt: 'Диалог финальной проверки: возврат 1 450 USD на карту с окончанием 4921 и письмо клиенту, кнопки «Назад» и подтверждения возврата.' },
     outcomeTitle: 'Чем заканчивается проверка',
-    outcome: 'Когда время на отмену истекает, консоль записывает вердикт и обоснование в журнал, а запуск в очереди отмечается как проверенный. Одобренный возврат применяется только после подтверждения финальной проверки.',
+    outcome: 'Когда время на отмену истекает, консоль записывает вердикт и обоснование, а запуск в очереди отмечается как проверенный. Одобренный возврат применяется только после подтверждения финальной проверки.',
     next: 'Следующая работа',
   },
 } satisfies Record<Locale, Record<string, string | { label: string; alt: string }>>;

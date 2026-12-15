@@ -1,14 +1,21 @@
 import type { Locale } from '../routes';
 
+// Stage 14.2 (B3): the business task first (owner, DIRECTION §14), who reads Learn and how its parts connect
+// (schema from the product's access rules), the end of the program (assessment result) and an outcome with limits.
+// The role line is unchanged (agreed 27.11); it becomes the shared role row in Stage 14.3.
 export function learnCaseCopy(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
   return {
     title: 'TRASSIR Learn',
     description: t(
-      'Product design for installers who need an answer on site and a clear way to complete technical training.',
-      'Продуктовый дизайн для монтажников: ответ на объекте и понятный путь до завершения технического обучения.',
+      'Product design for the platform where DSSL trains and certifies its partners: reference guides for the site, programs, an assessment and a completion document.',
+      'Продуктовый дизайн платформы, где DSSL обучает и сертифицирует партнёров: справочник для объекта, программы, зачёт и документ о прохождении.',
     ),
     question: t('Why isn’t the camera showing up?', 'Почему камера не появляется в списке?'),
+    task: t(
+      'TRASSIR Learn is where DSSL trains and certifies its partners. Reference guides are part of that training: a guide that answers a question on site is also a program step.',
+      'TRASSIR Learn — платформа, где DSSL обучает и сертифицирует партнёров. Справочник — часть этого обучения: инструкция, которая отвечает на вопрос на объекте, входит в программу как шаг.',
+    ),
     role: t(
       'At DSSL I worked on the customer learning platform, proposing design solutions based on the product manager’s requirements. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
       'В DSSL я работал над платформой обучения клиентов и предлагал дизайн-решения с учётом требований менеджера продукта. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
@@ -23,10 +30,50 @@ export function learnCaseCopy(locale: Locale) {
       'Главная пусконаладки с выбором задачи и инструкцией по диагностике ONVIF.',
     ),
     readerLink: t('See the answer', 'Посмотреть инструкцию'),
+    structureTitle: t('One library, two ways in', 'Один справочник, два способа читать'),
+    structureBody: t(
+      'An installer needs one answer on site, signed in or not. A learner works through a program and resumes where they stopped.',
+      'Монтажнику нужен один ответ прямо на объекте, с входом или без. Учащийся проходит программу и возвращается туда, где остановился.',
+    ),
+    structureWhy: t(
+      'The library is searched by task, product and version; a program is a fixed order with an end. So they stay apart, and a program step points to a guide instead of copying it: a fix in the guide reaches every program.',
+      'Справочник ищут по задаче, продукту и версии, программа — заданный порядок с концом. Поэтому они разделены, а шаг программы ссылается на инструкцию, а не копирует её: исправление в инструкции попадает во все программы.',
+    ),
+    schema: {
+      label: t('Schema', 'Схема'),
+      caption: t(
+        'Redrawn for this page from the access rules in Learn.',
+        'Перерисована для этой страницы по правилам доступа Learn.',
+      ),
+      levels: [t('Guest', 'Гость'), t('Signed in', 'Вошедший'), t('Verified partner', 'Подтверждённый партнёр')],
+      unavailable: t('Not available', 'Недоступно'),
+      parts: [
+        {
+          name: t('Guide library', 'Справочник'),
+          note: t('By task, product, version', 'По задаче, продукту, версии'),
+          states: [t('Partner guides as preview', 'Партнёрские — фрагментом'), t('Visits saved to history', 'Просмотры в истории'), t('All guides', 'Все материалы')],
+        },
+        {
+          name: t('Programs', 'Программы'),
+          note: t('Steps are library guides', 'Шаги — материалы справочника'),
+          states: [t('Read only', 'Только чтение'), t('Progress saved', 'Прогресс сохраняется'), t('Partner steps too', 'И партнёрские шаги')],
+        },
+        {
+          name: t('Final assessment', 'Итоговый зачёт'),
+          note: t('After every step', 'После всех шагов'),
+          states: [t('Sign in first', 'Нужен вход'), t('Verify the company first', 'Нужно подтвердить компанию'), t('Open', 'Доступен')],
+        },
+        {
+          name: t('Completion document', 'Документ о прохождении'),
+          note: t('Issued after a pass', 'Выдаётся после сдачи'),
+          states: [null, null, t('Saved in the account', 'Сохраняется в аккаунте')],
+        },
+      ],
+    },
     readerTitle: t('One guide for the site and the program', 'Один материал для объекта и программы'),
     readerBody: t(
-      'When TRASSIR can’t discover an ONVIF camera, the guide puts the network check first and shows which software version it applies to. The reference library and the programs use the same material. For example, the archive retention guide also serves as step 04 of the commissioning program.',
-      'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. В справочнике и программах используются одни и те же материалы. Например, инструкция по глубине архива также входит в программу пусконаладки как шаг 04.',
+      'When TRASSIR can’t discover an ONVIF camera, the guide puts the network check first and shows which software version it applies to. The archive retention guide, for example, is also step 04 of the commissioning program.',
+      'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. Инструкция по глубине архива, например, входит в программу пусконаладки как шаг 04.',
     ),
     readerLabel: t('Material Reader', 'Страница материала'),
     readerAlt: t(
@@ -35,8 +82,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     programTitle: t('Pick up at the next step', 'Продолжить со следующего шага'),
     programBody: t(
-      'For signed-in learners, opening an available guide records a visit. The player remembers the current step, and “Complete and continue” counts it once toward progress. Partner-only guides show a preview until the company is verified.',
-      'У вошедшего пользователя открытие доступного материала сохраняется в истории. Плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз. До подтверждения компании материалы для партнёров доступны во фрагменте.',
+      'For a signed-in learner the player remembers the current step, and “Complete and continue” counts it once toward progress.',
+      'У вошедшего учащегося плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз.',
     ),
     programLabel: t('Program · in progress', 'Начатая программа'),
     programAlt: t(
@@ -48,10 +95,10 @@ export function learnCaseCopy(locale: Locale) {
       '“Complete and continue” opens step 04. Back in the program, 3/6 means three units have been completed.',
       '«Завершить и далее» открывает шаг 04. При возврате в программу счётчик 3/6 показывает три завершённые единицы.',
     ),
-    comparison: t('Compare the mobile overview before and after', 'Сравнить мобильный обзор до и после'),
+    comparison: t('Mobile program overview, before and after', 'Мобильный обзор программы до и после'),
     comparisonText: t(
-      'In the revised System Design overview shown here, the guest view is 365 px tall at a 390 px viewport, down from 451 px. The Start button and sign-in note both fit on the first screen.',
-      'На кадре после правки гостевой экран программы «Проектирование» при ширине 390 px занимает 365 px вместо 451 px. Кнопка старта и условие входа помещаются на первом экране.',
+      'Guest view of the System Design program at 390 px: 365 px tall instead of 451 px, so Start and the sign-in note fit on the first screen.',
+      'Гостевой экран программы «Проектирование» при ширине 390 px: 365 px вместо 451 px, и кнопка старта с условием входа помещаются на первом экране.',
     ),
     before: t('Before', 'До'),
     beforeAlt: t(
@@ -63,9 +110,20 @@ export function learnCaseCopy(locale: Locale) {
       'Guest System Design overview after the update. The start button and sign-in note fit on screen.',
       'Гостевой паспорт программы проектирования после правки. Кнопка старта и условие входа видны целиком.',
     ),
+    resultTitle: t('Finish with an assessment', 'Закончить зачётом'),
+    resultBody: t(
+      'The assessment opens once every step is complete. The result shows the score against the pass mark and the rules fixed at the start. A pass issues a numbered completion document.',
+      'Зачёт открывается, когда пройдены все шаги. Результат сравнивает баллы с порогом и показывает условия, зафиксированные при старте. После сдачи выдаётся документ о прохождении с номером.',
+    ),
+    resultLabel: t('Assessment result', 'Результат зачёта'),
+    resultAlt: t(
+      'System Design final assessment passed: 20 of 20 correct against a pass mark of 16.',
+      'Итоговый зачёт по проектированию сдан: 20 верных ответов из 20 при пороге 16.',
+    ),
+    outcomeTitle: t('Outcome and limits', 'Итог и ограничения'),
     outcome: t(
-      'Learn issues a completion document after the assessment is passed. The flow shows how an installer can find an answer on site, then return to a saved step and finish the program.',
-      'Learn выдаёт документ о прохождении после сдачи зачёта. Монтажник может найти ответ на объекте, а позже вернуться к сохранённому шагу и закончить программу.',
+      'Checked in the browser on synthetic data, in English and Russian: search, guide, program, assessment and result. There are no usage metrics or business results for this work.',
+      'Сценарий проверен в браузере на синтетических данных, на английском и русском: поиск, инструкция, программа, зачёт и результат. Метрик использования и бизнес-результатов по этой работе нет.',
     ),
   };
 }

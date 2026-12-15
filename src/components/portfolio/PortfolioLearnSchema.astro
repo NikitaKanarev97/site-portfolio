@@ -1,0 +1,114 @@
+---
+// Stage 14.2 · TL06, TL08: how TRASSIR Learn fits together — guide library ↔ programs → final assessment →
+// completion document — and what each access level gets in each part. Redrawn from the access rules of the
+// Learn product (learn e31fb26: src/data/access.ts, store.tsx), labelled "Schema", never presented as a screen.
+// Access is fixed here, copy names it: guides and programs are partly open below a verified partner
+// (partner guides preview only, guest progress is not saved); the assessment and the document open only for one.
+import IconArrow from '../IconArrow.astro';
+
+interface Part { name: string; note: string; states: (string | null)[] }
+interface Props { label: string; caption: string; levels: string[]; parts: Part[]; unavailable: string }
+const { label, caption, levels, parts, unavailable } = Astro.props;
+const access = [
+  ['partial', 'partial', 'open'],
+  ['partial', 'partial', 'open'],
+  ['closed', 'closed', 'open'],
+  ['closed', 'closed', 'open'],
+];
+---
+<figure class="learn-schema">
+  <ol class="learn-schema__parts" role="list">
+    {parts.map((part, index) => (
+      <li class="learn-schema__part">
+        {index > 0 && (
+          <span class="learn-schema__link" data-both={index === 1 ? '' : undefined} aria-hidden="true">
+            {index === 1 && <IconArrow size="small" class="learn-schema__back" />}<IconArrow size="small" />
+          </span>
+        )}
+        <p class="learn-schema__name ds-body-base"><span>{index + 1}</span> {part.name}</p>
+        <p class="learn-schema__note ds-body-sm">{part.note}</p>
+        <dl class="learn-schema__levels">
+          {levels.map((level, row) => (
+            <div class="learn-schema__level" data-access={access[index][row]}>
+              <dt class="ds-body-sm">{level}</dt>
+              <dd class="ds-body-sm">
+                {part.states[row] ?? [<span aria-hidden="true">—</span>, <span class="ds-visually-hidden">{unavailable}</span>]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="learn-schema__caption ds-body-sm"><strong>{label}.</strong> {caption}</figcaption>
+</figure>
+
+<style>
+  .learn-schema__parts {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .learn-schema__part {
+    position: relative;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-content: start;
+    row-gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--portfolio-media-radius);
+    box-shadow: 0 0 0 var(--border-width) var(--border-default);
+    background: var(--portfolio-field);
+  }
+  .learn-schema__name { font-weight: var(--weight-semibold); color: var(--text-default); }
+  .learn-schema__name span { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+  .learn-schema__note { color: var(--text-subtle); }
+  .learn-schema__levels { display: grid; gap: var(--space-1); margin: 0; padding-block-start: var(--space-2); }
+  .learn-schema__level {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: baseline;
+    padding-block: var(--space-2);
+    padding-inline-start: var(--space-3);
+    border-block-start: var(--border-width) solid var(--border-default);
+    /* The bar on the left says how much of this part a level gets: full, partly, nothing. */
+    background:
+      linear-gradient(var(--border-strong), var(--border-strong)) left top / var(--space-1) 100% no-repeat;
+  }
+  .learn-schema__level[data-access='partial'] {
+    background:
+      linear-gradient(var(--border-strong), var(--border-strong)) left bottom / var(--space-1) 50% no-repeat,
+      linear-gradient(var(--border-default), var(--border-default)) left top / var(--space-1) 100% no-repeat;
+  }
+  .learn-schema__level[data-access='closed'] {
+    background: linear-gradient(var(--border-default), var(--border-default)) left top / var(--space-1) 100% no-repeat;
+  }
+  .learn-schema__level dt { color: var(--text-subtle); }
+  .learn-schema__level dd { margin: 0; color: var(--text-default); }
+  .learn-schema__level[data-access='closed'] dd { color: var(--text-subtle); }
+  .learn-schema__link { display: none; }
+  .learn-schema__caption { padding-block-start: var(--space-3); color: var(--text-subtle); max-inline-size: var(--portfolio-prose); }
+  .learn-schema__caption strong { color: var(--text-default); font-weight: var(--weight-semibold); }
+  @media (--bp-md) {
+    .learn-schema__parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (--bp-lg) {
+    .learn-schema__parts { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-8); }
+    /* Order of the parts: guides and programs share material both ways; the rest follows in one direction. */
+    .learn-schema__link {
+      position: absolute;
+      inset-block-start: var(--space-4);
+      inset-inline-end: 100%;
+      display: flex;
+      justify-content: center;
+      inline-size: var(--space-8);
+      color: var(--text-subtle);
+    }
+    .learn-schema__link[data-both] { flex-direction: column; align-items: center; }
+    .learn-schema__link :global(.learn-schema__back) { transform: rotate(180deg); }
+  }
+</style>
