@@ -24,6 +24,9 @@ export function portfolioCopy(locale: Locale) {
     open: t('View larger', 'Посмотреть крупнее'),
     close: t('Close image', 'Закрыть изображение'),
     readCase: t('Read the case', 'Читать кейс'),
+    // Stage 14.3 (B6): the one case ending, PortfolioCaseNext.
+    nextCase: t('Next case', 'Следующий кейс'),
+    contactShort: t('Contact', 'Контакты'),
     unavailable: t('Image unavailable in this review.', 'Кадр недоступен в этой версии для ревью.'),
     imageError: t('The image could not load.', 'Не удалось загрузить кадр.'),
     play: t('Play walkthrough', 'Смотреть видео'),

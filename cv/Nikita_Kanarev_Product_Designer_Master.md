@@ -48,7 +48,7 @@ In my self-directed 2026 rework, I showed how a buyer reviews a prepared specifi
 
 ### [Agent Ops Console](https://kanarev.com/work/agent-ops/)
 
-2026 rework
+Product design · 2026
 
 Designed two flows: checking an AI agent’s promise against its source and recording a verdict with Undo, and approving a refund through a final check before money moves.
 

@@ -1,5 +1,6 @@
 import { defineStory, type ShotItem } from './story';
 import { partnerPortalMap } from '../../data/diagrams/partner-portal/screen-map';
+import { NAME } from '../site.ts';
 
 export const portalLineShot = (stage:string,alt:string,altNarrow=alt):ShotItem => ({
   src:`/media/rebuild/partner-portal/line-${stage}-wide.webp`,
@@ -163,7 +164,8 @@ export const partnerPortal = {
   slug: 'partner-portal',
 
   meta: {
-    title: 'B2B Partner Portal — DSSL',
+    // Stage 14.3 (B10): one title template for the three cases, «<case> · <client> — <author>».
+    title: `B2B Partner Portal · DSSL — ${NAME}`,
     description:
       'A distributor’s partner portal rebuilt around the specification: a purchase list keeps its source row from the imported file all the way to the placed order.',
   },

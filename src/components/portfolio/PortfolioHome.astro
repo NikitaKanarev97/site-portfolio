@@ -16,7 +16,8 @@ const copy = portfolioCopy(locale);
 const { site, portal, learn } = copy;
 const cv = site.contact.links.find(link => !link.external);
 const agent = agentCaseCopy[locale];
-// Stage 13.1: the Agent Ops cover is the Review Queue (scripts/stage-13-1/ao-home-cover.mjs): agent promises with
+// Stage 13.1: the Agent Ops cover is the Review Queue (scripts/stage-13-1/ao-home-cover.mjs on phones; from bp-md the
+// 2× queue still, cropped in CSS, Stage 14.3): agent promises with
 // their findings and the money at risk, the screen the case opens on. The single quote it replaces said nothing
 // about the product.
 const aoShot = (key: string) => (aoShots as Record<string, { src: string; width: number; height: number }>)[key];
@@ -30,7 +31,7 @@ const cases = [
   },
   {
     id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, text: agent.homeIntro, hook: agent.homeHook,
-    cover: aoShot(`ao-home-cover-${locale}-desktop`), narrow: aoShot(`ao-home-cover-${locale}-mobile`),
+    cover: aoShot(`ao-queue-${locale}-desktop`), narrow: aoShot(`ao-home-cover-${locale}-mobile`),
     alt: agent.queueFrame.alt, field: '#f5f6f8',
   },
   {
@@ -40,6 +41,18 @@ const cases = [
   },
 ];
 const [flagship, ...more] = cases;
+// Stage 14.3 (B7, H05): from bp-md the two smaller covers show a readable fragment of a 2× still instead of the whole
+// screen shrunk to a thumbnail. The crop is a 7:3 window in the still's CSS pixels (1440 wide), so text renders at
+// about 80 % of its size in the product. Agent Ops: the review queue (title, totals, the first rows with the finding,
+// the agent's words and the money at stake). Learn: the ONVIF guide (breadcrumbs, title, version, actions).
+const crops = {
+  agent: { width: 1440, x: 186, y: 92, w: 728 },
+  learn: { width: 1440, x: 140, y: 10, w: 770 },
+} as const;
+const cropStyle = (id: string) => {
+  const c = crops[id as keyof typeof crops];
+  return c ? `--crop-scale:${(c.width / c.w).toFixed(4)};--crop-x:${(c.x / c.w).toFixed(4)};--crop-y:${(c.y / c.w).toFixed(4)}` : undefined;
+};
 ---
 <PortfolioLayout copy={copy} title={copy.meta.title} description={copy.meta.description} ogCard={locale === 'ru' ? 'default-ru' : 'default'}>
   <section class="portfolio-width portfolio-intro" aria-labelledby="portfolio-intro-title">
@@ -73,7 +86,7 @@ const [flagship, ...more] = cases;
             <span class="case-card__cue" aria-hidden="true">{copy.readCase}<IconArrow size="small" /></span>
           </div>
           {item.cover && (
-            <div class="case-card__cover">
+            <div class:list={['case-card__cover', { 'case-card__cover--crop': cropStyle(item.id) }]} style={cropStyle(item.id)}>
               <picture>
                 {item.narrow && <source media={'(width < ' + token('bp-md') + ')'} srcset={item.narrow.src} width={item.narrow.width} height={item.narrow.height} />}
                 <img src={item.cover.src} width={item.cover.width} height={item.cover.height} alt={item.alt}
@@ -211,6 +224,16 @@ const [flagship, ...more] = cases;
     /* 7:3 is the Learn reader's own ratio; the Agent Ops queue cover is cut to it. */
     .case-card:not(.case-card--flagship) .case-card__cover { aspect-ratio: 7 / 3; }
     .case-card:not(.case-card--flagship) .case-card__cover img { object-position: center top; }
+    .case-card__cover--crop { place-items: start; }
+    .case-card__cover--crop picture { inline-size: 100%; block-size: auto; }
+    .case-card__cover--crop img {
+      inline-size: calc(100% * var(--crop-scale));
+      max-inline-size: none;
+      block-size: auto;
+      margin-inline-start: calc(-100% * var(--crop-x));
+      margin-block-start: calc(-100% * var(--crop-y));
+      object-fit: fill;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .case-card, .case-card__cover img, .case-card__cue :global(svg) { transition: none; }

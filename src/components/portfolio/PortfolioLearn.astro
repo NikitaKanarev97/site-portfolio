@@ -4,6 +4,8 @@ import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
 import PortfolioLearnSchema from './PortfolioLearnSchema.astro';
+import PortfolioContext from './PortfolioContext.astro';
+import PortfolioCaseNext from './PortfolioCaseNext.astro';
 import IconArrow from '../IconArrow.astro';
 import { portfolioCopy } from '../../copy/portfolio';
 import { learnCaseCopy } from '../../copy/cases/learn-8b';
@@ -25,15 +27,15 @@ const clip = {
 };
 ---
 
-<PortfolioLayout {copy} title={`${c.title} · ${c.question}`} description={c.description}
+<PortfolioLayout {copy} title={`${c.title} · DSSL — ${copy.author}`} description={c.description}
   ogCard={locale === 'ru' ? 'work-learn-ru' : 'work-learn'}>
   <article class="portfolio-width learning" data-composition="learning" data-h="case">
     <div class="learning__opening">
       <div class="learning__intro">
         <PortfolioCaseHeader {copy} title={c.question} label={c.title} lead={c.task} id="learn-cover" />
-        <p class="portfolio-prose portfolio-muted learning__role">{c.role}</p>
         <a class="portfolio-link portfolio-link--accent" href="#material">{c.readerLink}<IconArrow direction="down" size="small" /></a>
       </div>
+      <PortfolioContext items={c.facts} compact role />
       <div class="learning__cover"><PortfolioMedia {copy} {...still('home')}
         label={c.homeLabel} caption={c.homeCaption} alt={c.homeAlt} eager /></div>
     </div>
@@ -55,7 +57,7 @@ const clip = {
         <p class="portfolio-prose">{c.readerBody}</p>
       </header>
       <div>
-        <PortfolioMedia {copy} {...still('reader')} viewer label={c.readerLabel} alt={c.readerAlt} />
+        <PortfolioMedia {copy} {...still('reader')} viewer label={c.readerLabel} caption={c.readerCaption} alt={c.readerAlt} />
       </div>
     </section>
 
@@ -65,7 +67,7 @@ const clip = {
         <p class="portfolio-prose">{c.programBody}</p>
       </header>
       <div>
-        <PortfolioMedia {copy} {...still('program')} viewer label={c.programLabel} alt={c.programAlt} />
+        <PortfolioMedia {copy} {...still('program')} viewer label={c.programLabel} caption={c.programCaption} alt={c.programAlt} />
       </div>
       <div class="learning__motion" id="completion">
         <PortfolioPlayer {copy} {...clip} label={c.clipLabel} caption={c.clipCaption} />
@@ -75,8 +77,8 @@ const clip = {
         <p class="portfolio-prose">{c.comparisonText}</p>
         {/* Stage 10.4.1: the 8B project frames are 1× captures; cap each column at the frame's own width so it is never upscaled. */}
         <div class="learning__pair" style={`--learning-pair-native:${media['project-before'][narrow].width}px`}>
-          <PortfolioMedia {copy} asset={media['project-before'][narrow]} label={c.before} alt={c.beforeAlt} />
-          <PortfolioMedia {copy} asset={media['project-after'][narrow]} label={c.after} alt={c.afterAlt} />
+          <PortfolioMedia {copy} asset={media['project-before'][narrow]} label={c.before} caption={c.beforeCaption} alt={c.beforeAlt} />
+          <PortfolioMedia {copy} asset={media['project-after'][narrow]} label={c.after} caption={c.afterCaption} alt={c.afterAlt} />
         </div>
       </div>
     </section>
@@ -87,7 +89,7 @@ const clip = {
         <p class="portfolio-prose">{c.resultBody}</p>
       </header>
       <div>
-        <PortfolioMedia {copy} {...still('result')} viewer label={c.resultLabel} alt={c.resultAlt} />
+        <PortfolioMedia {copy} {...still('result')} viewer label={c.resultLabel} caption={c.resultCaption} alt={c.resultAlt} />
       </div>
     </section>
 
@@ -97,24 +99,19 @@ const clip = {
         <p class="portfolio-prose">{c.outcome}</p>
       </header>
     </section>
+
+    <PortfolioCaseNext {copy} href={copy.portal.href} title={copy.portal.title} />
   </article>
-  <nav class="portfolio-width learning__next" aria-label={copy.more}>
-    <a class="portfolio-link portfolio-link--accent" href={copy.portal.href}>
-      {copy.portal.cta}<IconArrow size="small" />
-    </a>
-  </nav>
 </PortfolioLayout>
 
 <style>
   /* One width with Partner Portal and Agent Ops: the full portfolio-width, no narrower reader band. */
-  .learning__next { margin-block-start: var(--portfolio-rhythm); }
   .learning__opening {
     display: grid;
     gap: var(--space-6);
     padding-block-end: var(--portfolio-rhythm);
     border-block-end: var(--border-width) solid var(--border-default);
   }
-  .learning__role { margin-block-start: var(--space-3); }
   .learning__intro > a { margin-block-start: var(--space-3); }
   .learning__chapter { padding-block-start: var(--portfolio-rhythm); }
   .learning__chapter > * + * { margin-block-start: var(--space-6); }

@@ -3,6 +3,7 @@ import { portalLineShot, partnerPortalStory } from '../../cases/partner-portal.t
 import { defineStory, assertStoryPair } from '../../cases/story';
 import { partnerPortalMap } from '../../../data/diagrams/partner-portal/screen-map';
 import { withRussianMedia } from './utils.ts';
+import { NAME_RU } from '../site.ts';
 
 /** Кадры продукта сняты русской локалью прототипа в соседние папки `ru/`
  * (`tasks/portfolio-rebuild/partner-portal/capture-product-ru.mjs`), английские не тронуты. */
@@ -162,7 +163,7 @@ const PROTOTYPE = new URL('ru', partnerPortal.process.prototype.href).href;
 export const partnerPortalRu = {
   ...base,
   meta: {
-    title: 'B2B-закупка DSSL',
+    title: `B2B Partner Portal · DSSL — ${NAME_RU}`,
     description:
       'Партнёрский портал дистрибьютора, перестроенный вокруг спецификации: строка сохраняет источник от импортированного файла до оформленного заказа.',
   },

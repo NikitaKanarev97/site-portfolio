@@ -21,19 +21,20 @@ if (!chrome) throw new Error('Chrome or Edge was not found');
 const outputDir = join(root, 'output', 'pdf');
 mkdirSync(outputDir, { recursive: true });
 
-const font = (name) => `data:font/woff2;base64,${readFileSync(join(root, 'public', 'fonts', name)).toString('base64')}`;
-const sansLatin = font('manrope-latin-wght-normal.woff2');
-const sansCyrillic = font('manrope-cyrillic-wght-normal.woff2');
-const monoLatin = font('jetbrains-mono-latin-wght-normal.woff2');
-const monoCyrillic = font('jetbrains-mono-cyrillic-wght-normal.woff2');
+// Stage 14.3 (B9, CV07): one font file per weight with Latin and Cyrillic together (cv/fonts-ru.py). With two
+// unicode-range subsets every full stop, comma and hyphen in Russian text came from another embedded font, and
+// pypdf-based ATS parsers read "дизайнер ." and "B2B- сценарии". The weights are the computed weights of this CV.
+const font = (name) => `data:font/woff2;base64,${readFileSync(join(here, 'fonts', name)).toString('base64')}`;
+const faces = { Manrope: ['manrope', [400, 450, 680, 700, 720, 760, 800]], 'JetBrains Mono': ['jetbrains-mono', [400, 700]] };
+const fontFaces = Object.entries(faces).flatMap(([family, [file, weights]]) => weights.map(weight =>
+  `@font-face{font-family:"${family}";src:url(${font(`${file}-${weight}.woff2`)}) format("woff2");font-weight:${weight};font-style:normal;font-display:block}`)).join('\n');
 
 function inlineCss() {
-  const base = readFileSync(join(here, 'styles-branded.css'), 'utf8')
-    .replaceAll('__FONT_SANS__', sansLatin)
-    .replaceAll('__FONT_MONO__', monoLatin);
+  // The shared stylesheet declares the variable Latin subsets; the Russian CV replaces them with the faces above.
+  const base = readFileSync(join(here, 'styles-branded.css'), 'utf8').replace(/^@font-face\{[^}]*__FONT_(SANS|MONO)__[^}]*\}\n?/gm, '');
+  if (base.includes('__FONT_')) throw new Error('styles-branded.css: unexpected font placeholder');
   return `
-@font-face{font-family:"Manrope";src:url(${sansCyrillic}) format("woff2");font-weight:200 800;font-style:normal;font-display:block;unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:"JetBrains Mono";src:url(${monoCyrillic}) format("woff2");font-weight:100 800;font-style:normal;font-display:block;unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+${fontFaces}
 ${base}
 /* Фирменные шрифты, не системные. Здесь стояло --sans:"Segoe UI" — оно
    перебивало Manrope и JetBrains Mono, которые этот же скрипт встраивает

@@ -3,9 +3,10 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
 import PortfolioCaseHeader from './PortfolioCaseHeader.astro';
-import IconArrow from '../IconArrow.astro';
+import PortfolioContext from './PortfolioContext.astro';
+import PortfolioCaseNext from './PortfolioCaseNext.astro';
 import { portfolioCopy } from '../../copy/portfolio';
-import { agentCaseCopy } from '../../copy/agent-ops-case';
+import { agentCaseCopy, agentCaseFacts } from '../../copy/agent-ops-case';
 import { stage10Asset } from '../../lib/portfolio-review';
 import shots from '../../data/agent-ops-media.json';
 
@@ -30,9 +31,10 @@ const shot = (scene: string) => ({
   narrow: (shots as Record<string, { src: string; width: number; height: number }>)[`ao-${scene}-${locale}-mobile`],
 });
 ---
-<PortfolioLayout {copy} title={c.title} description={c.meta} ogCard={locale === 'ru' ? 'work-agent-ops-ru' : 'work-agent-ops'}>
+<PortfolioLayout {copy} title={`${c.title} — ${copy.author}`} description={c.meta} ogCard={locale === 'ru' ? 'work-agent-ops-ru' : 'work-agent-ops'}>
   <article class="portfolio-width agent-case" data-composition="agent-ops" data-h="case">
-    <PortfolioCaseHeader {copy} title={c.title} label={c.role} lead={c.lead} id="agent-ops-cover" />
+    <PortfolioCaseHeader {copy} title={c.title} lead={c.lead} id="agent-ops-cover" />
+    <div class="agent-case__role"><PortfolioContext items={agentCaseFacts[locale]} compact role /></div>
 
     <section class="agent-case__chapter agent-case__opening" id="queue" aria-labelledby="queue-title">
       <div>
@@ -56,8 +58,8 @@ const shot = (scene: string) => ({
           label={c.evidenceLabel} caption={c.evidenceCaption} alt={c.evidenceAlt} />
       </div>
       <div class="agent-case__frame agent-case__mobile agent-case__pair">
-        <PortfolioMedia {copy} asset={s10(`ao-reply-${locale}-mobile`)} nativeSize label={c.replyLabel} alt={c.replyAlt} />
-        <PortfolioMedia {copy} asset={s10(`ao-excerpt-${locale}-mobile`)} nativeSize label={c.sourceLabel} alt={c.sourceAlt} />
+        <PortfolioMedia {copy} asset={s10(`ao-reply-${locale}-mobile`)} nativeSize label={c.replyLabel} caption={c.replyCaption} alt={c.replyAlt} />
+        <PortfolioMedia {copy} asset={s10(`ao-excerpt-${locale}-mobile`)} nativeSize label={c.sourceLabel} caption={c.sourceCaption} alt={c.sourceAlt} />
       </div>
     </section>
 
@@ -91,11 +93,7 @@ const shot = (scene: string) => ({
       <p class="portfolio-prose">{c.outcome}</p>
     </section>
 
-    <div class="agent-case__chapter agent-case__exit">
-      <a class="portfolio-link portfolio-link--accent" href={copy.learn.href}>
-        <span>{c.next}<br /><strong>{copy.learn.title}</strong></span><IconArrow size="small" />
-      </a>
-    </div>
+    <PortfolioCaseNext {copy} href={copy.learn.href} title={copy.learn.title} />
   </article>
 </PortfolioLayout>
 
@@ -114,8 +112,7 @@ const shot = (scene: string) => ({
   .agent-case__frame + .agent-case__frame { margin-block-start: var(--space-4); }
   .agent-case__pair { display: grid; gap: var(--space-4); }
   .agent-case__desktop { display: none; }
-  .agent-case__exit { display: flex; justify-content: flex-end; }
-  .agent-case__exit a { justify-content: space-between; gap: var(--space-4); }
+  .agent-case__role { margin-block-start: var(--space-6); }
 
   @media (--bp-md) {
     .agent-case__desktop { display: block; }

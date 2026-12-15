@@ -36,7 +36,8 @@ export const aboutRu = {
     ...about.portrait,
     alt: `${NAME_RU} — портрет по плечи на однотонном фоне`,
   },
-  contactLead: 'Хочу работать в продуктовой команде.',
+  // Stage 14.3 (B10, AB07): целевая роль словами резюме (cv/resume-data-ru.json, availability).
+  contactLead: 'Ищу постоянную работу продуктовым дизайнером в продуктовой компании.',
   authorization: null,
   ai: {
     heading: 'ИИ в работе',

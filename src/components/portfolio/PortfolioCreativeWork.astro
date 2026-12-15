@@ -16,7 +16,7 @@ const work = creativeWork(copy.locale);
     {work.projects.map(project => (
       <li class="creative-work__item">
         <header class="creative-work__credit">
-          <h3 class="ds-heading-2xl">{project.title}</h3>
+          <h3 class="ds-heading-xl">{project.title}</h3>
           <p class="ds-body-sm portfolio-muted">{work.role}</p>
         </header>
         <PortfolioPlayer copy={{ ...copy, play: work.play }} {...media[project.id]} presentation="creative" closeLabel={work.close}
@@ -110,7 +110,7 @@ const work = creativeWork(copy.locale);
       row-gap: var(--space-6);
     }
     .creative-work__item {
-      grid-template-columns: min(calc(var(--space-24) + var(--space-4)), 36%) minmax(0, 1fr);
+      grid-template-columns: min(var(--space-24), 30%) minmax(0, 1fr);
       grid-template-rows: auto auto auto 1fr;
       gap: var(--space-1) var(--space-4);
     }
@@ -128,7 +128,10 @@ const work = creativeWork(copy.locale);
     .creative-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .creative-work :global(.portfolio-player__visual picture) { inline-size: 100%; }
   }
+  /* Stage 14.3 (B7, H06): from bp-lg the poster sits small on the neutral field, so the three works stay quieter
+     than the Agent Ops and Learn covers above; titles one step below the case titles. */
   @media (--bp-lg) {
     .creative-work__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .creative-work :global(.portfolio-player__visual picture) { inline-size: min(60%, var(--space-48)); }
   }
 </style>

@@ -55,6 +55,6 @@ export const siteRu = {
     pause: 'Остановить ролик',
   },
   footer: {
-    copyright: 'Авторские права 2026',
+    copyright: `© 2026 ${NAME_RU}`,
   },
 } as const satisfies SiteCopy;

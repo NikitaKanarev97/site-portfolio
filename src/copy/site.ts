@@ -128,7 +128,7 @@ export const site = {
   footer: {
     /** Existing EN OG copy reads this fact; PageShell does not display it. */
     location: 'Armenia',
-    copyright: 'Copyright 2026',
+    copyright: `© 2026 ${NAME}`,
   },
 } as const satisfies SiteCopy;
 

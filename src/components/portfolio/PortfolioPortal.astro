@@ -5,6 +5,7 @@ import PortfolioContext from './PortfolioContext.astro';
 import PortfolioMedia from './PortfolioMedia.astro';
 import PortfolioPlayer from './PortfolioPlayer.astro';
 import PortfolioStockSchema from './PortfolioStockSchema.astro';
+import PortfolioCaseNext from './PortfolioCaseNext.astro';
 import IconArrow from '../IconArrow.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
@@ -162,15 +163,7 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
       <p class="portfolio-prose">{story.outcome.text}</p>
     </section>
 
-    <nav class="procurement__closing" aria-label={copy.more}>
-      <div>
-        <p class="portfolio-muted ds-body-sm">{story.next}</p>
-        <a class="portfolio-link portfolio-link--accent" href={agentCasePath[locale]}>
-          {agentCaseCopy[locale].title}<IconArrow direction="right" size="small" />
-        </a>
-      </div>
-      <a class="portfolio-link" href="#contact">{story.contact}</a>
-    </nav>
+    <PortfolioCaseNext {copy} href={agentCasePath[locale]} title={agentCaseCopy[locale].title} />
   </article>
 </PortfolioLayout>
 
@@ -198,7 +191,7 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
   .procurement__fix { display: flex; gap: var(--space-2); align-items: baseline; }
   .procurement__fix :global(svg) { flex: none; color: var(--text-link); transform: translateY(0.15em); }
   .procurement__commercial-evidence { margin-block-start: var(--space-2); }
-  .procurement__rework, .procurement__system, .procurement__closing {
+  .procurement__rework, .procurement__system {
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);
   }
@@ -219,13 +212,6 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
     padding: 0;
   }
   .procurement__wide-row { display: none; }
-  .procurement__closing {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--space-2) var(--portfolio-lane);
-  }
   @media (--bp-md) {
     .procurement__opening { gap: var(--space-6); }
   }

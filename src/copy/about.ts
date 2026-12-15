@@ -16,7 +16,8 @@ export const about = {
   },
   approach: { heading: 'Working with constraints' },
   contentsLabel: 'On this page',
-  chapterLabels: ['Constraints', 'Hiring', 'Design to code', 'AI in practice'],
+  // Stage 14.3 (B10): the chapter label matches its heading, «Work authorization».
+  chapterLabels: ['Constraints', 'Work authorization', 'Design to code', 'AI in practice'],
   profile: {
     headline: ['Research.', 'Design.', 'Build.'],
     cv: 'Download CV (PDF)',
@@ -34,7 +35,8 @@ export const about = {
     srcMobile: '/media/about/portrait-mobile.webp',
     alt: `${NAME} — head-and-shoulders portrait against a plain background`,
   },
-  contactLead: 'I’m interested in joining a product team.',
+  // Stage 14.3 (B10, AB07): the target role in the CV's words (cv/resume-data.json, availability).
+  contactLead: 'I’m interested in permanent Product Designer roles on product teams.',
   // Owner reconfirmed these facts on 2026-12-04; see ia/authorization-copy.md and cv/fact-sheet.md.
   authorization: {
     heading: 'Work authorization',

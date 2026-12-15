@@ -11,8 +11,8 @@ interface Props {
 }
 
 const { copyright, class: className } = Astro.props;
-// The /kit fixture also uses this component; normalize its historic symbol.
-const copyrightText = copyright.replace(/^©\s*/, Astro.url.pathname.startsWith('/ru') ? 'Авторские права ' : 'Copyright ');
+// Stage 14.3 (B10, N6): the line is shown as given — «© 2026 Nikita Kanarev» / «© 2026 Никита Канарев».
+const copyrightText = copyright;
 ---
 
 <footer class:list={['footer', className]}>

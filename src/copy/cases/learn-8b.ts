@@ -2,7 +2,10 @@ import type { Locale } from '../routes';
 
 // Stage 14.2 (B3): the business task first (owner, DIRECTION §14), who reads Learn and how its parts connect
 // (schema from the product's access rules), the end of the program (assessment result) and an outcome with limits.
-// The role line is unchanged (agreed 27.11); it becomes the shared role row in Stage 14.3.
+// Stage 14.3 (B6): the role line agreed 27.11 moves into the shared form (Role · Scope · Year · Team) with the same
+// meaning: product designer at DSSL, design solutions for the customer learning platform to the product manager's
+// requirements, the navigation, interface and working prototype around an installer's tasks in 2026.
+// No authorship chronology and no commercial period / rework wording (DIRECTION §11.2–11.3).
 export function learnCaseCopy(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
   return {
@@ -16,10 +19,18 @@ export function learnCaseCopy(locale: Locale) {
       'TRASSIR Learn is where DSSL trains and certifies its partners. Reference guides are part of that training: a guide that answers a question on site is also a program step.',
       'TRASSIR Learn — платформа, где DSSL обучает и сертифицирует партнёров. Справочник — часть этого обучения: инструкция, которая отвечает на вопрос на объекте, входит в программу как шаг.',
     ),
-    role: t(
-      'At DSSL I worked on the customer learning platform, proposing design solutions based on the product manager’s requirements. In 2026 I reworked the navigation, interface and working prototype around an installer’s tasks.',
-      'В DSSL я работал над платформой обучения клиентов и предлагал дизайн-решения с учётом требований менеджера продукта. В переработке 2026 года я выстроил навигацию, интерфейс и рабочий прототип вокруг задач монтажника.',
-    ),
+    facts: [
+      { term: t('Role', 'Роль'), value: t('Product Designer at DSSL', 'Продуктовый дизайнер в DSSL') },
+      {
+        term: t('Scope', 'Объём'),
+        value: t(
+          'Design solutions for the customer learning platform; navigation, interface and working prototype around an installer’s tasks',
+          'Дизайн-решения для платформы обучения клиентов; навигация, интерфейс и рабочий прототип вокруг задач монтажника',
+        ),
+      },
+      { term: t('Year', 'Год'), value: '2026' },
+      { term: t('Team', 'Команда'), value: t('Product manager, who set the requirements', 'Менеджер продукта, ставил требования') },
+    ],
     homeLabel: t('Home', 'Главная'),
     homeCaption: t(
       'Choose commissioning and open the ONVIF troubleshooting guide from the reference library.',
@@ -76,6 +87,7 @@ export function learnCaseCopy(locale: Locale) {
       'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. Инструкция по глубине архива, например, входит в программу пусконаладки как шаг 04.',
     ),
     readerLabel: t('Material Reader', 'Страница материала'),
+    readerCaption: t('The ONVIF guide with the software version and two diagnostic branches.', 'Инструкция по ONVIF с версией ПО и двумя вариантами диагностики.'),
     readerAlt: t(
       'ONVIF guide with the software version and two diagnostic branches. The case starts with a camera missing from the list.',
       'Инструкция по ONVIF с версией ПО и двумя вариантами диагностики. В примере камера отсутствует в списке.',
@@ -85,7 +97,8 @@ export function learnCaseCopy(locale: Locale) {
       'For a signed-in learner the player remembers the current step, and “Complete and continue” counts it once toward progress.',
       'У вошедшего учащегося плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз.',
     ),
-    programLabel: t('Program · in progress', 'Начатая программа'),
+    programLabel: t('Troubleshooting program', 'Программа разбора отказов'),
+    programCaption: t('Two of six units complete; the program continues from step 3.', 'Завершены две единицы из шести, программа продолжается с шага 3.'),
     programAlt: t(
       'Troubleshooting program with two of six units complete and Continue from step 3.',
       'Программа разбора отказов: завершено две единицы из шести, можно продолжить с шага 3.',
@@ -101,11 +114,13 @@ export function learnCaseCopy(locale: Locale) {
       'Гостевой экран программы «Проектирование» при ширине 390 px: 365 px вместо 451 px, и кнопка старта с условием входа помещаются на первом экране.',
     ),
     before: t('Before', 'До'),
+    beforeCaption: t('The sign-in note extends below the first screen.', 'Условие входа уходит за первый экран.'),
     beforeAlt: t(
       'Guest System Design overview before the update. The sign-in note extends below the first screen.',
       'Гостевой паспорт программы проектирования до правки. Условие входа уходит за первый экран.',
     ),
     after: t('After', 'После'),
+    afterCaption: t('Start and the sign-in note fit on the first screen.', 'Кнопка старта и условие входа помещаются на первом экране.'),
     afterAlt: t(
       'Guest System Design overview after the update. The start button and sign-in note fit on screen.',
       'Гостевой паспорт программы проектирования после правки. Кнопка старта и условие входа видны целиком.',
@@ -116,6 +131,7 @@ export function learnCaseCopy(locale: Locale) {
       'Зачёт открывается, когда пройдены все шаги. Результат сравнивает баллы с порогом и показывает условия, зафиксированные при старте. После сдачи выдаётся документ о прохождении с номером.',
     ),
     resultLabel: t('Assessment result', 'Результат зачёта'),
+    resultCaption: t('The System Design final assessment passed: 20 of 20 correct against a pass mark of 16.', 'Итоговый зачёт по проектированию сдан: 20 верных из 20 при пороге 16.'),
     resultAlt: t(
       'System Design final assessment passed: 20 of 20 correct against a pass mark of 16.',
       'Итоговый зачёт по проектированию сдан: 20 верных ответов из 20 при пороге 16.',
