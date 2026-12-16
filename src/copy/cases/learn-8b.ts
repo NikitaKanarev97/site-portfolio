@@ -5,7 +5,8 @@ import type { Locale } from '../routes';
 // Stage 14.3 (B6): the role line agreed 27.11 moves into the shared form (Role · Scope · Year · Team) with the same
 // meaning: product designer at DSSL, design solutions for the customer learning platform to the product manager's
 // requirements, the navigation, interface and working prototype around an installer's tasks in 2026.
-// No authorship chronology and no commercial period / rework wording (DIRECTION §11.2–11.3).
+// No authorship chronology (DIRECTION §11.3). Stage 14.6 (LEARN-01): the line separates the DSSL work from the 2026
+// rework, as Home and the CV do (§11.2: commercial work and the 2026 rework are not mixed).
 export function learnCaseCopy(locale: Locale) {
   const t = (en: string, ru: string) => locale === 'ru' ? ru : en;
   return {
@@ -23,12 +24,12 @@ export function learnCaseCopy(locale: Locale) {
       {
         term: t('Scope', 'Объём'),
         value: t(
-          'Design solutions for the customer learning platform; navigation, interface and working prototype around an installer’s tasks',
-          'Дизайн-решения для платформы обучения клиентов; навигация, интерфейс и рабочий прототип вокруг задач монтажника',
+          'At DSSL: design solutions for the learning platform. 2026 rework: navigation, interface and a working prototype',
+          'В DSSL: дизайн-решения для платформы обучения. Переработка 2026: навигация, интерфейс и рабочий прототип',
         ),
       },
-      { term: t('Year', 'Год'), value: '2026' },
-      { term: t('Team', 'Команда'), value: t('Product manager, who set the requirements', 'Менеджер продукта, ставил требования') },
+      { term: t('Year', 'Год'), value: t('2026 rework', 'Переработка 2026') },
+      { term: t('Team', 'Команда'), value: t('At DSSL: the product manager set the requirements', 'В DSSL: требования ставил менеджер продукта') },
     ],
     homeLabel: t('Home', 'Главная'),
     homeCaption: t(
@@ -93,8 +94,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     programTitle: t('Pick up at the next step', 'Продолжить со следующего шага'),
     programBody: t(
-      'For a signed-in learner the player remembers the current step, and “Complete and continue” counts it once toward progress.',
-      'У вошедшего учащегося плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз.',
+      'The Troubleshooting program shows how progress works. For a signed-in learner the player remembers the current step, and “Complete and continue” counts it once toward progress.',
+      'Как работает прогресс, видно на программе разбора отказов. У вошедшего учащегося плеер запоминает текущий шаг, а «Завершить и далее» засчитывает его один раз.',
     ),
     programLabel: t('Troubleshooting program', 'Программа разбора отказов'),
     programCaption: t('Two of six units complete; the program continues from step 3.', 'Завершены две единицы из шести, программа продолжается с шага 3.'),
@@ -126,8 +127,8 @@ export function learnCaseCopy(locale: Locale) {
     ),
     resultTitle: t('Finish with an assessment', 'Закончить зачётом'),
     resultBody: t(
-      'The assessment opens once every step is complete. The result shows the score against the pass mark and the rules fixed at the start. A pass issues a numbered completion document.',
-      'Зачёт открывается, когда пройдены все шаги. Результат сравнивает баллы с порогом и показывает условия, зафиксированные при старте. После сдачи выдаётся документ о прохождении с номером.',
+      'Every program ends with an assessment; the example is System Design. It opens once every step is complete. The result shows the score against the pass mark and the rules fixed at the start. A pass issues a numbered completion document.',
+      'Каждая программа заканчивается зачётом, пример — программа «Проектирование». Зачёт открывается, когда пройдены все шаги. Результат сравнивает баллы с порогом и показывает условия, зафиксированные при старте. После сдачи выдаётся документ о прохождении с номером.',
     ),
     resultLabel: t('Assessment result', 'Результат зачёта'),
     resultCaption: t('The System Design final assessment passed: 17 of 20 correct against a pass mark of 16.', 'Итоговый зачёт по проектированию сдан: 17 верных из 20 при пороге 16.'),

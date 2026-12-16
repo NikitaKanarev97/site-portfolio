@@ -6,8 +6,8 @@ export function partnerPortalFlagship(locale: Locale) {
   return {
     summary: [
       t(
-        'Dealers order DSSL security equipment through its partner portal: find a product, check stock, order. In 2024 the catalog scrolled sideways and the home page was hard to navigate. The department director commissioned the redesign through my manager.',
-        'Дилеры закупают оборудование DSSL через партнёрский кабинет: найти товар, проверить остатки, заказать. В 2024 году каталог прокручивался по горизонтали, а на главной было трудно ориентироваться. Редизайн поручил директор отдела через моего менеджера.',
+        'Dealers order DSSL security equipment through its partner portal: find a product, check stock, order. In 2024 the catalog scrolled sideways and the home page was hard to navigate. The department director commissioned the redesign.',
+        'Дилеры закупают оборудование DSSL через партнёрский кабинет: найти товар, проверить остатки, заказать. В 2024 году каталог прокручивался по горизонтали, а на главной было трудно ориентироваться. Редизайн поручил директор отдела.',
       ),
       t(
         'I designed most of the dealer portal, drawing on buyer conversations, user testing, surveys, feedback forms, competitor analysis and input from colleagues. After launch, feedback pointed to easier product selection and ordering.',
@@ -18,10 +18,20 @@ export function partnerPortalFlagship(locale: Locale) {
     facts: [
       { term: t('Role', 'Роль'), value: t('Product Designer at DSSL', 'Продуктовый дизайнер в DSSL') },
       { term: t('Scope', 'Объём'), value: t('Most of the dealer portal; 2026 rework', 'Бо́льшая часть дилерского кабинета; переработка 2026') },
-      { term: t('Year', 'Год'), value: t('2024–2025, shipped · rework 2026', '2024–2025, в проде · переработка 2026') },
+      { term: t('Year', 'Год'), value: t('2024–2025, shipped · rework 2026', '2024–2025, выпущен · переработка 2026') },
       { term: t('Team', 'Команда'), value: t('Manager and developers, mainly frontend', 'Менеджер и разработчики, в основном фронтенд') },
     ],
     source: t('2026 rework · synthetic data', 'Переработка 2026 · синтетические данные'),
+    // Stage 14.6 (PP-03, MOBILE-04): the three periods and the outcome, one jump each, so the shipped product is a click away.
+    contents: {
+      label: t('Case sections', 'Разделы кейса'),
+      items: [
+        { href: '#before', text: t('1 · The portal before me', '1 · Кабинет до меня') },
+        { href: '#process', text: t('2 · Commercial redesign', '2 · Коммерческий редизайн') },
+        { href: '#rework', text: t('3 · 2026 rework', '3 · Переработка 2026') },
+        { href: '#outcome', text: t('Outcome and limits', 'Итог и ограничения') },
+      ],
+    },
     stages: [
       {
         id: 'before',
@@ -59,7 +69,7 @@ export function partnerPortalFlagship(locale: Locale) {
       },
       {
         id: 'process',
-        step: t('2 · Commercial redesign · in production since 2025', '2 · Коммерческий редизайн · в проде с 2025'),
+        step: t('2 · Commercial redesign · in production since 2025', '2 · Коммерческий редизайн · работает с 2025 года'),
         title: t('How I redesigned it', 'Как я делал редизайн'),
         text: t(
           'I reviewed wireframes with my manager and frontend developers, and we shipped the agreed flow for unavailable items, where buyers confirmed any replacement. Existing functionality had to stay in place, and any changes required agreement. Order tracking gained named steps. Comparing technical specs still meant opening individual product pages.',
@@ -78,8 +88,8 @@ export function partnerPortalFlagship(locale: Locale) {
           {
             term: t('Five ways to show stock', 'Пять способов показать остатки'),
             value: t(
-              'The old table had a column for each of five warehouses. I compared five layouts, from a column per warehouse to a single column with details on demand. The shipped version used one Available column for quick stock checks and a separate setting for warehouse detail. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
-              'В старой таблице у каждого из пяти складов была своя колонка. Я сравнил пять вариантов: от колонки на каждый склад до одной колонки с деталями по запросу. В проде для быстрой проверки остатков служила одна колонка «Доступно», а для детализации — отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
+              'The old table had a column for each of five warehouses. That made large tables hard to scan, yet buyers still needed to check specific warehouses. I compared five layouts, from a column per warehouse to a single column with details on demand. The shipped version used one Available column for quick checks in the catalog and a separate setting for warehouse detail. In 2026 I put the warehouse back into the row: “24 pcs · Central DC”.',
+              'В старой таблице у каждого из пяти складов была своя колонка. Большие таблицы с ними было трудно просматривать, но закупщикам всё равно нужно было проверять конкретные склады. Я сравнил пять вариантов: от колонки на каждый склад до одной колонки с деталями по запросу. В проде для быстрой проверки в каталоге служила одна колонка «Доступно», а для детализации — отдельная настройка складов. В 2026 году я вернул склад в строку: «24 шт. · РЦ Москва».',
             ),
           },
         ],
@@ -93,21 +103,21 @@ export function partnerPortalFlagship(locale: Locale) {
     // B1: three masked production frames, captured 18.11.2026; owner permission 15.12.2026 (DIRECTION §14).
     shipped: {
       catalog: {
-        label: t('Catalog, in production since 2025', 'Каталог, в проде с 2025'),
+        label: t('Catalog, in production since 2025', 'Каталог, работает с 2025 года'),
         caption: t('Captured in November 2026. The user name is masked.',
           'Снято в ноябре 2026 года. Имя пользователя скрыто.'),
         alt: t('Production catalog of video recorders: each row has a Request button, photo, name, code and type, status tags, prices shown as dashes and “On request” in the Available column.',
           'Каталог видеорегистраторов в проде: в каждой строке кнопка «Запрос», фото, название, код и тип, теги статуса, прочерки вместо цен и «Под запрос» в колонке «Доступно».'),
       },
       product: {
-        label: t('Product window, in production since 2025', 'Окно товара, в проде с 2025'),
+        label: t('Product window, in production since 2025', 'Окно товара, работает с 2025 года'),
         caption: t('Same tags and Request action as the row, plus full specs. Retail price masked.',
           'Те же теги и «Запрос», что в строке, и все характеристики. Розничная цена скрыта.'),
         alt: t('Product window for a TRASSIR video recorder with status tags, a Request button, a description and a two-column list of specifications.',
           'Окно видеорегистратора TRASSIR: теги статуса, кнопка «Запрос», описание и характеристики в две колонки.'),
       },
       cart: {
-        label: t('Cart, in production since 2025', 'Корзина, в проде с 2025'),
+        label: t('Cart, in production since 2025', 'Корзина, работает с 2025 года'),
         caption: t('Prices and the buyer are masked.',
           'Цены и покупатель скрыты.'),
         alt: t('Production cart with one camera, a summary panel with a Proceed to checkout button and a list of recommended products. Prices are blurred.',
@@ -207,8 +217,8 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'On narrow screens, stock moves below the specifications and quantity stays beside Add to cart. A reusable availability component keeps stock status separate from changes to price or delivery terms. I set the scope for the rework’s design system and its catalog pilot.',
-        'На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину». Наличие показывает отдельный компонент: статус остатка не смешивается с изменениями цены и срока поставки. Объём работ по дизайн-системе переработки и пилотному каталогу определял я.',
+        'On narrow screens, stock moves below the specifications and quantity stays beside Add to cart. A reusable availability component keeps stock status separate from changes to price or delivery terms. The catalog was the pilot for the rework’s design system.',
+        'На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину». Наличие показывает отдельный компонент: статус остатка не смешивается с изменениями цены и срока поставки. Каталог стал пилотом дизайн-системы переработки.',
       ),
       wide: t('Desktop row, 2026 rework', 'Строка на десктопе, переработка 2026'),
       narrow: t('Mobile row, 2026 rework', 'Строка на телефоне, переработка 2026'),

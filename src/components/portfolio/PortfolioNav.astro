@@ -113,7 +113,10 @@ const home = copy.prefix + '/';
   }
 
   @media (--below-bp-md) {
-    .portfolio-nav nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-2); }
+    /* Stage 14.6 (MOBILE-01): at 360 px the RU row fitted with 2 px to spare and wrapped under a classic scrollbar.
+       4 px gaps keep one row in both cases; every target stays 44 px. */
+    .portfolio-nav { gap: var(--space-1); }
+    .portfolio-nav nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-1); }
     .portfolio-nav nav > a { justify-content: center; min-inline-size: var(--portfolio-touch); padding-inline: 0; }
     .portfolio-nav nav .portfolio-nav__languages a { min-inline-size: var(--space-8); padding-inline: 0; }
   }

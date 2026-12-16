@@ -13,7 +13,7 @@ export function portfolioCopy(locale: Locale) {
   return {
     locale, prefix, site: shared, meta: original.meta, author: original.hero.name,
     headline: original.hero.headline.join(' '),
-    lead: t('I design B2B workflows for procurement, operations and technical learning, then turn them into interactive prototypes.', 'Проектирую B2B-интерфейсы для закупок, операционных задач и технического обучения и довожу их до рабочих прототипов.'),
+    lead: t('I design B2B products for procurement, operations and technical learning, and test complex flows in working prototypes.', 'Проектирую B2B-продукты для закупок, операционной работы и технического обучения и проверяю сложные сценарии в рабочих прототипах.'),
     about: t('About me', 'Обо мне'),
     cv: original.hero.cv,
     emailLabel: t('Email', 'Почта'),
@@ -43,9 +43,9 @@ export function portfolioCopy(locale: Locale) {
       catalog: t('Catalog', 'Каталог'),
       catalogAlt: t('Equipment catalog with model, technical specifications, stock and quantity controls.', 'Каталог оборудования с моделями, характеристиками, остатками и выбором количества.'),
       source: t('2026 rework · synthetic data', 'Переработка 2026 года · синтетические данные'),
-      localeUnavailable: t('The Catalog still is unavailable in this review.', 'Русский кадр каталога этой версии недоступен для ревью.'),
+      localeUnavailable: t('The catalog frame is unavailable in this review.', 'Русский кадр каталога этой версии недоступен для ревью.'),
       detail: t('Resolution Center', 'Разбор спецификации'),
-      detailUnavailable: t('The comparison still is unavailable in this review.', 'Русский кадр сравнения этой версии недоступен для ревью.'),
+      detailUnavailable: t('The comparison frame is unavailable in this review.', 'Русский кадр сравнения этой версии недоступен для ревью.'),
       video: t('Specification resolution', 'Замена в спецификации'),
     },
     learn: {

@@ -7,6 +7,7 @@ import PortfolioPlayer from './PortfolioPlayer.astro';
 import PortfolioStockSchema from './PortfolioStockSchema.astro';
 import PortfolioCaseNext from './PortfolioCaseNext.astro';
 import IconArrow from '../IconArrow.astro';
+import TextLink from '../TextLink.astro';
 import { agentCaseCopy, agentCasePath } from '../../copy/agent-ops-case';
 import { portfolioCopy } from '../../copy/portfolio';
 import { partnerPortalFlagship } from '../../copy/partner-portal-flagship';
@@ -45,6 +46,9 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
         {story.summary.map((paragraph) => <p class="portfolio-prose portfolio-muted">{paragraph}</p>)}
       </div>
       <PortfolioContext items={story.facts} compact role />
+      <nav class="procurement__contents" aria-label={story.contents.label}>
+        {story.contents.items.map(item => <TextLink href={item.href} type="arrow" direction="down" class="ds-body-sm">{item.text}</TextLink>)}
+      </nav>
       <PortfolioMedia {copy} asset={s10(`pp-cover-${locale}-desktop`)} narrow={s10(`pp-cover-${locale}-mobile`)}
         alt={p.catalogAlt} sourceLabel={story.source} unavailable={p.localeUnavailable} eager />
     </section>
@@ -171,6 +175,9 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
   .procurement > * + * { margin-block-start: var(--portfolio-section); }
   .procurement__opening, .procurement__chapter { display: grid; gap: var(--space-6); }
   .procurement__opening { gap: var(--space-4); }
+  /* Stage 14.6 (PP-03): the About chapter index, reused for the case periods. */
+  .procurement__contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--portfolio-lane); border-block-end: var(--border-width) solid var(--border-default); }
+  .procurement__contents :global(.ds-link) { display: flex; align-items: center; min-block-size: var(--space-12); }
   .procurement__history-evidence { display: grid; gap: var(--portfolio-rhythm); }
   .procurement__history { display: grid; gap: var(--portfolio-rhythm); }
   .procurement__stage {
@@ -216,6 +223,7 @@ const narrowColumn = narrowRow ? `--narrow-column:${Math.round(narrowRow.width /
     .procurement__opening { gap: var(--space-6); }
   }
   @media (--bp-lg) {
+    .procurement__contents { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .procurement__chapter-copy { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--portfolio-lane); align-items: baseline; }
     .procurement__chapter-copy > * + * { margin-block-start: 0; }
     .procurement__why { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -4,6 +4,6 @@
  * home.ts тянет cases/index.ts, и обратный импорт из portfolio.ts дал бы цикл.
  */
 export const PORTAL_INTRO = {
-  en: 'A dealer portal for buyers comparing equipment, checking stock and preparing orders.',
-  ru: 'Кабинет дилера для сравнения оборудования, проверки остатков и подготовки заказов.',
+  en: 'My redesign of the dealer portal where buyers compare equipment, check stock and prepare orders. In production since 2025.',
+  ru: 'Мой редизайн кабинета дилера, в котором закупщики сравнивают оборудование, проверяют остатки и готовят заказы. Работает с 2025 года.',
 } as const;
