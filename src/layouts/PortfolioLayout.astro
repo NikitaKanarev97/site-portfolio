@@ -18,6 +18,8 @@ interface Props {
 }
 
 const { copy, title, description, ogCard, contactLead, specimen = false, localePaths } = Astro.props;
+// Stage 15: About does not link to itself from its own contact block.
+const onAbout = /\/about\/?$/.test(Astro.url.pathname);
 ---
 <BaseLayout
   {title}
@@ -43,7 +45,7 @@ const { copy, title, description, ogCard, contactLead, specimen = false, localeP
         {copy.site.contact.links.map(link => (
           <li><a class="portfolio-link" href={link.href}>{link.label}<IconArrow size="small" direction={link.external ? 'up-right' : 'right'} /></a></li>
         ))}
-        <li><a class="portfolio-link" href={copy.prefix + '/about/'}>{copy.about}</a></li>
+        {!onAbout && <li><a class="portfolio-link" href={copy.prefix + '/about/'}>{copy.about}</a></li>}
       </ul>
     </section>
     <Footer class="portfolio-footer" copyright={copy.site.footer.copyright} />

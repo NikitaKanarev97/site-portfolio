@@ -101,24 +101,25 @@ export function partnerPortalFlagship(locale: Locale) {
       'Спроектировал осенью 2024-го, в проде с 2025-го, работает без изменений.',
     ),
     // B1: three masked production frames, captured 18.11.2026; owner permission 15.12.2026 (DIRECTION §14).
+    // Stage 15 (PP-02): the EN captions say what the Russian interface shows, in the words of the alt texts.
     shipped: {
       catalog: {
         label: t('Catalog, in production since 2025', 'Каталог, работает с 2025 года'),
-        caption: t('Captured in November 2026. The user name is masked.',
+        caption: t('This category is request-only: every row has a Request button, Project and Made-to-order tags, dashes instead of prices and “On request” under Available. Captured in November 2026; the user name is masked.',
           'Снято в ноябре 2026 года. Имя пользователя скрыто.'),
         alt: t('Production catalog of video recorders: each row has a Request button, photo, name, code and type, status tags, prices shown as dashes and “On request” in the Available column.',
           'Каталог видеорегистраторов в проде: в каждой строке кнопка «Запрос», фото, название, код и тип, теги статуса, прочерки вместо цен и «Под запрос» в колонке «Доступно».'),
       },
       product: {
-        label: t('Product window, in production since 2025', 'Окно товара, работает с 2025 года'),
-        caption: t('Same tags and Request action as the row, plus full specs. Retail price masked.',
+        label: t('Product quick view, in production since 2025', 'Окно товара, работает с 2025 года'),
+        caption: t('The same tags and Request button as the catalog row, plus the description and full specs. Retail price masked.',
           'Те же теги и «Запрос», что в строке, и все характеристики. Розничная цена скрыта.'),
-        alt: t('Product window for a TRASSIR video recorder with status tags, a Request button, a description and a two-column list of specifications.',
+        alt: t('Product quick view for a TRASSIR video recorder with status tags, a Request button, a description and a two-column list of specifications.',
           'Окно видеорегистратора TRASSIR: теги статуса, кнопка «Запрос», описание и характеристики в две колонки.'),
       },
       cart: {
         label: t('Cart, in production since 2025', 'Корзина, работает с 2025 года'),
-        caption: t('Prices and the buyer are masked.',
+        caption: t('One camera with a quantity stepper, the order summary with Proceed to checkout, and recommended products. Prices and the buyer are masked.',
           'Цены и покупатель скрыты.'),
         alt: t('Production cart with one camera, a summary panel with a Proceed to checkout button and a list of recommended products. Prices are blurred.',
           'Корзина в проде: одна камера, сводка с кнопкой «Перейти к оформлению» и список рекомендованных товаров. Цены размыты.'),

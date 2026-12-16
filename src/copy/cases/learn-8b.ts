@@ -83,8 +83,8 @@ export function learnCaseCopy(locale: Locale) {
     },
     readerTitle: t('One guide for the site and the program', 'Один материал для объекта и программы'),
     readerBody: t(
-      'When TRASSIR can’t discover an ONVIF camera, the guide puts the network check first and shows which software version it applies to. The archive retention guide, for example, is also step 04 of the commissioning program.',
-      'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. Инструкция по глубине архива, например, входит в программу пусконаладки как шаг 04.',
+      'When TRASSIR can’t discover an ONVIF camera, the guide puts the network check first and shows which software version it applies to. The same guide is step 3 of the commissioning program and step 2 of the Troubleshooting program.',
+      'Если TRASSIR не обнаруживает камеру по ONVIF, инструкция предлагает сначала проверить сеть и указывает, к какой версии ПО относится проверка. Эта же инструкция — шаг 3 программы пусконаладки и шаг 2 программы разбора отказов.',
     ),
     readerLabel: t('Material Reader', 'Страница материала'),
     readerCaption: t('The ONVIF guide with the software version and two diagnostic branches.', 'Инструкция по ONVIF с версией ПО и двумя вариантами диагностики.'),

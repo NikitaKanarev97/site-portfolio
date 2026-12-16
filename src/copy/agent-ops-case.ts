@@ -16,7 +16,7 @@ export const agentCaseCopy = {
     homeIntro: 'A console where support teams check an AI agent’s promises against the source and approve refunds before money moves.',
     homeHook: 'Can the source back up the agent’s refund promise?',
     homeMeta: 'Product design · 2026 · synthetic data',
-    lead: 'Agent Ops Console is where support teams supervise an AI agent that talks to customers. When the agent promises a customer money, the promise becomes the company’s financial risk. In 2026 I designed two of its jobs: a reviewer checks what the agent promised against the source, and a shift lead approves a refund before any money moves. A wrong verdict can be undone and a refund cannot, so the two jobs guard against mistakes differently.',
+    lead: 'Support teams use Agent Ops Console to supervise an AI agent that talks to customers. When the agent promises a customer money, the company carries the risk. I designed two of its jobs: a reviewer checks the promise against its source, and a shift lead approves a refund before any money moves. A wrong verdict can be undone and a refund cannot, so each job guards against mistakes differently.',
     data: 'All examples use synthetic data.',
     queueTitle: 'Start with the commitment',
     queueBody: 'Each row carries the finding, the agent’s exact words, the amount at stake and the review status. The reviewer sees which promise is in question before opening the run.',
@@ -53,7 +53,7 @@ export const agentCaseCopy = {
     homeIntro: 'Консоль, в которой команда поддержки сверяет обещания ИИ-агента с источником и одобряет возвраты до того, как деньги уйдут.',
     homeHook: 'Подтверждает ли источник обещание вернуть деньги?',
     homeMeta: 'Продуктовый дизайн · 2026 · синтетические данные',
-    lead: 'Agent Ops Console — место, где команда поддержки следит за ИИ-агентом, который общается с клиентами. Если агент обещает клиенту деньги, это обещание становится финансовым риском компании. В 2026 году я спроектировал две его задачи: проверяющий сверяет обещание агента с источником, а руководитель смены одобряет возврат до того, как деньги уйдут. Ошибочный вердикт можно отменить, а возврат — нет, поэтому две задачи по-разному страхуют от ошибки.',
+    lead: 'В Agent Ops Console команда поддержки следит за ИИ-агентом, который общается с клиентами. Если агент обещает клиенту деньги, риск несёт компания. Я спроектировал две его задачи: проверяющий сверяет обещание с источником, а руководитель смены одобряет возврат до того, как деньги уйдут. Ошибочный вердикт можно отменить, а возврат — нет, поэтому каждая задача по-своему страхует от ошибки.',
     data: 'Во всех примерах синтетические данные.',
     queueTitle: 'Начать с обещания',
     queueBody: 'В строке — наблюдение, точные слова агента, сумма под риском и статус проверки. Проверяющий видит, какое обещание под вопросом, ещё до открытия запуска.',
@@ -88,15 +88,16 @@ export const agentCaseCopy = {
 
 // Stage 14.3 (B6): the role line in the form every case shares (Role · Scope · Year · Team). Facts only from this
 // page and DIRECTION: 2026 and the two jobs. No origin. Team is left out: no confirmed fact.
+// Stage 15 (AO-02): Scope names the designed screens (DIRECTION §13) instead of repeating the lead.
 export const agentCaseFacts = {
   en: [
     { term: 'Role', value: 'Product Designer' },
-    { term: 'Scope', value: 'Two jobs: checking the agent’s promises against the source and approving refunds' },
+    { term: 'Scope', value: 'Review queue, run detail and verdict with Undo; refund approvals with a final check' },
     { term: 'Year', value: '2026' },
   ],
   ru: [
     { term: 'Роль', value: 'Продуктовый дизайнер' },
-    { term: 'Объём', value: 'Две задачи: проверка обещаний агента по источнику и одобрение возвратов' },
+    { term: 'Объём', value: 'Очередь проверок, карточка запуска и вердикт с отменой; одобрение возвратов с финальной проверкой' },
     { term: 'Год', value: '2026' },
   ],
 } satisfies Record<Locale, { term: string; value: string }[]>;

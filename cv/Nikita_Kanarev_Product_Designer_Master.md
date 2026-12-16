@@ -28,15 +28,15 @@ Remote
 
 Ongoing freelance work includes paid client projects.
 
-- I also develop my own projects and portfolio and study web development and AI tools.
+- Designed and built Webflow sites for clients, including Common and Scrib3 from the portfolio.
 
-### Independent projects and Webflow - Independent practice
+### Independent projects - Independent practice
 
 Remote
 
 Product design, design systems and interactive prototypes for my own projects.
 
-- Designed and built four Webflow sites. The portfolio features Synk, Common and Scrib3.
+- Built working React and TypeScript prototypes of the Partner Portal and TRASSIR Learn reworks with AI tools and tested the flows in the browser.
 
 ## Selected Work
 

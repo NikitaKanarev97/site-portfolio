@@ -1,6 +1,14 @@
 # CV Change Log
 
-Updated: 2026-08-31
+Updated: 2026-12-16
+
+## 2026-12-16 — Stage 15: the freelance row and the Webflow attribution
+
+Source: post-release review of 16.12.2026 (CV-02, CV-03) and DIRECTION §14 (Common and Scrib3 are client orders, owner 15.12.2026).
+
+- **Freelance row.** The bullet `I also develop my own projects and portfolio and study web development and AI tools` read as study rather than work. It is replaced by the client work the record confirms: Webflow sites for clients, including Common and Scrib3.
+- **Independent row.** `Independent projects and Webflow` listed the Webflow sites under "my own projects", which contradicted §14. The row is now `Independent projects`; its bullet names the self-directed Partner Portal and TRASSIR Learn reworks, built as React and TypeScript prototypes with AI tools. Synk and the count of four sites are no longer named: their origin is not on record.
+- **Not changed.** No dates were added to either row: the start of continuous client work is not established (fact sheet, freelance section). Both PDFs stay one page.
 
 ## 2026-08-31 — positioning line: work is carried through to a working build
 
