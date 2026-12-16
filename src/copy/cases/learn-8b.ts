@@ -14,7 +14,6 @@ export function learnCaseCopy(locale: Locale) {
       'Product design for the platform where DSSL trains and certifies its partners: reference guides for the site, programs, an assessment and a completion document.',
       'Продуктовый дизайн платформы, где DSSL обучает и сертифицирует партнёров: справочник для объекта, программы, зачёт и документ о прохождении.',
     ),
-    question: t('Why isn’t the camera showing up?', 'Почему камера не появляется в списке?'),
     task: t(
       'TRASSIR Learn is where DSSL trains and certifies its partners. Reference guides are part of that training: a guide that answers a question on site is also a program step.',
       'TRASSIR Learn — платформа, где DSSL обучает и сертифицирует партнёров. Справочник — часть этого обучения: инструкция, которая отвечает на вопрос на объекте, входит в программу как шаг.',
@@ -56,7 +55,7 @@ export function learnCaseCopy(locale: Locale) {
         'Redrawn for this page from the access rules in Learn.',
         'Перерисована для этой страницы по правилам доступа Learn.',
       ),
-      levels: [t('Guest', 'Гость'), t('Signed in', 'Вошедший'), t('Verified partner', 'Подтверждённый партнёр')],
+      levels: [t('Guest', 'Гость'), t('Signed in', 'После входа'), t('Verified partner', 'Подтверждённый партнёр')],
       unavailable: t('Not available', 'Недоступно'),
       parts: [
         {
@@ -131,10 +130,10 @@ export function learnCaseCopy(locale: Locale) {
       'Зачёт открывается, когда пройдены все шаги. Результат сравнивает баллы с порогом и показывает условия, зафиксированные при старте. После сдачи выдаётся документ о прохождении с номером.',
     ),
     resultLabel: t('Assessment result', 'Результат зачёта'),
-    resultCaption: t('The System Design final assessment passed: 20 of 20 correct against a pass mark of 16.', 'Итоговый зачёт по проектированию сдан: 20 верных из 20 при пороге 16.'),
+    resultCaption: t('The System Design final assessment passed: 17 of 20 correct against a pass mark of 16.', 'Итоговый зачёт по проектированию сдан: 17 верных из 20 при пороге 16.'),
     resultAlt: t(
-      'System Design final assessment passed: 20 of 20 correct against a pass mark of 16.',
-      'Итоговый зачёт по проектированию сдан: 20 верных ответов из 20 при пороге 16.',
+      'System Design final assessment passed: 17 of 20 correct against a pass mark of 16.',
+      'Итоговый зачёт по проектированию сдан: 17 верных ответов из 20 при пороге 16.',
     ),
     outcomeTitle: t('Outcome and limits', 'Итог и ограничения'),
     outcome: t(

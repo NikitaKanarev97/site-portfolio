@@ -1,28 +1,21 @@
 ---
 import IconArrow from '../IconArrow.astro';
 import type { PortfolioCopy } from '../../copy/portfolio';
-// Stage 14.3 (B6, V12): one ending for every case — "Next case" and the next title on the left, Contact on the
-// right. The order is a circle: Partner Portal → Agent Ops → Learn → Partner Portal.
+// Stage 14.3 (B6, V12): one ending for every case — "Next case" and the next title. The order is a circle:
+// Partner Portal → Agent Ops → Learn → Partner Portal. Stage 14.5 (P2-7): no Contact link here — the contact
+// block follows directly below, so the link only repeated it.
 interface Props { copy: PortfolioCopy; href: string; title: string }
 const { copy, href, title } = Astro.props;
 ---
 <nav class="case-next" aria-label={copy.more}>
-  <div>
-    <p class="portfolio-muted ds-body-sm">{copy.nextCase}</p>
-    <a class="portfolio-link portfolio-link--accent" href={href}>
-      {title}<IconArrow direction="right" size="small" />
-    </a>
-  </div>
-  <a class="portfolio-link" href="#contact">{copy.contactShort}</a>
+  <p class="portfolio-muted ds-body-sm">{copy.nextCase}</p>
+  <a class="portfolio-link portfolio-link--accent" href={href}>
+    {title}<IconArrow direction="right" size="small" />
+  </a>
 </nav>
 
 <style>
   .case-next {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--space-2) var(--portfolio-lane);
     margin-block-start: var(--portfolio-section);
     border-block-start: var(--border-width) solid var(--border-default);
     padding-block-start: var(--space-4);

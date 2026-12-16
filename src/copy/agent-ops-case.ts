@@ -44,8 +44,8 @@ export const agentCaseCopy = {
     approvalsWhy: 'This is the opposite of a verdict: a refund cannot be taken back. So instead of Undo, approving opens a final check that repeats the account impact and the customer message before anything changes.',
     approvalsFrame: { label: 'Action approvals', caption: 'The selected $1,450 refund with the agent’s rationale, the rule, the confirmed evidence, the account impact and the customer message.', alt: 'Shift queue with two overdue and seven waiting requests. The selected $1,450 refund for Brightpath Media shows the agent rationale, Refund cap v5, two confirmed pieces of evidence, the proposed account impact and customer message, and the shift lead’s decision.' },
     finalFrame: { label: 'Final check', caption: 'The $1,450 refund to the card ending 4921 and the customer message, before the refund is confirmed.', alt: 'Final check dialog: $1,450 refund to the card ending 4921 and the customer message, with Back and Confirm $1,450 refund.' },
-    outcomeTitle: 'How the review ends',
-    outcome: 'When the Undo window closes, the console records the verdict and its rationale, and the run is marked as reviewed in the queue. An approved refund is applied only after the final check is confirmed.',
+    outcomeTitle: 'Outcome and limits',
+    outcome: 'When the Undo window closes, the console records the verdict and its rationale, and the run is marked as reviewed in the queue. An approved refund is applied only after the final check is confirmed. I tested both flows in a browser with synthetic data, in English and Russian. There are no usage metrics or business results for this work.',
   },
   ru: {
     title: 'Agent Ops Console',
@@ -81,8 +81,8 @@ export const agentCaseCopy = {
     approvalsWhy: 'Это противоположный случай: возврат денег не отменить. Поэтому вместо отмены одобрение открывает финальную проверку, которая ещё раз показывает изменение по счёту и письмо клиенту до того, как что-то изменится.',
     approvalsFrame: { label: 'Одобрение действий', caption: 'Выбран возврат 1 450 USD: обоснование агента, правило, подтверждённые доказательства, изменения по счёту и письмо клиенту.', alt: 'Очередь смены: два просроченных и семь ожидающих запросов. У выбранного возврата 1 450 USD для Brightpath Media видны обоснование агента, правило Refund cap v5, два подтверждённых доказательства, предлагаемые изменения по счёту, письмо клиенту и решение руководителя смены.' },
     finalFrame: { label: 'Финальная проверка', caption: 'Возврат 1 450 USD на карту с окончанием 4921 и письмо клиенту до подтверждения возврата.', alt: 'Диалог финальной проверки: возврат 1 450 USD на карту с окончанием 4921 и письмо клиенту, кнопки «Назад» и подтверждения возврата.' },
-    outcomeTitle: 'Чем заканчивается проверка',
-    outcome: 'Когда время на отмену истекает, консоль записывает вердикт и обоснование, а запуск в очереди отмечается как проверенный. Одобренный возврат применяется только после подтверждения финальной проверки.',
+    outcomeTitle: 'Итог и ограничения',
+    outcome: 'Когда время на отмену истекает, консоль записывает вердикт и обоснование, а запуск в очереди отмечается как проверенный. Одобренный возврат применяется только после подтверждения финальной проверки. Оба сценария я проверил в браузере на синтетических данных, на английском и русском. Метрик использования и бизнес-результатов по этой работе нет.',
   },
 } satisfies Record<Locale, Record<string, string | { label: string; caption: string; alt: string }>>;
 

@@ -47,7 +47,9 @@ const [flagship, ...more] = cases;
 // the agent's words and the money at stake). Learn: the ONVIF guide (breadcrumbs, title, version, actions).
 const crops = {
   agent: { width: 1440, x: 186, y: 92, w: 728 },
-  learn: { width: 1440, x: 140, y: 10, w: 770 },
+  // Stage 14.5 (P1-1): 810 wide so the 7:3 window ends below the Download / Print row (RU ends at 352 px) instead of
+  // halving it; the right edge stays clear of the contents column divider at 952 px.
+  learn: { width: 1440, x: 140, y: 12, w: 810 },
 } as const;
 const cropStyle = (id: string) => {
   const c = crops[id as keyof typeof crops];

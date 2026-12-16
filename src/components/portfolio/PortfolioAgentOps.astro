@@ -19,8 +19,9 @@ const c = agentCaseCopy[locale];
 // Owner permit 11.12.2026: every Shift Board material may be shown. Recordings and Run Detail come from
 // Stage 10 (Agent-ops-console 1f18f04); the queue and Action Approvals stills are 2× captures of the same
 // commit by scripts/stage-13-2/capture-agent-ops.mjs. All data is synthetic.
-// Stage 14.2 (B8, N3): the "From queue to source" poster is the clip's first hold, the queue, so Run Detail is
-// shown at most twice in a row (the evidence still and the verdict poster); scripts/stage-14-2/deliver.mjs.
+// Stage 14.5 (P1-3): the "From queue to source" poster is the hold "run detail: commitment and finding" — the top of
+// Run Detail, which no other frame shows. The queue poster of 14.2 repeated the queue still right above it with other
+// totals. Order now: queue still → Run Detail header → conversation and trace → verdict form; scripts/stage-14-5/deliver.mjs.
 const s10 = (id: string) => stage10Asset(id);
 const clip = (scene: string) => ({
   clip: s10(`ao-${scene}-${locale}-desktop`), poster: s10(`ao-${scene}-${locale}-desktop-poster`),

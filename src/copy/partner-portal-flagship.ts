@@ -207,8 +207,8 @@ export function partnerPortalFlagship(locale: Locale) {
     system: {
       title: t('One buying row across widths', 'Одна строка каталога на любой ширине'),
       text: t(
-        'I set the scope for the rework’s design system and its catalog pilot. The reusable Availability component keeps stock status separate from changes to price or delivery terms. On narrow screens, stock moves below the specifications and quantity stays beside Add to cart.',
-        'Я определил объём работ по дизайн-системе переработки и пилотному каталогу. Компонент Availability показывает наличие отдельно от изменений цены и срока поставки. На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину».',
+        'On narrow screens, stock moves below the specifications and quantity stays beside Add to cart. A reusable availability component keeps stock status separate from changes to price or delivery terms. I set the scope for the rework’s design system and its catalog pilot.',
+        'На узком экране остатки идут под характеристиками, а счётчик остаётся рядом с кнопкой «В корзину». Наличие показывает отдельный компонент: статус остатка не смешивается с изменениями цены и срока поставки. Объём работ по дизайн-системе переработки и пилотному каталогу определял я.',
       ),
       wide: t('Desktop row, 2026 rework', 'Строка на десктопе, переработка 2026'),
       narrow: t('Mobile row, 2026 rework', 'Строка на телефоне, переработка 2026'),
@@ -218,7 +218,7 @@ export function partnerPortalFlagship(locale: Locale) {
       narrowAlt: t('The same camera shows its specifications, then availability and the quantity and Add to cart controls.', 'У той же камеры сначала идут характеристики, затем наличие, счётчик количества и кнопка «В корзину».'),
     },
     outcome: {
-      title: t('Outcome and limits', 'Итог и границы проверки'),
+      title: t('Outcome and limits', 'Итог и ограничения'),
       text: t(
         'The commercial redesign still runs unchanged. Post-launch feedback described choosing products and placing orders as easier. Purchase time and conversion were not measured. I tested the three flows in the separate 2026 rework in a browser with synthetic data.',
         'Коммерческий редизайн работает без изменений. По отзывам после запуска выбирать товары и оформлять заказы стало проще. Время закупки и конверсию не измерял. Три сценария отдельной переработки 2026 года я проверил в браузере на синтетических данных.',

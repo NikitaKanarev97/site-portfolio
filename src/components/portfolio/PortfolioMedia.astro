@@ -1,6 +1,5 @@
 ---
 import { token } from '../../lib/tokens';
-import IconArrow from '../IconArrow.astro';
 import type { PortfolioCopy } from '../../copy/portfolio';
 import type { ReviewAsset } from '../../lib/portfolio-review';
 
@@ -56,7 +55,7 @@ const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / pixelRatio);
       {(label || caption || fullAsset) && <figcaption class="portfolio-image__caption ds-body-sm">
         <span>{label && <strong>{label}.</strong>}{caption && [label ? ' ' : '', caption]}</span>
         {fullAsset && <a href={fullAsset.src} class="portfolio-link portfolio-link--accent portfolio-image__zoom" data-image-open aria-haspopup="dialog" aria-label={`${copy.open}: ${label ?? alt}`}>
-          {copy.open}<IconArrow direction="up-right" size="small" />
+          {copy.open}
         </a>}
       </figcaption>}
     </figure>
@@ -137,7 +136,9 @@ const cssWidth = (a?: ReviewAsset) => a && Math.round(a.width / pixelRatio);
   }
   .portfolio-image__frame:has([data-image-open]) { cursor: zoom-in; }
   .portfolio-image__frame img { display: block; inline-size: 100%; block-size: auto; }
-  .portfolio-image__zoom { flex: none; text-decoration: underline; }
+  /* Stage 14.5 (P2-8): the viewer link stays on the right even when it wraps under a long caption, and carries
+     no ↗ — that arrow marks links that leave the site; this one opens the viewer in place. */
+  .portfolio-image__zoom { flex: none; margin-inline-start: auto; text-decoration: underline; }
   .portfolio-image__caption {
     display: flex;
     flex-wrap: wrap;
