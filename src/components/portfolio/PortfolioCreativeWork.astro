@@ -68,10 +68,11 @@ const work = creativeWork(copy.locale);
     background: var(--portfolio-field);
     box-shadow: 0 0 0 var(--border-width) var(--border-default);
   }
+  /* 16.12 (owner): the poster fills its frame at its own 16:10 ratio; a small poster on a grey field read as an
+     unfinished crop. */
   .creative-work :global(.portfolio-player__visual picture) {
     display: block;
-    inline-size: min(60%, var(--space-48));
-    margin-inline: auto;
+    inline-size: 100%;
   }
   .creative-work :global(.portfolio-player__visual img) { display: block; inline-size: 100%; block-size: auto; }
   .creative-work :global(.portfolio-player__visual) { cursor: pointer; }
@@ -118,7 +119,6 @@ const work = creativeWork(copy.locale);
     .creative-work :global(.portfolio-clip),
     .creative-work :global(.portfolio-player--creative) { display: contents; }
     .creative-work :global(.portfolio-player__visual) { grid-area: 1 / 1 / span 4; align-self: start; }
-    .creative-work :global(.portfolio-player__visual picture) { inline-size: 100%; }
     .creative-work :global(.portfolio-player__caption) { grid-area: 2 / 2; }
     .creative-work :global(.portfolio-player__bar) { grid-area: 3 / 2; }
     .creative-work :global(.portfolio-player__action) { grid-area: 4 / 2; align-self: start; }
@@ -126,12 +126,9 @@ const work = creativeWork(copy.locale);
   }
   @media (--bp-md) {
     .creative-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .creative-work :global(.portfolio-player__visual picture) { inline-size: 100%; }
   }
-  /* Stage 14.3 (B7, H06): from bp-lg the poster sits small on the neutral field, so the three works stay quieter
-     than the Agent Ops and Learn covers above; titles one step below the case titles. */
+  /* From bp-lg three works share a row, so each poster stays smaller than the case covers above. */
   @media (--bp-lg) {
     .creative-work__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .creative-work :global(.portfolio-player__visual picture) { inline-size: min(60%, var(--space-48)); }
   }
 </style>

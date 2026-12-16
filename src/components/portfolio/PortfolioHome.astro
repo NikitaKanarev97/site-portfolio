@@ -27,7 +27,7 @@ const cases = [
   {
     id: 'portal', flagship: true, href: portal.href, title: portal.title, meta: portal.meta, text: portal.intro,
     cover: stage10Asset(`pp-cover-${locale}-desktop`), narrow: stage10Asset(`pp-cover-${locale}-mobile`),
-    alt: portal.catalogAlt, field: '#f6f5f1',
+    alt: portal.catalogAlt, field: '#f6f4f0',
   },
   {
     id: 'agent', href: agentCasePath[locale], title: agent.title, meta: agent.homeMeta, text: agent.homeIntro, hook: agent.homeHook,
@@ -42,14 +42,17 @@ const cases = [
 ];
 const [flagship, ...more] = cases;
 // Stage 14.3 (B7, H05): from bp-md the two smaller covers show a readable fragment of a 2× still instead of the whole
-// screen shrunk to a thumbnail. The crop is a 7:3 window in the still's CSS pixels (1440 wide), so text renders at
-// about 80 % of its size in the product. Agent Ops: the review queue (title, totals, the first rows with the finding,
+// screen shrunk to a thumbnail. The crop is a 2:1 window in the still's CSS pixels (1440 wide), so text renders at
+// about 80 % of its size in the product. Agent Ops: the review queue (title, totals, three rows with the finding,
 // the agent's words and the money at stake). Learn: the ONVIF guide (breadcrumbs, title, version, actions).
+// 16.12 (owner): no text may sit against the bottom edge. Agent Ops ends exactly on the divider under the third
+// row (y + w/2 = 463), so no sliver of the next row shows; Learn ends in the gap between the Download / Print row
+// and the next block (RU: y + w/2 = 390; EN, where the one-line lead lifts the "At a glance" box to 353 px, the
+// window starts above the still on its own matching field: y + w/2 = 350), with the right edge clear of the
+// contents column divider at 942 px.
 const crops = {
-  agent: { width: 1440, x: 186, y: 92, w: 728 },
-  // Stage 14.5 (P1-1): 810 wide so the 7:3 window ends below the Download / Print row (RU ends at 352 px) instead of
-  // halving it; the right edge stays clear of the contents column divider at 952 px.
-  learn: { width: 1440, x: 140, y: 12, w: 810 },
+  agent: { width: 1440, x: 180, y: 92, w: 742 },
+  learn: locale === 'ru' ? { width: 1440, x: 140, y: 12, w: 756 } : { width: 1440, x: 148, y: -20, w: 740 },
 } as const;
 const cropStyle = (id: string) => {
   const c = crops[id as keyof typeof crops];
@@ -201,7 +204,9 @@ const cropStyle = (id: string) => {
   .case-card__hook { color: var(--text-default); }
   .case-card__cover picture, .case-card__cover img { display: block; inline-size: 100%; block-size: 100%; }
   .case-card__cover img { object-fit: contain; transition: transform var(--duration-fast) ease-out; }
-  .case-card--flagship .case-card__cover { aspect-ratio: auto; }
+  /* 16.12 (owner): the Partner Portal still is cut right under the table, so the page's own field continues below
+     it and the last row and the filter column get air instead of touching the edge. */
+  .case-card--flagship .case-card__cover { aspect-ratio: auto; padding-block-end: var(--space-8); }
   .case-card--flagship .case-card__cover img { block-size: auto; }
   @media (--can-hover) {
     .case-card:hover { background: var(--portfolio-field); }
@@ -223,8 +228,8 @@ const cropStyle = (id: string) => {
     .case-card--flagship { grid-column: 1 / -1; }
     /* Cards in one row share a height: text on top, covers aligned on one line at the bottom. */
     .case-card:not(.case-card--flagship) { grid-template-rows: 1fr auto auto; }
-    /* 7:3 is the Learn reader's own ratio; the Agent Ops queue cover is cut to it. */
-    .case-card:not(.case-card--flagship) .case-card__cover { aspect-ratio: 7 / 3; }
+    /* Both smaller covers share one 2:1 window, so the row keeps one cover line. */
+    .case-card:not(.case-card--flagship) .case-card__cover { aspect-ratio: 2 / 1; }
     .case-card:not(.case-card--flagship) .case-card__cover img { object-position: center top; }
     .case-card__cover--crop { place-items: start; }
     .case-card__cover--crop picture { inline-size: 100%; block-size: auto; }
